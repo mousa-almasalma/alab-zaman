@@ -14,6 +14,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://cdn.emulatorjs.org" crossorigin />
+    <link rel="preconnect" href="https://archive.org" crossorigin />
+    <link rel="preload" as="script" href="https://cdn.emulatorjs.org/4.2.3/data/loader.js" />
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
       body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
@@ -249,21 +252,62 @@
       .player-stage:fullscreen{ max-height:none; border-radius:0; }
       .player-stage iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
       #ejs-game{ position:absolute; inset:0; }
-      .start-panel{
+      .start-panel{ position:absolute; inset:0; overflow:hidden; background:#101418; }
+      .start-fallback{
+        position:absolute; inset:0; display:grid; place-items:center;
+        background:linear-gradient(140deg, #2b5876 0%, #101418 100%);
+        color:#7fc7ea; font-weight:900; font-size:4.2rem;
+      }
+      .start-cover{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+      .start-shade{
+        position:absolute; inset:0;
+        background:linear-gradient(180deg, rgba(8,20,32,.16) 0%, rgba(8,20,32,.52) 62%, rgba(8,20,32,.85) 100%);
+      }
+      .start-content{
         position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
-        gap:.9rem; text-align:center; padding:1rem;
-        background:radial-gradient(75% 95% at 50% 10%, #2b5876 0%, #101418 80%);
+        gap:.55rem; text-align:center; padding:1rem;
       }
       .start-panel .big-play{
-        border:none; border-radius:999px; min-height:3.7rem; padding:.7rem 2.4rem;
-        background:linear-gradient(90deg, var(--blue), #00c2a8); color:#fff;
-        font-weight:900; font-size:1.25rem; display:inline-flex; align-items:center; gap:.6rem;
-        box-shadow:0 8px 22px rgba(0,150,220,.4);
+        width:96px; height:96px; min-height:96px; border-radius:50%; border:none;
+        background:#fff; color:var(--blue-d); display:grid; place-items:center;
+        box-shadow:0 10px 34px rgba(0,0,0,.45); position:relative;
+        transition:transform .15s ease;
       }
-      .start-panel .big-play svg{ width:22px; height:22px; }
-      .start-panel p{ margin:0; color:#cfe3ef; max-width:52ch; font-size:.95rem; font-weight:600; }
-      .load-note{ color:var(--yellow) !important; font-weight:800 !important; display:none; }
+      .start-panel .big-play:hover{ transform:scale(1.06); }
+      .start-panel .big-play::after{
+        content:""; position:absolute; inset:-10px; border-radius:50%;
+        border:3px solid rgba(255,255,255,.55); animation:playPulse 1.8s ease-out infinite;
+      }
+      @keyframes playPulse{ 0%{ transform:scale(.84); opacity:.9; } 70%{ transform:scale(1.12); opacity:0; } 100%{ transform:scale(1.12); opacity:0; } }
+      .start-panel .big-play svg{ width:42px; height:42px; margin-inline-start:5px; }
+      .start-title{
+        color:#fff; font-weight:900; font-size:clamp(1.15rem, 3.4vw, 1.6rem); line-height:1.35;
+        text-shadow:0 2px 10px rgba(0,0,0,.55); max-width:92%;
+      }
+      .start-meta{ display:flex; gap:.45rem; flex-wrap:wrap; justify-content:center; }
+      .start-meta .badge{ background:rgba(255,255,255,.93); color:var(--ink); font-size:.8rem; }
+      .start-hint{ margin:.15rem 0 0; color:#dceef8; font-size:.92rem; font-weight:700; text-shadow:0 1px 6px rgba(0,0,0,.55); max-width:56ch; }
+      .load-panel{
+        position:absolute; inset:0; z-index:5; display:flex; flex-direction:column; align-items:center; justify-content:center;
+        gap:.8rem; text-align:center; padding:1.2rem;
+        background:radial-gradient(75% 95% at 50% 10%, #2b5876 0%, #101418 82%);
+      }
+      .spinner{
+        width:54px; height:54px; border-radius:50%; flex:none;
+        border:5px solid rgba(255,255,255,.18); border-top-color:#fff;
+        animation:spin .8s linear infinite;
+      }
+      @keyframes spin{ to{ transform:rotate(360deg); } }
+      .load-status{ color:#fff; font-weight:800; font-size:1.05rem; margin:0; }
+      .load-bar{ width:min(420px, 82%); height:10px; border-radius:99px; background:rgba(255,255,255,.16); overflow:hidden; }
+      .load-bar i{ display:block; height:100%; width:0%; border-radius:99px; background:linear-gradient(90deg, var(--blue), #00c2a8); transition:width .25s ease; }
+      .load-pct{ color:#bfe0f2; font-weight:800; font-size:.9rem; margin:0; min-height:1.4em; }
+      .load-note{ color:var(--yellow) !important; font-weight:800 !important; display:none; margin:0; max-width:56ch; font-size:.93rem; }
       .load-note.show{ display:block; }
+      @media (prefers-reduced-motion: reduce){
+        .start-panel .big-play::after{ animation:none; }
+        .spinner{ animation-duration:2.4s; }
+      }
       .player-bar{
         display:flex; gap:.5rem; flex-wrap:wrap; align-items:center; padding:.65rem .2rem .1rem;
       }
@@ -446,12 +490,24 @@
         <div class="player-shell">
           <div class="player-stage" id="player-stage">
             <div class="start-panel" id="start-panel">
-              <button class="big-play" id="btn-start" type="button">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
-                <span>العب الآن</span>
-              </button>
-              <p id="start-note">اضغط والعب فوراً — المشغّل مدمج هنا في الموقع، وتُحمَّل اللعبة الأصلية وتعمل مباشرة في متصفحك بدون تحميل.</p>
-              <p class="load-note" id="load-note">جارٍ تحميل اللعبة وتشغيل المحاكي… قد يستغرق ذلك بضع ثوانٍ أول مرة.</p>
+              <div class="start-fallback" id="start-fallback">؟</div>
+              <img class="start-cover" id="start-cover" alt="" hidden />
+              <div class="start-shade"></div>
+              <div class="start-content">
+                <button class="big-play" id="btn-start" type="button" aria-label="العب الآن">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+                </button>
+                <div class="start-title" id="start-title"></div>
+                <div class="start-meta" id="start-meta"></div>
+                <p class="start-hint">اضغط زر التشغيل والعب فوراً هنا داخل الصفحة — بدون تحميل ملفات وبدون مغادرة الموقع</p>
+              </div>
+            </div>
+            <div class="load-panel" id="load-panel" hidden>
+              <div class="spinner" role="status" aria-label="جارٍ التحميل"></div>
+              <p class="load-status" id="load-status">جاري تحميل اللعبة...</p>
+              <div class="load-bar"><i id="load-fill"></i></div>
+              <p class="load-pct" id="load-pct"></p>
+              <p class="load-note" id="load-note"></p>
             </div>
             <div id="ejs-holder" hidden></div>
             <iframe id="ia-frame" title="مشغّل اللعبة البديل" allow="autoplay; fullscreen; gamepad" allowfullscreen hidden></iframe>
@@ -459,6 +515,8 @@
           <div class="player-bar">
             <button type="button" id="btn-fs">⛶ ملء الشاشة</button>
             <button type="button" id="btn-restart">↻ إعادة التشغيل</button>
+            <button type="button" id="btn-pause" disabled>❚❚ إيقاف مؤقت</button>
+            <button type="button" id="btn-sound" disabled>كتم الصوت</button>
             <button type="button" id="btn-alt">المشغّل البديل</button>
             <a class="alt" id="g-ia-link" href="#" target="_blank" rel="noopener">صفحة اللعبة في أرشيف الإنترنت ↗</a>
             <span class="hint" id="player-hint">الحفظ والتحميل من قائمة المشغّل نفسه</span>
@@ -900,11 +958,25 @@
         return items;
       }
 
+      var isPaused = false;
+      var isMuted = false;
+
+      function setPlayingUI(on) {
+        $("btn-pause").disabled = !on || playerMode !== "ejs";
+        $("btn-sound").disabled = !on || playerMode !== "ejs";
+        if (!on) {
+          isPaused = false; isMuted = false;
+          $("btn-pause").innerHTML = "❚❚ إيقاف مؤقت";
+          $("btn-sound").textContent = "كتم الصوت";
+        }
+      }
+
       function stopPlayer() {
         var frame = $("ia-frame");
         frame.src = "about:blank";
         frame.hidden = true;
         playerMode = "none";
+        setPlayingUI(false);
       }
 
       function fetchWithTimeout(url, ms) {
@@ -920,22 +992,85 @@
         });
       }
 
+      /* ----- Poki-style loading screen: spinner + live progress ----- */
+      function showLoad(status, pct) {
+        $("start-panel").hidden = true;
+        $("load-panel").hidden = false;
+        setLoad(status, pct);
+      }
+      function setLoad(status, pct) {
+        if ($("load-panel").hidden) return;
+        if (status != null) $("load-status").textContent = status;
+        if (typeof pct === "number" && isFinite(pct)) {
+          var p = Math.max(0, Math.min(100, Math.round(pct)));
+          $("load-fill").style.width = p + "%";
+          $("load-pct").textContent = p + "%";
+        }
+      }
+      function hideLoad() { $("load-panel").hidden = true; }
+
       // The ROM streams only from the Internet Archive's public download
       // server and is handed to EmulatorJS as a File — nothing is stored on
-      // this site and nothing is sent to any third party. If the direct read
-      // is blocked, the game page falls back to the archive's own player
-      // embedded in this same page.
-      function fetchRom(g) {
-        return fetchWithTimeout(romUrl(g), 90000).then(function (res) {
+      // this site and nothing is sent to any third party. The download
+      // reports real progress and retries once automatically on failure.
+      // If the direct read still fails, the game page falls back to the
+      // archive's own player embedded in this same page.
+      function downloadRom(g, attempt) {
+        return fetchWithTimeout(romUrl(g), 120000).then(function (res) {
           if (!res.ok) throw new Error("http " + res.status);
-          return res.blob();
+          var total = Number(res.headers.get("Content-Length")) || 0;
+          if (!res.body || !res.body.getReader) return res.blob();
+          var reader = res.body.getReader();
+          var chunks = [], received = 0;
+          setLoad("جاري تحميل اللعبة...", total ? 2 : null);
+          function pump() {
+            return reader.read().then(function (step) {
+              if (step.done) return new Blob(chunks);
+              chunks.push(step.value);
+              received += step.value.length;
+              if (total) setLoad(null, 2 + (received / total) * 88);
+              return pump();
+            });
+          }
+          return pump();
         }).then(function (blob) {
           if (!blob || blob.size < 100) throw new Error("empty response");
           return blob.slice(0, 128).text().then(function (head) {
             if (/^\s*<(!doctype|html)/i.test(head)) throw new Error("error page");
             return blob;
           });
+        }).catch(function (err) {
+          if (attempt < 2) {
+            setLoad("انقطع التحميل — إعادة المحاولة تلقائياً...", null);
+            return new Promise(function (r) { setTimeout(r, 1200); }).then(function () {
+              return downloadRom(g, attempt + 1);
+            });
+          }
+          throw err;
         });
+      }
+
+      // Background prefetch: the game file starts downloading the moment
+      // the game page opens, so pressing Play starts almost instantly.
+      var romPrefetch = { id: null, promise: null };
+      function prefetchRom(g) {
+        if (romPrefetch.id === g.id && romPrefetch.promise) return;
+        var p = downloadRom(g, 1);
+        p.then(null, function () {}); // mark handled; startEJS re-checks it
+        romPrefetch = { id: g.id, promise: p };
+      }
+      function fetchRom(g) {
+        if (romPrefetch.id === g.id && romPrefetch.promise) {
+          return romPrefetch.promise.catch(function () { return downloadRom(g, 1); });
+        }
+        return downloadRom(g, 1);
+      }
+
+      function fallbackToIA(g) {
+        if (playerMode === "ia") return;
+        startIA(g);
+        $("btn-alt").textContent = "المشغّل المدمج";
+        $("player-hint").textContent = "يعمل الآن بالمشغّل البديل داخل الصفحة";
       }
 
       function startEJS(g) {
@@ -945,21 +1080,15 @@
           location.reload();
           return;
         }
+        if (playerMode === "ejs") return;
         playerMode = "ejs";
         $("ia-frame").hidden = true;
-        var sp = $("start-panel");
-        sp.hidden = false;
-        sp.style.pointerEvents = "none";
-        $("btn-start").style.display = "none";
-        $("start-note").style.display = "none";
-        var note = $("load-note");
-        note.textContent = "جارٍ تحميل ملف اللعبة الأصلية من مكتبة أرشيف الإنترنت…";
-        note.classList.add("show");
+        showLoad("جاري تحميل اللعبة...", 2);
 
         fetchRom(g).then(function (blob) {
           if (currentGame !== g || $("view-game").hidden) return;
+          setLoad("جاري تحميل المحاكي...", 94);
           ejsStartedFor = g.id;
-          note.textContent = "جارٍ تشغيل المحاكي…";
           var holder = $("ejs-holder");
           holder.hidden = false;
           holder.innerHTML = '<div id="ejs-game"></div>';
@@ -971,31 +1100,31 @@
           window.EJS_startOnLoaded = true;
           window.EJS_color = "#00a0e6";
           window.EJS_backgroundColor = "#101418";
+          window.EJS_backgroundImage = "https://archive.org/services/img/" + g.id;
+          window.EJS_volume = 0.8;
           var started = false;
+          window.EJS_ready = function () {
+            if (currentGame === g) setLoad("جاري بدء اللعبة...", 100);
+          };
           window.EJS_onGameStart = function () {
             started = true;
-            sp.hidden = true;
+            hideLoad();
+            setPlayingUI(true);
           };
           var s = document.createElement("script");
           s.src = "https://cdn.emulatorjs.org/4.2.3/data/loader.js";
           s.integrity = "sha384-CwARP2ej7UlPGk5E0IPt89lxjdb3t7zStyLR6PL7Sg4xzHSrvXh/R4vbb4PrSv6U";
           s.crossOrigin = "anonymous";
           s.async = true;
+          s.onerror = function () { if (!started && currentGame === g) fallbackToIA(g); };
           document.body.appendChild(s);
           setTimeout(function () {
-            if (!started && playerMode === "ejs") {
-              sp.hidden = false;
-              sp.style.pointerEvents = "";
-              note.textContent = "تأخّر بدء المشغّل المدمج — جرّب زر «المشغّل البديل» في الأسفل لتشغيل اللعبة فوراً.";
-              note.classList.add("show");
-            }
-          }, 45000);
+            if (!started && playerMode === "ejs" && currentGame === g) fallbackToIA(g);
+          }, 60000);
         }).catch(function () {
           // Direct read blocked — run the archive's own player, embedded in
           // this same page, so the game still plays here on the site.
-          startIA(g);
-          $("btn-alt").textContent = "المشغّل المدمج";
-          $("player-hint").textContent = "يعمل الآن بالمشغّل البديل داخل الصفحة";
+          if (currentGame === g) fallbackToIA(g);
         });
       }
 
@@ -1007,6 +1136,8 @@
         }
         playerMode = "ia";
         $("start-panel").hidden = true;
+        hideLoad();
+        setPlayingUI(false);
         $("ejs-holder").hidden = true;
         var frame = $("ia-frame");
         frame.hidden = false;
@@ -1060,19 +1191,38 @@
         p2.textContent = "ملف اللعبة يُبثّ من مكتبة أرشيف الإنترنت العامة ويعمل بمحاكي EmulatorJS داخل هذه الصفحة — لا يُخزَّن أي ملف على هذا الموقع.";
         about.appendChild(p2);
 
-        // reset player UI
+        // reset player UI — Poki-style: big cover art + one central Play button
         stopPlayer();
         $("ejs-holder").hidden = true;
         $("ejs-holder").innerHTML = "";
-        var sp = $("start-panel");
-        sp.hidden = false;
-        sp.style.pointerEvents = "";
-        $("btn-start").style.display = "";
-        $("start-note").style.display = "";
+        hideLoad();
         $("load-note").classList.remove("show");
-        $("load-note").textContent = "جارٍ تحميل اللعبة وتشغيل المحاكي… قد يستغرق ذلك بضع ثوانٍ أول مرة.";
+        $("load-note").textContent = "";
+        $("load-fill").style.width = "0%";
+        $("load-pct").textContent = "";
+        $("start-panel").hidden = false;
+        $("start-title").textContent = g.t;
+        $("start-fallback").textContent = g.t.charAt(0) || "؟";
+        var sc = $("start-cover");
+        sc.hidden = true;
+        sc.onload = function () { sc.hidden = false; };
+        sc.onerror = function () { sc.hidden = true; };
+        sc.src = "https://archive.org/services/img/" + g.id;
+        var sm = $("start-meta");
+        sm.innerHTML = "";
+        var mb = document.createElement("span");
+        mb.className = "badge"; mb.textContent = sysName(g.s);
+        sm.appendChild(mb);
+        if (g.y) {
+          var yb = document.createElement("span");
+          yb.className = "badge"; yb.textContent = "سنة " + g.y;
+          sm.appendChild(yb);
+        }
         $("btn-alt").textContent = "المشغّل البديل";
         $("player-hint").textContent = "الحفظ والتحميل من قائمة المشغّل نفسه";
+        // Start downloading the game file in the background right away,
+        // so the single Play click starts the game almost instantly.
+        prefetchRom(g);
 
         // similar games
         var sim = $("sim-grid");
@@ -1125,6 +1275,28 @@
           else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
         } else if (stage.requestFullscreen) stage.requestFullscreen();
         else if (stage.webkitRequestFullscreen) stage.webkitRequestFullscreen();
+      });
+      $("btn-pause").addEventListener("click", function () {
+        var emu = window.EJS_emulator;
+        if (!emu || playerMode !== "ejs") return;
+        try {
+          if (isPaused) {
+            emu.play(); isPaused = false;
+            $("btn-pause").innerHTML = "❚❚ إيقاف مؤقت";
+          } else {
+            emu.pause(); isPaused = true;
+            $("btn-pause").innerHTML = "▶ استئناف";
+          }
+        } catch (e) {}
+      });
+      $("btn-sound").addEventListener("click", function () {
+        var emu = window.EJS_emulator;
+        if (!emu || playerMode !== "ejs") return;
+        try {
+          isMuted = !isMuted;
+          emu.setVolume(isMuted ? 0 : 0.8);
+          $("btn-sound").textContent = isMuted ? "تشغيل الصوت" : "كتم الصوت";
+        } catch (e) {}
       });
 
       /* ---------- routing ---------- */
