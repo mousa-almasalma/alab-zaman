@@ -135,68 +135,56 @@
       }
       .row-scroll::-webkit-scrollbar{ height:8px; }
       .row-scroll::-webkit-scrollbar-thumb{ background:#bcd9ea; border-radius:99px; }
-      .row-scroll .card{ flex:0 0 196px; }
-      @media (max-width:560px){ .row-scroll .card{ flex-basis:158px; } }
+      .row-scroll .card{ flex:0 0 204px; }
+      @media (max-width:560px){ .row-scroll .card{ flex-basis:162px; } }
 
       /* ---------- Game cards ---------- */
-      .grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(180px, 1fr)); gap:.9rem; }
+      .grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(172px, 1fr)); gap:1.05rem .95rem; }
       .card{
-        background:#fff; border-radius:var(--rad); padding:.6rem;
-        box-shadow:var(--shadow); display:flex; flex-direction:column; gap:.5rem;
-        transition:transform .15s ease, box-shadow .15s ease;
+        display:flex; flex-direction:column; gap:.5rem; text-decoration:none;
+        border-radius:20px; -webkit-tap-highlight-color:transparent;
+        transition:transform .16s ease;
       }
-      .card:hover{ transform:translateY(-3px); box-shadow:var(--shadow-lg); }
+      .card:hover{ transform:translateY(-4px); }
+      .card:active{ transform:scale(.975); }
       .cover{
-        position:relative; border-radius:13px; overflow:hidden; aspect-ratio:4/3;
-        background:#e8f3fa; display:block;
+        position:relative; border-radius:20px; overflow:hidden; aspect-ratio:4/3;
+        background:#dfeef7; display:block; box-shadow:0 6px 18px rgba(13,60,90,.16);
+        transition:box-shadow .16s ease;
       }
+      .card:hover .cover{ box-shadow:0 14px 30px rgba(13,60,90,.24); }
       .cover .fallback{
         position:absolute; inset:0; display:grid; place-items:center; text-align:center; padding:.5rem;
-        background:linear-gradient(140deg, #bfe9ff 0%, #d8f7ec 100%);
       }
       .cover .fallback .fl{
-        font-weight:900; font-size:2.1rem; color:var(--blue-d); line-height:1;
+        font-weight:900; font-size:3rem; color:rgba(255,255,255,.95); line-height:1;
+        text-shadow:0 3px 12px rgba(0,0,0,.25);
       }
-      .cover .fallback .fs{ color:#4a718c; font-size:.72rem; font-weight:800; margin-top:.3rem; }
       .cover img{
         position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;
-        background:#e8f3fa;
+        transition:transform .25s ease;
       }
-      .card h3{ margin:0; font-size:.99rem; line-height:1.45; font-weight:800; min-height:2.85em; }
-      .card h3 a{ color:var(--ink); text-decoration:none; }
-      .card h3 a:hover{ color:var(--blue-d); }
-      .card .meta{ display:flex; align-items:center; gap:.45rem; flex-wrap:wrap; margin:0; }
-      .badge{
-        font-size:.72rem; font-weight:800; border-radius:999px; padding:.14rem .6rem; white-space:nowrap;
+      .card:hover .cover img{ transform:scale(1.06); }
+      .cover .play-pill{
+        position:absolute; inset-inline-start:.55rem; bottom:.55rem; z-index:2;
+        width:38px; height:38px; border-radius:50%; background:#fff; color:var(--blue-d);
+        display:grid; place-items:center; box-shadow:0 4px 14px rgba(0,0,0,.3);
+        opacity:0; transform:translateY(6px) scale(.85); transition:all .16s ease;
       }
-      .year{ color:var(--mut); font-size:.82rem; font-weight:800; }
-      .play{
-        margin-top:auto; width:100%; border:none; border-radius:999px; min-height:2.65rem;
-        background:linear-gradient(90deg, var(--blue), #00c2a8); color:#fff;
-        font-weight:800; font-size:.99rem; display:flex; align-items:center; justify-content:center; gap:.45rem;
-        text-decoration:none; box-shadow:0 4px 10px rgba(0,150,220,.25);
+      .cover .play-pill svg{ width:18px; height:18px; margin-inline-start:2px; }
+      .card:hover .play-pill, .card:focus-visible .play-pill{ opacity:1; transform:none; }
+      @media (hover:none){ .cover .play-pill{ opacity:1; transform:none; width:34px; height:34px; } }
+      .card-title{
+        color:var(--ink); font-weight:800; font-size:.99rem; line-height:1.4; padding:0 .15rem;
+        display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+        min-height:2.8em;
       }
-      .play:hover{ filter:brightness(1.07); }
-      .play svg{ width:17px; height:17px; flex:none; }
+      .card-meta{ color:var(--mut); font-size:.83rem; font-weight:700; padding:0 .15rem; margin-top:-.35rem; }
       .empty{
         text-align:center; color:var(--mut); padding:3rem 1rem;
         border:2px dashed #c4dfee; border-radius:var(--rad); background:#fff;
       }
       .empty p:first-child{ color:var(--ink); }
-
-      /* ---------- Systems tiles ---------- */
-      .sys-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:.85rem; }
-      .sys-card{
-        text-align:start; background:#fff; border:none; border-radius:var(--rad);
-        padding:1rem 1.05rem; box-shadow:var(--shadow); color:var(--txt);
-        display:flex; flex-direction:column; gap:.12rem; width:100%;
-        transition:transform .15s ease, box-shadow .15s ease;
-      }
-      .sys-card:hover{ transform:translateY(-3px); box-shadow:var(--shadow-lg); }
-      .sys-card .short{ font-weight:900; font-size:1.45rem; line-height:1.15; }
-      .sys-card .nm{ font-weight:800; font-size:1.02rem; color:var(--ink); }
-      .sys-card .ct{ color:var(--mut); font-size:.86rem; font-weight:700; }
-      .sys-card .ct b{ color:var(--green); }
 
       /* ---------- Catalog toolbar ---------- */
       .toolbar{
@@ -214,15 +202,7 @@
         background:#f0f7fb; border:2px solid transparent; color:var(--ink); font-weight:700;
         border-radius:999px; padding:.5rem .8rem; font-size:.95rem; min-height:2.75rem;
       }
-      .chips{ display:flex; gap:.45rem; flex-wrap:wrap; align-items:center; margin-top:.65rem; }
-      .chip{
-        background:#f0f7fb; border:2px solid transparent; color:var(--txt);
-        border-radius:999px; padding:.32rem .95rem; font-weight:800; font-size:.9rem; min-height:2.4rem;
-      }
-      .chip small{ opacity:.75; font-weight:700; }
-      .chip:hover{ border-color:#bcd9ea; }
-      .chip[aria-pressed="true"]{ background:var(--blue); color:#fff; border-color:var(--blue); }
-      .count-note{ color:var(--mut2); font-size:.88rem; font-weight:700; margin-inline-start:auto; }
+      .count-note{ color:var(--mut); font-size:.9rem; font-weight:800; margin-inline-start:auto; align-self:center; white-space:nowrap; }
 
       /* ---------- Pagination ---------- */
       .pager{ display:flex; align-items:center; justify-content:center; gap:.45rem; flex-wrap:wrap; margin:1.4rem 0 .4rem; }
@@ -235,120 +215,98 @@
       .pager button.cur{ background:var(--pink); color:#fff; }
       .pager .info{ color:var(--mut); font-size:.9rem; font-weight:700; }
 
-      /* ---------- Game page ---------- */
-      .backlink{
-        display:inline-flex; align-items:center; gap:.4rem; color:var(--blue-d); text-decoration:none;
-        font-weight:800; margin:1.1rem 0 .7rem; background:#fff; border-radius:999px;
-        padding:.35rem 1rem; box-shadow:var(--shadow);
+      /* ---------- Fullscreen player overlay ---------- */
+      .player-overlay{
+        position:fixed; inset:0; z-index:200; height:100dvh;
+        background:#0b0f14; display:flex; flex-direction:column;
       }
-      .player-shell{
-        background:#fff; border-radius:22px; box-shadow:var(--shadow-lg);
-        padding:.7rem; margin-top:.2rem;
+      .player-overlay:fullscreen{ height:100%; }
+      .player-topbar{
+        flex:none; display:flex; align-items:center; gap:.45rem;
+        padding:.5rem .6rem; padding-top:max(.5rem, env(safe-area-inset-top, 0px));
+        background:rgba(11,15,20,.92); color:#fff;
       }
-      .player-stage{
-        position:relative; aspect-ratio:4/3; max-height:76vh; background:#101418;
-        border-radius:15px; overflow:hidden;
+      .player-topbar .ptitle{
+        flex:1; min-width:0; font-weight:900; font-size:1.02rem; line-height:1.3;
+        white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding-inline-start:.2rem;
       }
-      .player-stage:fullscreen{ max-height:none; border-radius:0; }
-      .player-stage iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+      .pbtn{
+        flex:none; display:inline-flex; align-items:center; gap:.35rem;
+        background:rgba(255,255,255,.12); color:#fff; border:none; border-radius:999px;
+        padding:.45rem .85rem; font-weight:800; font-size:.9rem; min-height:2.6rem;
+      }
+      .pbtn:hover:not(:disabled){ background:rgba(255,255,255,.24); }
+      .pbtn:disabled{ opacity:.35; cursor:default; }
+      .pbtn svg{ width:18px; height:18px; flex:none; }
+      .pbtn.close{ background:var(--pink); }
+      .pbtn.close:hover{ background:#ff477e; }
+      .player-stage{ position:relative; flex:1; min-height:0; background:#000; overflow:hidden; }
+      #ejs-holder{ position:absolute; inset:0; }
       #ejs-game{ position:absolute; inset:0; }
-      .start-panel{ position:absolute; inset:0; overflow:hidden; background:#101418; }
-      .start-fallback{
-        position:absolute; inset:0; display:grid; place-items:center;
-        background:linear-gradient(140deg, #2b5876 0%, #101418 100%);
-        color:#7fc7ea; font-weight:900; font-size:4.2rem;
-      }
-      .start-cover{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
-      .start-shade{
-        position:absolute; inset:0;
-        background:linear-gradient(180deg, rgba(8,20,32,.16) 0%, rgba(8,20,32,.52) 62%, rgba(8,20,32,.85) 100%);
-      }
-      .start-content{
-        position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
-        gap:.55rem; text-align:center; padding:1rem;
-      }
-      .start-panel .big-play{
-        width:96px; height:96px; min-height:96px; border-radius:50%; border:none;
-        background:#fff; color:var(--blue-d); display:grid; place-items:center;
-        box-shadow:0 10px 34px rgba(0,0,0,.45); position:relative;
-        transition:transform .15s ease;
-      }
-      .start-panel .big-play:hover{ transform:scale(1.06); }
-      .start-panel .big-play::after{
-        content:""; position:absolute; inset:-10px; border-radius:50%;
-        border:3px solid rgba(255,255,255,.55); animation:playPulse 1.8s ease-out infinite;
-      }
-      @keyframes playPulse{ 0%{ transform:scale(.84); opacity:.9; } 70%{ transform:scale(1.12); opacity:0; } 100%{ transform:scale(1.12); opacity:0; } }
-      .start-panel .big-play svg{ width:42px; height:42px; margin-inline-start:5px; }
-      .start-title{
-        color:#fff; font-weight:900; font-size:clamp(1.15rem, 3.4vw, 1.6rem); line-height:1.35;
-        text-shadow:0 2px 10px rgba(0,0,0,.55); max-width:92%;
-      }
-      .start-meta{ display:flex; gap:.45rem; flex-wrap:wrap; justify-content:center; }
-      .start-meta .badge{ background:rgba(255,255,255,.93); color:var(--ink); font-size:.8rem; }
-      .start-hint{ margin:.15rem 0 0; color:#dceef8; font-size:.92rem; font-weight:700; text-shadow:0 1px 6px rgba(0,0,0,.55); max-width:56ch; }
       .load-panel{
         position:absolute; inset:0; z-index:5; display:flex; flex-direction:column; align-items:center; justify-content:center;
-        gap:.8rem; text-align:center; padding:1.2rem;
-        background:radial-gradient(75% 95% at 50% 10%, #2b5876 0%, #101418 82%);
+        gap:.85rem; text-align:center; padding:1.2rem;
+        background:radial-gradient(75% 95% at 50% 10%, #2b5876 0%, #0b0f14 82%);
+      }
+      .load-cover{
+        width:min(300px, 62vw); aspect-ratio:4/3; object-fit:cover; border-radius:18px;
+        box-shadow:0 16px 44px rgba(0,0,0,.5);
       }
       .spinner{
-        width:54px; height:54px; border-radius:50%; flex:none;
+        width:52px; height:52px; border-radius:50%; flex:none;
         border:5px solid rgba(255,255,255,.18); border-top-color:#fff;
         animation:spin .8s linear infinite;
       }
       @keyframes spin{ to{ transform:rotate(360deg); } }
-      .load-status{ color:#fff; font-weight:800; font-size:1.05rem; margin:0; }
+      .load-status{ color:#fff; font-weight:800; font-size:1.08rem; margin:0; }
       .load-bar{ width:min(420px, 82%); height:10px; border-radius:99px; background:rgba(255,255,255,.16); overflow:hidden; }
       .load-bar i{ display:block; height:100%; width:0%; border-radius:99px; background:linear-gradient(90deg, var(--blue), #00c2a8); transition:width .25s ease; }
-      .load-pct{ color:#bfe0f2; font-weight:800; font-size:.9rem; margin:0; min-height:1.4em; }
-      .load-note{ color:var(--yellow) !important; font-weight:800 !important; display:none; margin:0; max-width:56ch; font-size:.93rem; }
-      .load-note.show{ display:block; }
-      @media (prefers-reduced-motion: reduce){
-        .start-panel .big-play::after{ animation:none; }
-        .spinner{ animation-duration:2.4s; }
+      .load-pct{ color:#bfe0f2; font-weight:800; font-size:.92rem; margin:0; min-height:1.4em; }
+      .error-panel{
+        position:absolute; inset:0; z-index:6; display:flex; flex-direction:column; align-items:center; justify-content:center;
+        gap:.7rem; text-align:center; padding:1.4rem; background:#0b0f14; color:#fff;
       }
-      .player-bar{
-        display:flex; gap:.5rem; flex-wrap:wrap; align-items:center; padding:.65rem .2rem .1rem;
+      .error-panel h2{ color:#fff; margin:0; font-size:1.35rem; font-weight:900; }
+      .error-panel p{ margin:0; color:#b9cfdd; font-weight:600; max-width:46ch; }
+      .retry-btn{
+        margin-top:.4rem; border:none; border-radius:999px; min-height:3rem; padding:.6rem 2rem;
+        background:linear-gradient(90deg, var(--blue), #00c2a8); color:#fff;
+        font-weight:900; font-size:1.02rem; box-shadow:0 8px 22px rgba(0,150,220,.35);
       }
-      .player-bar button, .player-bar a.alt{
-        background:#f0f7fb; border:2px solid transparent; color:var(--ink); border-radius:999px;
-        padding:.42rem 1rem; font-weight:800; min-height:2.6rem; text-decoration:none;
-        display:inline-flex; align-items:center; gap:.4rem; font-size:.93rem;
+      .info-sheet{
+        position:absolute; inset:0; top:0; z-index:8; overflow-y:auto;
+        background:#f4faf7; padding:1.1rem 1rem calc(1.4rem + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
       }
-      .player-bar button:hover, .player-bar a.alt:hover{ border-color:#bcd9ea; }
-      .player-bar .hint{ color:var(--mut2); font-size:.86rem; font-weight:600; margin-inline-start:auto; }
-
-      .game-head{ display:flex; gap:1.05rem; flex-wrap:wrap; align-items:flex-start; margin-top:1.2rem; }
-      .game-head .gcover{
-        width:190px; flex:none; border-radius:16px; overflow:hidden;
-        aspect-ratio:4/3; position:relative; background:#e8f3fa; box-shadow:var(--shadow);
+      .info-sheet .inner{ max-width:860px; margin:0 auto; }
+      .info-head{ display:flex; align-items:flex-start; gap:.6rem; }
+      .info-head h2{ flex:1; margin:.1rem 0 .4rem; font-size:clamp(1.4rem, 4.5vw, 2rem); font-weight:900; line-height:1.3; }
+      .info-close{
+        flex:none; width:2.7rem; height:2.7rem; min-height:2.7rem; border-radius:50%; border:none;
+        background:#fff; color:var(--ink); box-shadow:var(--shadow); font-size:1.1rem; font-weight:900;
+        display:grid; place-items:center;
       }
-      .game-head .gcover img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-      .game-head .gcover .gfallback{
-        position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.15rem;
-        background:linear-gradient(140deg, #bfe9ff 0%, #d8f7ec 100%); color:var(--blue-d);
-      }
-      .game-head .gcover .gfallback span{ font-weight:900; font-size:2.6rem; line-height:1; }
-      .game-head .gcover .gfallback small{ font-weight:800; font-size:.75rem; color:#4a718c; }
-      .game-head .ginfo{ flex:1 1 300px; min-width:0; }
-      .game-head h1{ margin:.05rem 0 .5rem; font-size:clamp(1.55rem, 4.5vw, 2.25rem); line-height:1.3; font-weight:900; }
-      .game-head .badges{ display:flex; gap:.45rem; flex-wrap:wrap; margin-bottom:.55rem; }
-      .game-head .badges .badge{ font-size:.82rem; padding:.2rem .75rem; }
-      .desc{ color:var(--txt); font-size:1rem; margin:0; max-width:72ch; font-weight:600; }
+      .info-year{ color:var(--mut); font-weight:800; margin:0 0 .6rem; }
+      .desc{ color:var(--txt); font-size:1rem; margin:0 0 1rem; max-width:72ch; font-weight:600; }
       .desc:empty{ display:none; }
-
-      .game-cols{ display:grid; grid-template-columns:1fr; gap:.9rem; margin-top:1.1rem; }
-      @media (min-width:860px){ .game-cols{ grid-template-columns:1fr 1fr; } }
       .panel-box{
-        background:#fff; border-radius:var(--rad); box-shadow:var(--shadow); padding:1rem 1.15rem;
+        background:#fff; border-radius:var(--rad); box-shadow:var(--shadow); padding:1rem 1.15rem; margin-bottom:1rem;
       }
-      .panel-box h2{ margin:0 0 .55rem; font-size:1.13rem; font-weight:900; }
+      .panel-box h3{ margin:0 0 .55rem; font-size:1.13rem; font-weight:900; color:var(--ink); }
       .panel-box ul{ margin:0; padding-inline-start:1.15rem; color:var(--txt); font-weight:600; }
       .panel-box li{ margin:.25rem 0; }
       .panel-box li b{ color:var(--ink); }
-      .panel-box p{ color:var(--txt); margin:.3rem 0; font-weight:600; }
-      .panel-box p b{ color:var(--ink); }
+      .info-sheet .sec-head{ margin-top:.4rem; }
+      @media (prefers-reduced-motion: reduce){
+        .spinner{ animation-duration:2.4s; }
+        .card, .cover img, .cover .play-pill{ transition:none; }
+      }
+      @media (max-width:640px){
+        .pbtn .plabel{ display:none; }
+        .pbtn{ padding:.45rem .65rem; }
+        .pbtn.close .plabel{ display:inline; }
+        .player-topbar .ptitle{ display:none; }
+        .player-topbar .pbtn.close{ margin-inline-end:auto; }
+      }
 
       /* ---------- About / footer ---------- */
       .about-body{ max-width:76ch; }
@@ -369,9 +327,8 @@
       @media (max-width:640px){
         .toolbar{ top:118px; }
         .head-search{ flex:1 1 100%; order:3; }
-        .grid{ grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); }
-        .card h3{ font-size:.92rem; }
-        .game-head .gcover{ width:140px; }
+        .grid{ grid-template-columns:repeat(auto-fill, minmax(148px, 1fr)); gap:.95rem .8rem; }
+        .card-title{ font-size:.92rem; }
         .sec-head h2{ font-size:1.25rem; }
         .sec-head .sub{ display:none; }
       }
@@ -386,7 +343,6 @@
         </a>
         <nav class="main-nav" aria-label="التنقل الرئيسي">
           <a href="#/" data-nav="home">الرئيسية</a>
-          <a href="#/systems" data-nav="systems">الأجهزة</a>
           <a href="#/about" data-nav="about">عن الموقع</a>
         </nav>
         <form class="head-search" id="head-search" role="search">
@@ -405,7 +361,7 @@
           <div class="stats">
             <div class="stat"><b id="stat-total">…</b> لعبة أصلية</div>
             <div class="stat"><b id="stat-playable">…</b> تعمل باللمس على الهاتف</div>
-            <div class="stat"><b id="stat-systems">…</b> جهاز كلاسيكي</div>
+            <div class="stat"><b>ملء الشاشة</b> بضغطة واحدة</div>
           </div>
         </div>
       </div>
@@ -441,23 +397,11 @@
           </div>
         </section>
 
-        <section class="band" id="systems-section">
-          <div class="wrap">
-            <div class="sec-head">
-              <h2>الأجهزة الكلاسيكية</h2>
-              <span class="sub">اختر جهازك المفضل وابدأ اللعب</span>
-            </div>
-            <div class="sys-grid" id="sys-grid"></div>
-          </div>
-        </section>
-
-        <div id="sys-rows"></div>
-
         <section class="band white" id="catalog-section">
           <div class="wrap">
             <div class="sec-head">
               <h2>مكتبة الألعاب</h2>
-              <span class="sub">كل الألعاب — ابحث، صفِّ حسب الجهاز، ورتّب كما تحب</span>
+              <span class="sub">كل الألعاب — ابحث ورتّب كما تحب، واضغط أي لعبة لتلعبها ملء الشاشة</span>
             </div>
             <div class="toolbar">
               <div class="searchrow">
@@ -468,13 +412,14 @@
                   <option value="new">الأحدث سنة</option>
                   <option value="old">الأقدم سنة</option>
                 </select>
+                <span class="count-note" id="count-note"></span>
               </div>
-              <div class="chips" id="chips" role="group" aria-label="تصفية حسب الجهاز"></div>
+  
             </div>
             <div class="grid" id="grid"></div>
             <div class="empty" id="empty" hidden>
               <p style="margin:0 0 .4rem; font-size:1.1rem; font-weight:800">ما لقينا لعبة بهذا الاسم</p>
-              <p style="margin:0">جرّب اسماً آخر، أو اختر «كل الأجهزة» من الأعلى.</p>
+              <p style="margin:0">جرّب اسماً آخر أو امسح البحث لعرض كل الألعاب.</p>
             </div>
             <nav class="pager" id="pager" aria-label="تصفح الصفحات"></nav>
           </div>
@@ -482,78 +427,68 @@
       </main>
     </div>
 
-    <!-- ================= GAME VIEW ================= -->
+    <!-- ================= GAME VIEW (fullscreen player) ================= -->
     <div id="view-game" hidden>
-      <main class="wrap">
-        <a class="backlink" href="#/">‹ عودة إلى مكتبة الألعاب</a>
-
-        <div class="player-shell">
-          <div class="player-stage" id="player-stage">
-            <div class="start-panel" id="start-panel">
-              <div class="start-fallback" id="start-fallback">؟</div>
-              <img class="start-cover" id="start-cover" alt="" hidden />
-              <div class="start-shade"></div>
-              <div class="start-content">
-                <button class="big-play" id="btn-start" type="button" aria-label="العب الآن">
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
-                </button>
-                <div class="start-title" id="start-title"></div>
-                <div class="start-meta" id="start-meta"></div>
-                <p class="start-hint">اضغط زر التشغيل والعب فوراً هنا داخل الصفحة — بدون تحميل ملفات وبدون مغادرة الموقع</p>
+      <div class="player-overlay" id="player-overlay" role="dialog" aria-modal="true" aria-label="مشغّل اللعبة">
+        <div class="player-topbar">
+          <button type="button" class="pbtn close" id="btn-close" aria-label="إغلاق اللعبة والعودة للألعاب">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            <span class="plabel">إغلاق</span>
+          </button>
+          <div class="ptitle" id="ptitle"></div>
+          <button type="button" class="pbtn" id="btn-info" aria-label="معلومات اللعبة وطريقة التحكم">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".5" fill="currentColor"/></svg>
+            <span class="plabel">معلومات</span>
+          </button>
+          <button type="button" class="pbtn" id="btn-pause" disabled aria-label="إيقاف مؤقت">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+            <span class="plabel" id="pause-label">إيقاف مؤقت</span>
+          </button>
+          <button type="button" class="pbtn" id="btn-sound" disabled aria-label="كتم الصوت">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path d="M16 9c1.2 1.6 1.2 4.4 0 6M18.5 6.5c2.4 3.2 2.4 7.8 0 11"/></svg>
+            <span class="plabel" id="sound-label">كتم الصوت</span>
+          </button>
+          <button type="button" class="pbtn" id="btn-restart" aria-label="إعادة تشغيل اللعبة">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v4h-4"/></svg>
+            <span class="plabel">إعادة</span>
+          </button>
+          <button type="button" class="pbtn" id="btn-fs" aria-label="ملء الشاشة">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+            <span class="plabel">ملء الشاشة</span>
+          </button>
+        </div>
+        <div class="player-stage" id="player-stage">
+          <div class="load-panel" id="load-panel">
+            <img class="load-cover" id="load-cover" alt="" hidden />
+            <div class="spinner" role="status" aria-label="جارٍ التحميل"></div>
+            <p class="load-status" id="load-status">جاري تحميل اللعبة...</p>
+            <div class="load-bar"><i id="load-fill"></i></div>
+            <p class="load-pct" id="load-pct"></p>
+          </div>
+          <div class="error-panel" id="error-panel" hidden>
+            <h2>ما قدرنا نشغّل اللعبة</h2>
+            <p>صار خلل أثناء تحميل ملف اللعبة. تأكد من اتصالك بالإنترنت وجرّب مرة ثانية.</p>
+            <button type="button" class="retry-btn" id="btn-retry">حاول مرة ثانية</button>
+          </div>
+          <div id="ejs-holder" hidden></div>
+          <div class="info-sheet" id="info-sheet" hidden>
+            <div class="inner">
+              <div class="info-head">
+                <h2 id="g-title"></h2>
+                <button type="button" class="info-close" id="btn-info-close" aria-label="إغلاق المعلومات">✕</button>
               </div>
+              <p class="info-year" id="g-year"></p>
+              <p class="desc" id="g-desc"></p>
+              <div class="panel-box">
+                <h3>طريقة التحكم</h3>
+                <ul id="g-controls"></ul>
+              </div>
+              <div class="sec-head"><h2>ألعاب مشابهة</h2></div>
+              <div class="grid" id="sim-grid"></div>
             </div>
-            <div class="load-panel" id="load-panel" hidden>
-              <div class="spinner" role="status" aria-label="جارٍ التحميل"></div>
-              <p class="load-status" id="load-status">جاري تحميل اللعبة...</p>
-              <div class="load-bar"><i id="load-fill"></i></div>
-              <p class="load-pct" id="load-pct"></p>
-              <p class="load-note" id="load-note"></p>
-            </div>
-            <div id="ejs-holder" hidden></div>
-            <iframe id="ia-frame" title="مشغّل اللعبة البديل" allow="autoplay; fullscreen; gamepad" allowfullscreen hidden></iframe>
-          </div>
-          <div class="player-bar">
-            <button type="button" id="btn-fs">⛶ ملء الشاشة</button>
-            <button type="button" id="btn-restart">↻ إعادة التشغيل</button>
-            <button type="button" id="btn-pause" disabled>❚❚ إيقاف مؤقت</button>
-            <button type="button" id="btn-sound" disabled>كتم الصوت</button>
-            <button type="button" id="btn-alt">المشغّل البديل</button>
-            <a class="alt" id="g-ia-link" href="#" target="_blank" rel="noopener">صفحة اللعبة في أرشيف الإنترنت ↗</a>
-            <span class="hint" id="player-hint">الحفظ والتحميل من قائمة المشغّل نفسه</span>
           </div>
         </div>
-
-        <div class="game-head">
-          <div class="gcover">
-            <div class="gfallback"><span id="g-fletter">؟</span><small id="g-fsys"></small></div>
-            <img id="g-cover" alt="" />
-          </div>
-          <div class="ginfo">
-            <h1 id="g-title"></h1>
-            <div class="badges" id="g-badges"></div>
-            <p class="desc" id="g-desc"></p>
-          </div>
-        </div>
-
-        <div class="game-cols">
-          <div class="panel-box">
-            <h2>طريقة التحكم</h2>
-            <ul id="g-controls"></ul>
-          </div>
-          <div class="panel-box">
-            <h2>عن هذه اللعبة</h2>
-            <div id="g-about"></div>
-          </div>
-        </div>
-
-        <section class="band" style="padding-bottom:.4rem">
-          <div class="sec-head">
-            <h2>ألعاب مشابهة</h2>
-            <span class="sub" id="sim-note"></span>
-          </div>
-          <div class="grid" id="sim-grid"></div>
-        </section>
-      </main>
+      </div>
     </div>
 
     <!-- ================= ABOUT VIEW ================= -->
@@ -562,7 +497,7 @@
         <section class="band">
           <div class="sec-head"><h2>عن موقع ألعاب زمان</h2></div>
           <div class="about-body">
-            <p><b>ألعاب زمان</b> مكتبة تفاعلية تحتفي بألعاب الفيديو الكلاسيكية: الألعاب الأصلية من أجهزة نينتندو وسوبر نينتندو وسيغا جينيسيس وسيغا ماستر سيستم وغيم بوي وغيم بوي أدفانس وغيم غير وأتاري وكوليكو فيجن — مختارة كلها لتعمل بسلاسة على الهواتف المحمولة بأزرار لمس على الشاشة، وكل لعبة لها صفحتها الخاصة هنا في الموقع مع مشغّل مدمج يعمل مباشرة في المتصفح — بدون تحميل ملفات وبدون تثبيت برامج وبدون تسجيل حساب.</p>
+            <p><b>ألعاب زمان</b> مكتبة تفاعلية تحتفي بألعاب الفيديو الكلاسيكية: الألعاب الأصلية من أجهزة نينتندو وسوبر نينتندو وسيغا جينيسيس وسيغا ماستر سيستم وغيم بوي وغيم بوي أدفانس وغيم غير وأتاري وكوليكو فيجن — مختارة كلها لتعمل بسلاسة على الهواتف المحمولة بأزرار لمس على الشاشة، وكل لعبة تفتح بضغطة واحدة ملء الشاشة بمشغّل مدمج يعمل مباشرة في المتصفح — بدون تحميل ملفات وبدون تثبيت برامج وبدون تسجيل حساب.</p>
             <h3>كيف يعمل الموقع؟</h3>
             <p>تأتي ملفات الألعاب من <b>مكتبة أرشيف الإنترنت العامة (Internet Archive)</b>، وهي مكتبة رقمية غير ربحية تحفظ تراث البرمجيات القديمة وتتيحه للجميع. موقعنا لا يستضيف أي ملفات ألعاب على خوادمه؛ عند الضغط على «العب الآن» يُبثّ ملف اللعبة من خوادم الأرشيف العامة ويعمل داخل مشغّل محاكاة (EmulatorJS) يعمل بالكامل في متصفحك.</p>
             <h3>حقوق الألعاب</h3>
@@ -577,19 +512,18 @@
         <div class="fcols">
           <div>
             <h3>ألعاب زمان</h3>
-            <p>مكتبة ألعاب كلاسيكية تفاعلية: 1,955 لعبة أصلية من أجهزة الزمن الجميل، مختارة كلها لتعمل بسلاسة باللمس على هاتفك — كل واحدة بصفحتها الخاصة ومشغّل مدمج داخل الموقع، اضغط والعب فوراً.</p>
+            <p>مكتبة ألعاب كلاسيكية تفاعلية: 1,955 لعبة أصلية من أجهزة الزمن الجميل، مختارة كلها لتعمل بسلاسة باللمس على هاتفك — اضغط أي لعبة وتفتح ملء الشاشة جاهزة للعب فوراً داخل الموقع.</p>
           </div>
           <div>
             <h3>أقسام الموقع</h3>
             <nav>
               <a href="#/">الرئيسية ومكتبة الألعاب</a>
-              <a href="#/systems">الأجهزة الكلاسيكية</a>
               <a href="#/about">عن الموقع</a>
             </nav>
           </div>
           <div>
             <h3>مصدر الألعاب</h3>
-            <p>تُبثّ ملفات الألعاب من <a href="https://archive.org/details/consolelivingroom" target="_blank" rel="noopener">مكتبة أرشيف الإنترنت العامة (Internet Archive)</a> وتعمل بمحاكي EmulatorJS داخل متصفحك. هذا الموقع لا يستضيف أي ملفات ألعاب، وجميع الحقوق محفوظة لأصحاب الألعاب الأصليين.</p>
+            <p>تُبثّ ملفات الألعاب من مكتبة أرشيف الإنترنت العامة (Internet Archive) وتعمل بمحاكي EmulatorJS داخل متصفحك. هذا الموقع لا يستضيف أي ملفات ألعاب، وجميع الحقوق محفوظة لأصحاب الألعاب الأصليين.</p>
           </div>
         </div>
         <p class="copyline">ألعاب زمان — ذكريات الزمن الجميل، تلعبها كما هي.</p>
@@ -601,27 +535,6 @@
     </script>
     <script>
       "use strict";
-      var SYS_AR = {
-        "NES": "نينتندو NES",
-        "SNES": "سوبر نينتندو",
-        "Sega Genesis": "سيغا جينيسيس",
-        "Game Boy": "غيم بوي",
-        "Game Boy Advance": "غيم بوي أدفانس",
-        "Game Boy Color": "غيم بوي كولور",
-        "Sega Master System": "سيغا ماستر سيستم",
-        "Game Gear": "غيم غير",
-        "Atari 2600": "أتاري 2600",
-        "Atari 5200": "أتاري 5200",
-        "Atari 7800": "أتاري 7800",
-        "ColecoVision": "كوليكو فيجن"
-      };
-      var SYS_SHORT = {
-        "NES": "NES", "SNES": "SNES", "Sega Genesis": "GENESIS",
-        "Game Boy": "GB", "Game Boy Advance": "GBA",
-        "Game Boy Color": "GBC", "Sega Master System": "SMS", "Game Gear": "GG",
-        "Atari 2600": "2600", "Atari 5200": "5200", "Atari 7800": "7800",
-        "ColecoVision": "COLECO"
-      };
       var SYS_TONE = {
         "NES": "#e84393", "SNES": "#7b61c9", "Sega Genesis": "#0090d9",
         "Game Boy": "#58b368", "Game Boy Advance": "#5b8def",
@@ -629,8 +542,6 @@
         "Atari 2600": "#e07b2a", "Atari 5200": "#d95f4b", "Atari 7800": "#d94f70",
         "ColecoVision": "#8e6bc8"
       };
-      var ROW_SYSTEMS = ["NES", "Sega Genesis", "Atari 2600", "SNES"];
-      var ROW_BANDS = ["band pink", "band sky", "band yellow", "band white"];
       var FEATURED = [
         "smb_nes_4", "super-mario-world-usa_202406", "sg_Sonic_Classics_Rev_1_1997_Sega_EU-US_en",
         "legend-of-zelda-the-a-link-to-the-past-usa_202501",
@@ -645,7 +556,7 @@
       GAMES.forEach(function (g) { byId[g.id] = g; });
       var playableCount = GAMES.filter(function (g) { return !!g.c; }).length;
 
-      var state = { q: "", sys: "all", sort: "pop", page: 1 };
+      var state = { q: "", sort: "pop", page: 1 };
 
       function $(id) { return document.getElementById(id); }
       function esc(v) {
@@ -657,7 +568,6 @@
         var n = parseInt(hex.slice(1), 16);
         return "rgba(" + ((n >> 16) & 255) + "," + ((n >> 8) & 255) + "," + (n & 255) + ",.13)";
       }
-      function sysName(s) { return SYS_AR[s] || s; }
       function gameHash(g) { return "#/game/" + encodeURIComponent(g.id); }
       function romUrl(g) {
         return "https://archive.org/download/" + g.id + "/" + encodeURIComponent(g.r);
@@ -667,49 +577,26 @@
       $("stat-total").textContent = GAMES.length.toLocaleString("en-US");
       $("stat-playable").textContent = playableCount.toLocaleString("en-US");
 
-      /* ---------- systems ---------- */
-      var counts = {};
-      GAMES.forEach(function (g) {
-        counts[g.s] = (counts[g.s] || 0) + 1;
-      });
-      var systems = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; });
-      $("stat-systems").textContent = systems.length;
-
-      function gotoSystem(s) {
-        state.sys = s; state.page = 1;
-        state.q = "";
-        $("q").value = "";
-        $("head-q").value = "";
-        if (location.hash !== "#/" && location.hash !== "") location.hash = "#/";
-        showHome();
-        renderChips(); render();
-        $("catalog-section").scrollIntoView({ behavior: "smooth" });
-      }
-
-      var sysGrid = $("sys-grid");
-      systems.forEach(function (s) {
-        var b = document.createElement("button");
-        b.type = "button"; b.className = "sys-card";
-        b.innerHTML =
-          '<span class="short" style="color:' + (SYS_TONE[s] || "#0090d9") + '">' + esc(SYS_SHORT[s] || s) + "</span>" +
-          '<span class="nm">' + esc(sysName(s)) + "</span>" +
-          '<span class="ct">' + counts[s].toLocaleString("en-US") + " لعبة · كلها تعمل باللمس</span>";
-        b.addEventListener("click", function () { gotoSystem(s); });
-        sysGrid.appendChild(b);
-      });
-
       /* ---------- cards ---------- */
       var playSVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
+      function shade(hex, f) {
+        var n = parseInt(hex.slice(1), 16);
+        function c(v) { return Math.max(0, Math.min(255, Math.round(v * f))); }
+        return "rgb(" + c((n >> 16) & 255) + "," + c((n >> 8) & 255) + "," + c(n & 255) + ")";
+      }
       function makeCard(g) {
-        var card = document.createElement("article");
-        card.className = "card";
+        var card = document.createElement("a");
+        card.className = "card"; card.href = gameHash(g);
+        card.setAttribute("data-game-id", g.id);
+        card.setAttribute("aria-label", "العب " + g.t + " ملء الشاشة");
 
-        var cover = document.createElement("a");
-        cover.className = "cover"; cover.href = gameHash(g);
-        cover.setAttribute("aria-label", "صفحة لعبة " + g.t);
-        var fb = document.createElement("div");
+        var cover = document.createElement("span");
+        cover.className = "cover";
+        var tone = SYS_TONE[g.s] || "#0090d9";
+        var fb = document.createElement("span");
         fb.className = "fallback";
-        fb.innerHTML = '<div><div class="fl">' + esc(g.t.charAt(0) || "?") + '</div><div class="fs">' + esc(g.s) + "</div></div>";
+        fb.style.background = "linear-gradient(140deg, " + shade(tone, 1.25) + " 0%, " + shade(tone, 0.62) + " 100%)";
+        fb.innerHTML = '<span class="fl">' + esc(g.t.charAt(0) || "?") + "</span>";
         cover.appendChild(fb);
         var img = document.createElement("img");
         img.src = "https://archive.org/services/img/" + g.id;
@@ -717,33 +604,19 @@
         img.loading = "lazy";
         img.addEventListener("error", function () { img.remove(); });
         cover.appendChild(img);
+        var pill = document.createElement("span");
+        pill.className = "play-pill"; pill.innerHTML = playSVG;
+        cover.appendChild(pill);
         card.appendChild(cover);
 
-        var h = document.createElement("h3");
-        var ha = document.createElement("a");
-        ha.href = gameHash(g); ha.textContent = g.t; ha.title = g.t;
-        h.appendChild(ha);
-        card.appendChild(h);
+        var title = document.createElement("span");
+        title.className = "card-title"; title.textContent = g.t; title.title = g.t;
+        card.appendChild(title);
 
-        var meta = document.createElement("p");
-        meta.className = "meta";
-        var badge = document.createElement("span");
-        badge.className = "badge"; badge.textContent = g.s;
-        var tone = SYS_TONE[g.s] || "#0090d9";
-        badge.style.background = toneBg(tone);
-        badge.style.color = tone;
-        meta.appendChild(badge);
-        if (g.y) {
-          var yr = document.createElement("span");
-          yr.className = "year"; yr.textContent = g.y;
-          meta.appendChild(yr);
-        }
+        var meta = document.createElement("span");
+        meta.className = "card-meta";
+        meta.textContent = g.y ? "سنة " + g.y + " · اضغط والعب" : "اضغط والعب فوراً";
         card.appendChild(meta);
-
-        var btn = document.createElement("a");
-        btn.className = "play"; btn.href = gameHash(g);
-        btn.innerHTML = playSVG + "<span>العب الآن</span>";
-        card.appendChild(btn);
         return card;
       }
 
@@ -756,36 +629,6 @@
       var popRow = $("pop-row");
       GAMES.slice(12, 30).forEach(function (g) { popRow.appendChild(makeCard(g)); });
 
-      var sysRows = $("sys-rows");
-      ROW_SYSTEMS.forEach(function (s, idx) {
-        var sec = document.createElement("section");
-        sec.className = ROW_BANDS[idx % ROW_BANDS.length];
-        var wrap = document.createElement("div");
-        wrap.className = "wrap";
-        var head = document.createElement("div");
-        head.className = "sec-head";
-        var list = GAMES.filter(function (g) { return g.s === s; });
-        head.innerHTML = "<h2>ألعاب " + esc(sysName(s)) + '</h2><span class="sub">' +
-          list.length.toLocaleString("en-US") + ' لعبة</span><span class="spacer"></span>';
-        var all = document.createElement("button");
-        all.type = "button"; all.className = "all-link"; all.textContent = "عرض الكل ‹";
-        all.addEventListener("click", function () { gotoSystem(s); });
-        head.appendChild(all);
-        var arrows = document.createElement("div");
-        arrows.className = "arrows";
-        arrows.innerHTML = '<button type="button" aria-label="السابق">›</button><button type="button" aria-label="التالي">‹</button>';
-        head.appendChild(arrows);
-        wrap.appendChild(head);
-        var row = document.createElement("div");
-        row.className = "row-scroll";
-        list.slice(0, 14).forEach(function (g) { row.appendChild(makeCard(g)); });
-        wrap.appendChild(row);
-        sec.appendChild(wrap);
-        sysRows.appendChild(sec);
-        arrows.children[0].addEventListener("click", function () { row.scrollBy({ left: 430, behavior: "smooth" }); });
-        arrows.children[1].addEventListener("click", function () { row.scrollBy({ left: -430, behavior: "smooth" }); });
-      });
-
       document.querySelectorAll("[data-scroll]").forEach(function (b) {
         b.addEventListener("click", function () {
           var row = $(b.getAttribute("data-scroll"));
@@ -794,33 +637,11 @@
       });
 
       /* ---------- catalog ---------- */
-      var grid = $("grid"), emptyEl = $("empty"), pager = $("pager"), chipsEl = $("chips");
-
-      function chipBtn(label, value, n) {
-        var b = document.createElement("button");
-        b.className = "chip"; b.type = "button";
-        b.setAttribute("aria-pressed", state.sys === value ? "true" : "false");
-        b.innerHTML = esc(label) + (n != null ? " <small>" + n.toLocaleString("en-US") + "</small>" : "");
-        b.addEventListener("click", function () {
-          state.sys = value; state.page = 1; renderChips(); render();
-        });
-        return b;
-      }
-      function renderChips() {
-        chipsEl.innerHTML = "";
-        chipsEl.appendChild(chipBtn("كل الأجهزة", "all", GAMES.length));
-        systems.forEach(function (s) {
-          chipsEl.appendChild(chipBtn(sysName(s), s, counts[s]));
-        });
-        var note = document.createElement("span");
-        note.className = "count-note"; note.id = "count-note";
-        chipsEl.appendChild(note);
-      }
+      var grid = $("grid"), emptyEl = $("empty"), pager = $("pager");
 
       function filtered() {
         var q = state.q.trim().toLowerCase();
         var list = GAMES.filter(function (g) {
-          if (state.sys !== "all" && g.s !== state.sys) return false;
           if (q && g.t.toLowerCase().indexOf(q) === -1) return false;
           return true;
         });
@@ -908,10 +729,21 @@
         $("catalog-section").scrollIntoView({ behavior: "smooth" });
       });
 
-      /* ---------- game page ---------- */
+      /* ---------- fullscreen player ---------- */
+      // ROMs stream from the Internet Archive's public download server.
+      // archive.org sends no CORS headers, so the fetch chain is:
+      //   1) direct archive.org fetch
+      //   2) our own tiny proxy: PROXY_BASE + encodeURIComponent(romUrl)
+      // and the whole chain retries once automatically before showing a
+      // clean in-player error with a retry button. Nothing is hosted here.
+      var PROXY_BASE = "https://alab-zaman-proxy.mousa-ambo2026.workers.dev/?url=";
+
       var currentGame = null;
       var ejsStartedFor = null;
-      var playerMode = "none"; // none | ejs | ia
+      var playerMode = "none"; // none | loading | ejs | error
+      var playToken = 0;
+      var isPaused = false;
+      var isMuted = false;
 
       function controlsFor(g) {
         var items = [
@@ -958,25 +790,36 @@
         return items;
       }
 
-      var isPaused = false;
-      var isMuted = false;
-
       function setPlayingUI(on) {
-        $("btn-pause").disabled = !on || playerMode !== "ejs";
-        $("btn-sound").disabled = !on || playerMode !== "ejs";
+        $("btn-pause").disabled = !on;
+        $("btn-sound").disabled = !on;
         if (!on) {
           isPaused = false; isMuted = false;
-          $("btn-pause").innerHTML = "❚❚ إيقاف مؤقت";
-          $("btn-sound").textContent = "كتم الصوت";
+          $("pause-label").textContent = "إيقاف مؤقت";
+          $("sound-label").textContent = "كتم الصوت";
         }
       }
 
-      function stopPlayer() {
-        var frame = $("ia-frame");
-        frame.src = "about:blank";
-        frame.hidden = true;
-        playerMode = "none";
+      function showLoad(status, pct) {
+        $("error-panel").hidden = true;
+        $("load-panel").hidden = false;
+        setLoad(status, pct);
+      }
+      function setLoad(status, pct) {
+        if ($("load-panel").hidden) return;
+        if (status != null) $("load-status").textContent = status;
+        if (typeof pct === "number" && isFinite(pct)) {
+          var p = Math.max(0, Math.min(100, Math.round(pct)));
+          $("load-fill").style.width = p + "%";
+          $("load-pct").textContent = p + "%";
+        }
+      }
+      function hideLoad() { $("load-panel").hidden = true; }
+      function showError() {
+        playerMode = "error";
+        hideLoad();
         setPlayingUI(false);
+        $("error-panel").hidden = false;
       }
 
       function fetchWithTimeout(url, ms) {
@@ -992,31 +835,8 @@
         });
       }
 
-      /* ----- Poki-style loading screen: spinner + live progress ----- */
-      function showLoad(status, pct) {
-        $("start-panel").hidden = true;
-        $("load-panel").hidden = false;
-        setLoad(status, pct);
-      }
-      function setLoad(status, pct) {
-        if ($("load-panel").hidden) return;
-        if (status != null) $("load-status").textContent = status;
-        if (typeof pct === "number" && isFinite(pct)) {
-          var p = Math.max(0, Math.min(100, Math.round(pct)));
-          $("load-fill").style.width = p + "%";
-          $("load-pct").textContent = p + "%";
-        }
-      }
-      function hideLoad() { $("load-panel").hidden = true; }
-
-      // The ROM streams only from the Internet Archive's public download
-      // server and is handed to EmulatorJS as a File — nothing is stored on
-      // this site and nothing is sent to any third party. The download
-      // reports real progress and retries once automatically on failure.
-      // If the direct read still fails, the game page falls back to the
-      // archive's own player embedded in this same page.
-      function downloadRom(g, attempt) {
-        return fetchWithTimeout(romUrl(g), 120000).then(function (res) {
+      function downloadFrom(url) {
+        return fetchWithTimeout(url, 120000).then(function (res) {
           if (!res.ok) throw new Error("http " + res.status);
           var total = Number(res.headers.get("Content-Length")) || 0;
           if (!res.body || !res.body.getReader) return res.blob();
@@ -1039,54 +859,54 @@
             if (/^\s*<(!doctype|html)/i.test(head)) throw new Error("error page");
             return blob;
           });
+        });
+      }
+
+      // Chain: direct -> proxy -> (one full retry) -> error panel.
+      function downloadRom(g, round) {
+        var direct = romUrl(g);
+        return downloadFrom(direct).catch(function () {
+          if (!PROXY_BASE) throw new Error("no proxy");
+          setLoad("جاري تحميل اللعبة...", null);
+          return downloadFrom(PROXY_BASE + encodeURIComponent(direct));
         }).catch(function (err) {
-          if (attempt < 2) {
+          if (round < 2) {
             setLoad("انقطع التحميل — إعادة المحاولة تلقائياً...", null);
             return new Promise(function (r) { setTimeout(r, 1200); }).then(function () {
-              return downloadRom(g, attempt + 1);
+              return downloadRom(g, round + 1);
             });
           }
           throw err;
         });
       }
 
-      // Background prefetch: the game file starts downloading the moment
-      // the game page opens, so pressing Play starts almost instantly.
-      var romPrefetch = { id: null, promise: null };
-      function prefetchRom(g) {
-        if (romPrefetch.id === g.id && romPrefetch.promise) return;
-        var p = downloadRom(g, 1);
-        p.then(null, function () {}); // mark handled; startEJS re-checks it
-        romPrefetch = { id: g.id, promise: p };
+      function enterFullscreen() {
+        var el = $("player-overlay");
+        try {
+          var p = null;
+          if (el.requestFullscreen) p = el.requestFullscreen();
+          else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+          if (p && p.catch) p.catch(function () {});
+        } catch (e) {}
+        // iPhone Safari has no element fullscreen: the fixed 100dvh
+        // overlay already covers the whole screen there.
       }
-      function fetchRom(g) {
-        if (romPrefetch.id === g.id && romPrefetch.promise) {
-          return romPrefetch.promise.catch(function () { return downloadRom(g, 1); });
-        }
-        return downloadRom(g, 1);
-      }
-
-      function fallbackToIA(g) {
-        if (playerMode === "ia") return;
-        startIA(g);
-        $("btn-alt").textContent = "المشغّل المدمج";
-        $("player-hint").textContent = "يعمل الآن بالمشغّل البديل داخل الصفحة";
+      function exitFullscreen() {
+        try {
+          if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+          else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen();
+        } catch (e) {}
       }
 
       function startEJS(g) {
-        if (ejsStartedFor && ejsStartedFor !== g.id) {
-          // EmulatorJS cannot be torn down cleanly; reload onto this game and autostart.
-          try { sessionStorage.setItem("ejs-autostart", g.id); } catch (e) {}
-          location.reload();
-          return;
-        }
-        if (playerMode === "ejs") return;
-        playerMode = "ejs";
-        $("ia-frame").hidden = true;
+        if (playerMode === "loading" || playerMode === "ejs") return;
+        playerMode = "loading";
+        var token = ++playToken;
+        $("info-sheet").hidden = true;
         showLoad("جاري تحميل اللعبة...", 2);
 
-        fetchRom(g).then(function (blob) {
-          if (currentGame !== g || $("view-game").hidden) return;
+        downloadRom(g, 1).then(function (blob) {
+          if (token !== playToken || currentGame !== g) return;
           setLoad("جاري تحميل المحاكي...", 94);
           ejsStartedFor = g.id;
           var holder = $("ejs-holder");
@@ -1099,79 +919,47 @@
           window.EJS_pathtodata = "https://cdn.emulatorjs.org/4.2.3/data/";
           window.EJS_startOnLoaded = true;
           window.EJS_color = "#00a0e6";
-          window.EJS_backgroundColor = "#101418";
+          window.EJS_backgroundColor = "#000000";
           window.EJS_backgroundImage = "https://archive.org/services/img/" + g.id;
           window.EJS_volume = 0.8;
           var started = false;
           window.EJS_ready = function () {
-            if (currentGame === g) setLoad("جاري بدء اللعبة...", 100);
+            if (token === playToken) setLoad("جاري بدء اللعبة...", 100);
           };
           window.EJS_onGameStart = function () {
             started = true;
+            if (token !== playToken) return;
+            playerMode = "ejs";
             hideLoad();
             setPlayingUI(true);
           };
-          var s = document.createElement("script");
-          s.src = "https://cdn.emulatorjs.org/4.2.3/data/loader.js";
-          s.integrity = "sha384-CwARP2ej7UlPGk5E0IPt89lxjdb3t7zStyLR6PL7Sg4xzHSrvXh/R4vbb4PrSv6U";
-          s.crossOrigin = "anonymous";
-          s.async = true;
-          s.onerror = function () { if (!started && currentGame === g) fallbackToIA(g); };
-          document.body.appendChild(s);
+          var sc = document.createElement("script");
+          sc.src = "https://cdn.emulatorjs.org/4.2.3/data/loader.js";
+          sc.integrity = "sha384-CwARP2ej7UlPGk5E0IPt89lxjdb3t7zStyLR6PL7Sg4xzHSrvXh/R4vbb4PrSv6U";
+          sc.crossOrigin = "anonymous";
+          sc.async = true;
+          sc.onerror = function () { if (!started && token === playToken) showError(); };
+          document.body.appendChild(sc);
           setTimeout(function () {
-            if (!started && playerMode === "ejs" && currentGame === g) fallbackToIA(g);
+            if (!started && token === playToken && playerMode === "loading") showError();
           }, 60000);
         }).catch(function () {
-          // Direct read blocked — run the archive's own player, embedded in
-          // this same page, so the game still plays here on the site.
-          if (currentGame === g) fallbackToIA(g);
+          if (token === playToken && currentGame === g) showError();
         });
       }
 
-      function startIA(g) {
-        if (ejsStartedFor) {
-          try { sessionStorage.setItem("ia-autostart", g.id); } catch (e) {}
-          location.reload();
-          return;
-        }
-        playerMode = "ia";
-        $("start-panel").hidden = true;
-        hideLoad();
-        setPlayingUI(false);
-        $("ejs-holder").hidden = true;
-        var frame = $("ia-frame");
-        frame.hidden = false;
-        frame.src = "https://archive.org/embed/" + g.id;
-      }
-
-      function renderGame(g) {
-        currentGame = g;
+      function renderGameInfo(g) {
         document.title = g.t + " — العبها الآن | ألعاب زمان";
+        $("ptitle").textContent = g.t;
         $("g-title").textContent = g.t;
-        var cover = $("g-cover");
-        $("g-fletter").textContent = g.t.charAt(0) || "؟";
-        $("g-fsys").textContent = g.s;
-        cover.style.display = "";
-        cover.src = "https://archive.org/services/img/" + g.id;
-        cover.alt = "غلاف لعبة " + g.t;
-        cover.onerror = function () { cover.style.display = "none"; };
-
-        var badges = $("g-badges");
-        badges.innerHTML = "";
-        function addBadge(txt, style) {
-          var b = document.createElement("span");
-          b.className = "badge"; b.textContent = txt;
-          if (style) { b.style.background = style.bg; b.style.color = style.fg; }
-          badges.appendChild(b);
-        }
-        var tone = SYS_TONE[g.s] || "#0090d9";
-        addBadge(sysName(g.s), { bg: toneBg(tone), fg: tone });
-        if (g.y) addBadge("سنة " + g.y, { bg: "#fff3d6", fg: "#a87400" });
-        addBadge("تُ لعب داخل الموقع · باللمس", { bg: "#dcf7e8", fg: "#128a4c" });
-
+        $("g-year").textContent = g.y ? "صدرت سنة " + g.y : "";
         $("g-desc").textContent = g.d || "";
-        $("g-ia-link").href = "https://archive.org/details/" + g.id;
-
+        var lc = $("load-cover");
+        lc.hidden = true;
+        lc.onload = function () { lc.hidden = false; };
+        lc.onerror = function () { lc.hidden = true; };
+        lc.src = "https://archive.org/services/img/" + g.id;
+        lc.alt = "غلاف لعبة " + g.t;
         var ul = $("g-controls");
         ul.innerHTML = "";
         controlsFor(g).forEach(function (it) {
@@ -1179,113 +967,111 @@
           li.innerHTML = it;
           ul.appendChild(li);
         });
-
-        var about = $("g-about");
-        about.innerHTML = "";
-        var p1 = document.createElement("p");
-        p1.innerHTML = "النسخة الأصلية من لعبة <b>" + esc(g.t) + "</b> على جهاز <b>" + esc(sysName(g.s)) + "</b>" +
-          (g.y ? "، صدرت عام <b>" + esc(g.y) + "</b>" : "") +
-          ". تعمل هنا بمحاكاة كاملة داخل متصفحك، بصورتها وصوتها الأصليين كما صدرت تماماً.";
-        about.appendChild(p1);
-        var p2 = document.createElement("p");
-        p2.textContent = "ملف اللعبة يُبثّ من مكتبة أرشيف الإنترنت العامة ويعمل بمحاكي EmulatorJS داخل هذه الصفحة — لا يُخزَّن أي ملف على هذا الموقع.";
-        about.appendChild(p2);
-
-        // reset player UI — Poki-style: big cover art + one central Play button
-        stopPlayer();
-        $("ejs-holder").hidden = true;
-        $("ejs-holder").innerHTML = "";
-        hideLoad();
-        $("load-note").classList.remove("show");
-        $("load-note").textContent = "";
-        $("load-fill").style.width = "0%";
-        $("load-pct").textContent = "";
-        $("start-panel").hidden = false;
-        $("start-title").textContent = g.t;
-        $("start-fallback").textContent = g.t.charAt(0) || "؟";
-        var sc = $("start-cover");
-        sc.hidden = true;
-        sc.onload = function () { sc.hidden = false; };
-        sc.onerror = function () { sc.hidden = true; };
-        sc.src = "https://archive.org/services/img/" + g.id;
-        var sm = $("start-meta");
-        sm.innerHTML = "";
-        var mb = document.createElement("span");
-        mb.className = "badge"; mb.textContent = sysName(g.s);
-        sm.appendChild(mb);
-        if (g.y) {
-          var yb = document.createElement("span");
-          yb.className = "badge"; yb.textContent = "سنة " + g.y;
-          sm.appendChild(yb);
-        }
-        $("btn-alt").textContent = "المشغّل البديل";
-        $("player-hint").textContent = "الحفظ والتحميل من قائمة المشغّل نفسه";
-        // Start downloading the game file in the background right away,
-        // so the single Play click starts the game almost instantly.
-        prefetchRom(g);
-
-        // similar games
         var sim = $("sim-grid");
         sim.innerHTML = "";
-        var simList = GAMES.filter(function (x) { return x.s === g.s && x.id !== g.id; }).slice(0, 8);
-        simList.forEach(function (x) { sim.appendChild(makeCard(x)); });
-        $("sim-note").textContent = "المزيد من ألعاب " + sysName(g.s);
-
-        // autostart after reload-based player switch
-        try {
-          if (sessionStorage.getItem("ejs-autostart") === g.id) {
-            sessionStorage.removeItem("ejs-autostart");
-            startEJS(g);
-          } else if (sessionStorage.getItem("ia-autostart") === g.id) {
-            sessionStorage.removeItem("ia-autostart");
-            startIA(g);
-          }
-        } catch (e) {}
+        GAMES.filter(function (x) { return x.s === g.s && x.id !== g.id; })
+          .slice(0, 8)
+          .forEach(function (x) { sim.appendChild(makeCard(x)); });
       }
 
-      $("btn-start").addEventListener("click", function () {
+      // One tap on a tile: fullscreen player opens and the game loads
+      // immediately — no intermediate page, no second Play button.
+      function openGame(g, fromTap) {
+        if (ejsStartedFor && ejsStartedFor !== g.id) {
+          // EmulatorJS cannot be torn down cleanly; reload onto this game,
+          // which autostarts in the fullscreen overlay on load.
+          location.hash = gameHash(g);
+          location.reload();
+          return;
+        }
+        if (currentGame === g && !$("view-game").hidden && playerMode !== "none" && playerMode !== "error") {
+          return;
+        }
+        currentGame = g;
+        playerMode = "none";
+        setPlayingUI(false);
+        $("ejs-holder").hidden = true;
+        $("ejs-holder").innerHTML = "";
+        $("error-panel").hidden = true;
+        $("info-sheet").hidden = true;
+        $("load-fill").style.width = "0%";
+        $("load-pct").textContent = "";
+        renderGameInfo(g);
+        $("view-home").hidden = true;
+        $("view-about").hidden = true;
+        $("view-game").hidden = false;
+        document.body.style.overflow = "hidden";
+        if (location.hash !== gameHash(g)) location.hash = gameHash(g);
+        if (fromTap) enterFullscreen();
+        startEJS(g);
+      }
+
+      function closeGame() {
+        playToken++;
+        exitFullscreen();
+        document.body.style.overflow = "";
+        if (ejsStartedFor) {
+          // Reload onto home so the emulator is fully torn down.
+          location.hash = "#/";
+          location.reload();
+          return;
+        }
+        playerMode = "none";
+        currentGame = null;
+        location.hash = "#/";
+        showHome();
+        setNav("home");
+      }
+
+      // Tile tap interception keeps the fullscreen request inside the
+      // user's tap gesture (required by browsers).
+      document.addEventListener("click", function (e) {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        var card = e.target.closest ? e.target.closest("a.card[data-game-id]") : null;
+        if (!card) return;
+        var g = byId[card.getAttribute("data-game-id")];
+        if (!g) return;
+        e.preventDefault();
+        openGame(g, true);
+      });
+
+      $("btn-close").addEventListener("click", closeGame);
+      $("btn-retry").addEventListener("click", function () {
         if (!currentGame) return;
+        if (ejsStartedFor) { location.reload(); return; }
+        playerMode = "none";
         startEJS(currentGame);
       });
-      $("btn-alt").addEventListener("click", function () {
-        if (!currentGame) return;
-        if (playerMode === "ia") {
-          stopPlayer(); renderGame(currentGame); startEJS(currentGame);
-        } else {
-          startIA(currentGame);
-          $("btn-alt").textContent = "المشغّل المدمج";
-        }
+      $("btn-info").addEventListener("click", function () {
+        $("info-sheet").hidden = !$("info-sheet").hidden;
+      });
+      $("btn-info-close").addEventListener("click", function () {
+        $("info-sheet").hidden = true;
       });
       $("btn-restart").addEventListener("click", function () {
         if (!currentGame) return;
-        if (playerMode === "ia") {
-          var frame = $("ia-frame");
-          frame.src = "https://archive.org/embed/" + currentGame.id;
-        } else if (playerMode === "ejs") {
-          try { sessionStorage.setItem("ejs-autostart", currentGame.id); } catch (e) {}
-          location.reload();
-        } else {
-          startEJS(currentGame);
-        }
+        if (ejsStartedFor) location.reload();
+        else { playerMode = "none"; startEJS(currentGame); }
       });
       $("btn-fs").addEventListener("click", function () {
-        var stage = $("player-stage");
-        if (document.fullscreenElement || document.webkitFullscreenElement) {
-          if (document.exitFullscreen) document.exitFullscreen();
-          else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
-        } else if (stage.requestFullscreen) stage.requestFullscreen();
-        else if (stage.webkitRequestFullscreen) stage.webkitRequestFullscreen();
+        if (document.fullscreenElement || document.webkitFullscreenElement) exitFullscreen();
+        else enterFullscreen();
       });
+      // No native element fullscreen (iPhone): the overlay is already
+      // full-viewport, so hide the button instead of showing a dead one.
+      if (!document.documentElement.requestFullscreen && !document.documentElement.webkitRequestFullscreen) {
+        $("btn-fs").hidden = true;
+      }
       $("btn-pause").addEventListener("click", function () {
         var emu = window.EJS_emulator;
         if (!emu || playerMode !== "ejs") return;
         try {
           if (isPaused) {
             emu.play(); isPaused = false;
-            $("btn-pause").innerHTML = "❚❚ إيقاف مؤقت";
+            $("pause-label").textContent = "إيقاف مؤقت";
           } else {
             emu.pause(); isPaused = true;
-            $("btn-pause").innerHTML = "▶ استئناف";
+            $("pause-label").textContent = "استئناف";
           }
         } catch (e) {}
       });
@@ -1295,7 +1081,7 @@
         try {
           isMuted = !isMuted;
           emu.setVolume(isMuted ? 0 : 0.8);
-          $("btn-sound").textContent = isMuted ? "تشغيل الصوت" : "كتم الصوت";
+          $("sound-label").textContent = isMuted ? "تشغيل الصوت" : "كتم الصوت";
         } catch (e) {}
       });
 
@@ -1306,6 +1092,8 @@
         });
       }
       function showHome() {
+        playToken++;
+        document.body.style.overflow = "";
         $("view-home").hidden = false;
         $("view-game").hidden = true;
         $("view-about").hidden = true;
@@ -1313,52 +1101,36 @@
       }
       function route() {
         var hash = location.hash || "#/";
-        if (ejsStartedFor) {
-          var targetId = hash.indexOf("#/game/") === 0 ? decodeURIComponent(hash.slice(7)) : null;
-          if (targetId !== ejsStartedFor) {
-            // EmulatorJS cannot be stopped cleanly; reload onto the new route.
-            location.reload();
-            return;
-          }
-        }
         if (hash.indexOf("#/game/") === 0) {
           var id = decodeURIComponent(hash.slice(7));
           var g = byId[id];
           if (!g) { location.hash = "#/"; return; }
-          if (currentGame === g && playerMode !== "none") {
-            $("view-home").hidden = true;
-            $("view-about").hidden = true;
-            $("view-game").hidden = false;
-            window.scrollTo({ top: 0 });
-            return;
-          }
-          $("view-home").hidden = true;
-          $("view-about").hidden = true;
-          $("view-game").hidden = false;
+          if (ejsStartedFor && ejsStartedFor !== g.id) { location.reload(); return; }
           setNav("");
-          renderGame(g);
-          window.scrollTo({ top: 0 });
+          openGame(g, false);
         } else if (hash === "#/about") {
+          if (ejsStartedFor) { location.reload(); return; }
+          playToken++;
+          document.body.style.overflow = "";
           $("view-home").hidden = true;
           $("view-game").hidden = true;
           $("view-about").hidden = false;
           setNav("about");
           document.title = "عن الموقع | ألعاب زمان";
           window.scrollTo({ top: 0 });
-        } else if (hash === "#/systems") {
-          showHome();
-          setNav("systems");
-          setTimeout(function () {
-            $("systems-section").scrollIntoView({ behavior: "smooth" });
-          }, 30);
         } else {
+          if (ejsStartedFor) { location.reload(); return; }
           showHome();
           setNav("home");
+          if (hash === "#/systems") {
+            setTimeout(function () {
+              $("catalog-section").scrollIntoView({ behavior: "smooth" });
+            }, 30);
+          }
         }
       }
       window.addEventListener("hashchange", route);
 
-      renderChips();
       render();
       route();
     </script>
