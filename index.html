@@ -6,14 +6,16 @@
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="data:," />
     <title>ألعاب زمان — العب مجاناً على هاتفك باللمس</title>
-    <meta name="description" content="ألعاب زمان: ألعاب لمس حديثة وألعاب كلاسيكية مختارة لتعمل بسلاسة على هاتفك. اضغط أي لعبة والعب فوراً داخل الموقع، بدون تحميل وبدون تسجيل." />
+    <meta name="description" content="ألعاب زمان: 537 لعبة حقيقية حديثة و320 لعبة كلاسيكية من زمن جميل، مختارة لتعمل بسلاسة على هاتفك. اضغط أي لعبة والعب فوراً داخل الموقع، بدون تحميل وبدون تسجيل." />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="ألعاب زمان — العب فوراً على هاتفك" />
-    <meta property="og:description" content="ألعاب لمس حديثة وألعاب زمان الكلاسيكية: ألغاز، مهارة، اكشن، سباق، قتال وأركيد. اضغط والعب فوراً على هاتفك." />
+    <meta property="og:description" content="537 لعبة حقيقية حديثة وألعاب زمان الكلاسيكية: ألغاز، مهارة، اكشن، سباق، قتال وأركيد. اضغط والعب فوراً على هاتفك." />
     <meta name="twitter:card" content="summary" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
+    <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://cdn.emulatorjs.org" crossorigin />
     <link rel="preconnect" href="https://archive.org" crossorigin />
     <style>
@@ -96,8 +98,8 @@
       .tile img.cover{ object-fit:contain; transition:transform .25s ease; }
       .tile:hover img.cover{ transform:scale(1.04); }
 
-      .tile img.cover.touch-cover{ object-fit:cover; }
-      .tile:hover img.cover.touch-cover{ transform:scale(1.05); }
+      .tile img.cover.gm-cover{ object-fit:cover; }
+      .tile:hover img.cover.gm-cover{ transform:scale(1.05); }
       .zaman-head{ padding:2rem 14px .4rem; text-align:center; }
       .zaman-head h2{ margin:0; font-size:2.1rem; line-height:1.2; }
       .zaman-head h2 .z{ color:var(--blue-d); }
@@ -213,14 +215,17 @@
         width:100%; height:100dvh; border-radius:0;
       }
       #ejs-holder{ position:absolute; inset:0; }
-      #touch-holder{ position:absolute; inset:0; background:#fff; }
-      #touch-frame{ position:absolute; inset:0; width:100%; height:100%; border:0; display:block; background:#fff; }
-      .game-wrap.touch .player-shell{
+      #gm-holder{ position:absolute; inset:0; background:#000; }
+      #gm-frame{ position:absolute; inset:0; width:100%; height:100%; border:0; display:block; background:#000; }
+      .game-wrap.gm-p .player-shell{
         aspect-ratio:3/4; width:min(100%, calc((100dvh - 235px) * 3 / 4));
       }
-      .game-wrap.touch .game-bar{ width:min(100%, calc((100dvh - 235px) * 3 / 4)); }
-      .game-wrap.touch .gname{ direction:rtl; }
-      .player-shell:fullscreen #touch-holder, .player-shell.fs-fallback #touch-holder{ inset:0; }
+      .game-wrap.gm-p .game-bar{ width:min(100%, calc((100dvh - 235px) * 3 / 4)); }
+      .game-wrap.gm-l .player-shell{
+        aspect-ratio:16/9; width:min(100%, calc((100dvh - 235px) * 16 / 9));
+      }
+      .game-wrap.gm-l .game-bar{ width:min(100%, calc((100dvh - 235px) * 16 / 9)); }
+      .player-shell:fullscreen #gm-holder, .player-shell.fs-fallback #gm-holder{ inset:0; }
       #ejs-frame{
         position:absolute; inset:0; width:100%; height:100%;
         border:0; display:block; background:#000;
@@ -395,7 +400,7 @@
       footer nav a{ color:var(--ink); text-decoration:none; font-weight:800; }
       footer nav a:hover{ color:var(--blue-d); }
       @media (max-width:640px){
-        #btn-pause, #btn-sound, #btn-restart{ display:none; }
+        #btn-pause, #btn-sound{ display:none; }
         .game-bar .gname{ font-size:1.02rem; }
       }
       @media (prefers-reduced-motion: reduce){
@@ -420,9 +425,9 @@
     </header>
 
     <main id="view-home">
-      <h1 class="sr-only">ألعاب زمان — العب ألعاب لمس حديثة وألعاباً كلاسيكية مجاناً على هاتفك</h1>
+      <h1 class="sr-only">ألعاب زمان — العب 537 لعبة حقيقية حديثة و320 لعبة كلاسيكية مجاناً على هاتفك</h1>
       <div class="mosaic" id="home-mosaic"></div>
-      <div id="home-touch-bands"></div>
+      <div id="home-gm-bands"></div>
       <section class="zaman-head" aria-label="ألعاب زمان">
         <h2>ألعاب <span class="z">زمان</span></h2>
         <p>320 لعبة كلاسيكية من زمن جميل — ماريو وسونيك وزيلدا وغيرها، بأزرار لمس بسيطة على هاتفك.</p>
@@ -474,7 +479,7 @@
             <button type="button" class="retry-btn" id="btn-retry">حاول مرة ثانية</button>
           </div>
           <div id="ejs-holder" hidden></div>
-          <div id="touch-holder" hidden></div>
+          <div id="gm-holder" hidden></div>
           <div class="touch-ui" id="touch-ui" hidden></div>
           <button type="button" class="fs-exit" id="btn-fs-exit" aria-label="الخروج من ملء الشاشة">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -516,7 +521,7 @@
     <footer>
       <div class="fwrap">
         <div class="flogo">ألعاب <span class="z">زمان</span></div>
-        <p style="margin:0">ألعاب لمس حديثة وألعاب زمان الكلاسيكية، مختارة لتعمل بسلاسة على هاتفك — اضغط أي لعبة والعب فوراً داخل الموقع، بدون تحميل وبدون تسجيل.</p>
+        <p style="margin:0">537 لعبة حقيقية حديثة و320 لعبة من ألعاب زمان الكلاسيكية، مختارة لتعمل بسلاسة على هاتفك — اضغط أي لعبة والعب فوراً داخل الموقع، بدون تحميل وبدون تسجيل.</p>
         <nav id="footer-nav" aria-label="تصنيفات الألعاب"></nav>
         <p style="margin:0">جميع الألعاب والعلامات التجارية ملك لأصحابها الأصليين، والموقع للاستمتاع بذكريات الزمن الجميل.</p>
       </div>
@@ -548,20 +553,33 @@
       var PROXY_BASE = "https://alab-zaman-proxy.mousa-ambo2026.workers.dev/?url=";
 
       var CATS = [
-        { key: "popular",   name: "ألعاب شهيرة",      color: "#fff0a3", icon: "flame" },
-        { key: "puzzle",    name: "ألعاب ألغاز",      color: "#e3dcff", icon: "puzzle" },
-        { key: "skill",     name: "ألعاب مهارة",      color: "#d2f4e8", icon: "target" },
-        { key: "board",     name: "ألعاب ورق وطاولة", color: "#ffe8d6", icon: "cards" },
-        { key: "arcade",    name: "ألعاب أركيد",      color: "#f3d9ff", icon: "joystick" },
-        { key: "action",    name: "ألعاب اكشن",       color: "#ffe3c2", icon: "burst" },
-        { key: "sports",    name: "ألعاب رياضة",      color: "#c9f2d4", icon: "ball" },
-        { key: "platform",  name: "ألعاب منصة",       color: "#ffd9e8", icon: "flag" },
-        { key: "racing",    name: "ألعاب سباق وسيارات", color: "#cdeaff", icon: "wheel" },
-        { key: "fighting",  name: "ألعاب قتال",       color: "#ffd2d2", icon: "bolt" },
-        { key: "adventure", name: "ألعاب مغامرة",     color: "#fff3cf", icon: "compass" }
+        { key: "popular",     name: "ألعاب شهيرة",        color: "#fff0a3", icon: "flame" },
+        { key: "puzzle",      name: "ألعاب ألغاز",        color: "#e3dcff", icon: "puzzle" },
+        { key: "skill",       name: "ألعاب مهارة",        color: "#d2f4e8", icon: "target" },
+        { key: "arcade",      name: "ألعاب أركيد",        color: "#f3d9ff", icon: "joystick" },
+        { key: "racing",      name: "ألعاب سباق وسيارات", color: "#cdeaff", icon: "wheel" },
+        { key: "adventure",   name: "ألعاب مغامرة",       color: "#fff3cf", icon: "compass" },
+        { key: "shooter",     name: "ألعاب إطلاق نار",    color: "#ffd9d9", icon: "crosshair" },
+        { key: "sports",      name: "ألعاب رياضة",        color: "#c9f2d4", icon: "ball" },
+        { key: "action",      name: "ألعاب اكشن",         color: "#ffe3c2", icon: "burst" },
+        { key: "girls",       name: "ألعاب بنات",         color: "#ffd6ec", icon: "heart" },
+        { key: "clicker",     name: "ألعاب نقر",          color: "#ffe9b8", icon: "tap" },
+        { key: "3d",          name: "ألعاب ثلاثي الأبعاد", color: "#d6e4ff", icon: "cube" },
+        { key: "multiplayer", name: "ألعاب جماعية",       color: "#d0f0ff", icon: "users" },
+        { key: "stickman",    name: "ألعاب ستيك مان",     color: "#e8e8e8", icon: "stickman" },
+        { key: "boys",        name: "ألعاب أولاد",        color: "#cfe8ff", icon: "rocket" },
+        { key: "football",    name: "ألعاب كرة قدم",      color: "#d8f3c5", icon: "football" },
+        { key: "cooking",     name: "ألعاب طبخ",          color: "#ffe4cc", icon: "chef" },
+        { key: "io",          name: "ألعاب io",           color: "#d9f6f0", icon: "globe" },
+        { key: "2player",     name: "ألعاب لاعبان",       color: "#e6dcff", icon: "versus" },
+        { key: "platform",    name: "ألعاب منصة",         color: "#ffd9e8", icon: "flag" },
+        { key: "fighting",    name: "ألعاب قتال",         color: "#ffd2d2", icon: "bolt" }
       ];
-      // Touch games lead the home page in these bands, in this order.
-      var TOUCH_CAT_KEYS = ["popular", "puzzle", "skill", "board", "arcade", "action", "sports"];
+      // Real games lead the home page in these bands, in this order.
+      var GM_CAT_KEYS = ["puzzle", "skill", "arcade", "racing", "adventure",
+                         "shooter", "sports", "action", "girls", "clicker",
+                         "3d", "multiplayer", "stickman", "boys", "football",
+                         "cooking", "io", "2player"];
       // The classic catalog keeps its own bands under the ألعاب زمان heading.
       var CLASSIC_CAT_KEYS = ["popular", "platform", "puzzle", "action", "racing",
                               "sports", "fighting", "arcade", "adventure"];
@@ -581,156 +599,60 @@
         joystick: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5.5" r="3"/><path d="M12 8.5V15"/><path d="M4 21v-2.5A3.5 3.5 0 0 1 7.5 15h9A3.5 3.5 0 0 1 20 18.5V21z"/></svg>',
         compass: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>',
         target: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>',
-        cards: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="12" height="15" rx="2.5" transform="rotate(-8 9 13)"/><rect x="10" y="3" width="12" height="15" rx="2.5" transform="rotate(8 16 10)"/></svg>'
+        crosshair: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>',
+        heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8 3.8c0 5.7-8 10.7-8 10.7z"/></svg>',
+        tap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="9" r="3.2"/><path d="M10 2.5v2M10 13.5v2M3.5 9h2M14.5 9h2M5.4 4.4l1.4 1.4M14.6 4.4l-1.4 1.4"/><path d="M13 21l-1.8-5.2a1.8 1.8 0 0 1 3.4-1.1L16 18l2.6-1.6a1.8 1.8 0 0 1 2.2 2.7L17.5 21z"/></svg>',
+        cube: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>',
+        users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M3 20c.7-3.2 3-5 6-5s5.3 1.8 6 5"/><circle cx="17" cy="9.5" r="2.8"/><path d="M16.5 15.2c2.4.3 4 1.9 4.5 4.8"/></svg>',
+        stickman: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.6"/><path d="M12 8v6M6 10.5L12 12l6-2.5M12 14l-3.5 7M12 14l3.5 7"/></svg>',
+        rocket: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5c3 2.2 4.5 6 4.5 10l-4.5 4-4.5-4c0-4 1.5-7.8 4.5-10z"/><circle cx="12" cy="9" r="2"/><path d="M7.5 13L4 17l3.5.5M16.5 13L20 17l-3.5.5M10 19c.5 1.2 1.2 2 2 2.5.8-.5 1.5-1.3 2-2.5"/></svg>',
+        football: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8.2l3 2.2-1.2 3.6h-3.6L9 10.4zM12 3v5.2M20.6 9.8L15 10.4M17.8 19.4l-4-5.4M6.2 19.4l4-5.4M3.4 9.8L9 10.4"/></svg>',
+        chef: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 13.5A4.5 4.5 0 1 1 8.6 4.8a5 5 0 0 1 6.8 0A4.5 4.5 0 1 1 17 13.5V18H7z"/><path d="M7 21h10"/></svg>',
+        globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>',
+        versus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="7" r="3"/><path d="M2.5 20c.5-3 2-4.5 4-4.5s3.5 1.5 4 4.5"/><circle cx="17.5" cy="7" r="3"/><path d="M13.5 20c.5-3 2-4.5 4-4.5s3.5 1.5 4 4.5"/></svg>'
       };
       var TONES = ["#ff5d8f", "#009cff", "#ffb800", "#2fbf71", "#7b61c9", "#ef7d3c", "#00b8a9", "#e84393", "#5b8def", "#f2604c"];
 
-      /* ---------- modern touch games (open-source, hosted in games/) ---------- */
-      // Each game is one self-contained HTML file with native touch controls,
-      // served next to this page at games/<slug>.html and loaded straight
-      // into the player frame on tap — no press-to-play step, like Poki.
-      var ICON_ART = {
-        grid2048: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/><circle cx="12" cy="12" r="1.6" fill="#fff" stroke="none"/>',
-        bird: '<path d="M4 15c5 1 8-1 10-5l4-3-1 5c2 1 3 3 3 5-3 4-8 6-12 4l-4 1 2-4c-1-1-2-2-2-3z"/><circle cx="15" cy="9" r="1.1" fill="#fff" stroke="none"/>',
-        dino: '<path d="M6 21v-6l-2-3 5-1 1-6 6-2 2 4-4 2 1 5 3 2v5h-4v-4H9v4z"/><circle cx="15" cy="6" r="1" fill="#fff" stroke="none"/>',
-        pac: '<path d="M20 12L12 12 18 5a9 9 0 1 0 0 14z"/><circle cx="10" cy="7" r="1.2" fill="#fff" stroke="none"/>',
-        blocks: '<rect x="3" y="14" width="6" height="6"/><rect x="9" y="14" width="6" height="6"/><rect x="15" y="14" width="6" height="6"/><rect x="9" y="8" width="6" height="6"/><rect x="9" y="2" width="6" height="6"/>',
-        snake: '<path d="M4 18c6 0 4-6 10-6h4"/><circle cx="19" cy="12" r="2.4"/><circle cx="6" cy="6" r="2.2"/>',
-        bubbles: '<circle cx="8" cy="8" r="4.5"/><circle cx="16.5" cy="6.5" r="3.5"/><circle cx="15" cy="15" r="5"/><circle cx="6.5" cy="17" r="3"/>',
-        asteroid: '<path d="M12 3l6 3 3 6-3 7-7 2-6-4-1-7 4-5z"/><circle cx="10" cy="10" r="2"/><circle cx="16" cy="15" r="1.4"/>',
-        bricks: '<path d="M3 5h18M3 10h18M9 5v5M15 5v5M6 10v5M12 10v5M18 10v5"/><circle cx="12" cy="18" r="1.8" fill="#fff" stroke="none"/><path d="M6 21h12"/>',
-        invader: '<path d="M7 4h10v3h3v6h-3v3h-3v-3h-4v3H7v-3H4V7h3z"/><circle cx="9" cy="10" r="1.2" fill="#fff" stroke="none"/><circle cx="15" cy="10" r="1.2" fill="#fff" stroke="none"/>',
-        frog: '<circle cx="7.5" cy="7" r="3"/><circle cx="16.5" cy="7" r="3"/><path d="M4 15c0-3 3.5-5 8-5s8 2 8 5-3.5 6-8 6-8-3-8-6z"/><circle cx="7.5" cy="7" r="1" fill="#fff" stroke="none"/><circle cx="16.5" cy="7" r="1" fill="#fff" stroke="none"/>',
-        link: '<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 1 0-6-6l-1.5 1.5"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 1 0 6 6L12.5 17.5"/>',
-        sudoku: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/><circle cx="6" cy="6" r="1.2" fill="#fff" stroke="none"/><circle cx="18" cy="12" r="1.2" fill="#fff" stroke="none"/><circle cx="12" cy="18" r="1.2" fill="#fff" stroke="none"/>',
-        word: '<rect x="3" y="4" width="8" height="8" rx="2"/><rect x="13" y="4" width="8" height="8" rx="2"/><rect x="3" y="14" width="8" height="8" rx="2"/><rect x="13" y="14" width="8" height="8" rx="2"/><path d="M6 8h2M16 8h2M6 18h2"/>',
-        hangman: '<path d="M5 21h10M8 21V3h9v4"/><circle cx="17" cy="10" r="3"/><path d="M17 13v4M14 15h6"/>',
-        bomb: '<circle cx="11" cy="14" r="7"/><path d="M15 8l2-3M17 5l1-2M19 6h2M20 3l1-1"/>',
-        cards2: '<rect x="3" y="6" width="11" height="15" rx="2.5"/><rect x="10" y="3" width="11" height="15" rx="2.5"/><path d="M15.5 7l1.2 2.4L19 10l-2.3.6L15.5 13l-1.2-2.4L12 10l2.3-.6z"/>',
-        tile: '<rect x="5" y="3" width="14" height="18" rx="3"/><circle cx="12" cy="10" r="3.4"/><path d="M8.5 17h7"/>',
-        slide: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h12M15 9v6M9 15v6M15 15h6"/>',
-        code: '<circle cx="6" cy="7" r="2.6"/><circle cx="12" cy="7" r="2.6"/><circle cx="18" cy="7" r="2.6"/><circle cx="6" cy="16" r="2.6"/><circle cx="12" cy="16" r="2.6"/><path d="M17 14l4 4M21 14l-4 4"/>',
-        simon: '<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="2.6"/>',
-        nono: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/><path d="M3 3h6v6H3zM15 15h6v6h-6z" fill="#fff" stroke="none" opacity=".85"/>',
-        bulb: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1.2-1 2.1h-5c0-.9-.3-1.6-1-2.1A6 6 0 0 1 12 3z"/>',
-        maze: '<path d="M4 4h16v16H4zM4 9h11M9 9v6M9 15h7M16 9v11"/><circle cx="6.5" cy="6.5" r="1.3" fill="#fff" stroke="none"/>',
-        quiz: '<path d="M9.5 9a2.8 2.8 0 1 1 4.4 2.2c-.9.5-1.9 1.2-1.9 2.8"/><circle cx="12" cy="18.5" r="1.3" fill="#fff" stroke="none"/><circle cx="12" cy="12" r="9.5"/>',
-        star: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/>',
-        jump: '<path d="M12 20V7M6 12l6-6 6 6"/><path d="M4 21h16"/>',
-        road: '<path d="M7 21L10 3M17 21L14 3"/><path d="M12 6v3M12 12v3M12 18v2"/>',
-        tower: '<path d="M5 21h14M7 21v-4h10v4M8.5 17v-4h7v4M10 13V9h4v4M11 9V5h2v4"/>',
-        hole: '<circle cx="12" cy="12" r="4.5" fill="#fff" stroke="none"/><circle cx="12" cy="12" r="8.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/>',
-        tap: '<circle cx="12" cy="10" r="4"/><circle cx="12" cy="10" r="8"/><path d="M12 18v3"/>',
-        rps: '<circle cx="8" cy="8" r="4"/><path d="M14 5l7 7M21 5l-7 7"/><path d="M4 20c3-4 6-4 8 0 2-4 5-4 8 0"/>',
-        bug: '<ellipse cx="12" cy="14" rx="5" ry="6"/><circle cx="12" cy="6" r="2.6"/><path d="M7 11L3 8M7 15H3M8 19l-3 2M17 11l4-3M17 15h4M16 19l3 2M12 9v11"/>',
-        shapes: '<circle cx="8" cy="8" r="4.5"/><path d="M16 4l5 9H11z"/><rect x="4" y="15" width="8" height="7"/><path d="M17 15l3 3-3 3-3-3z"/>',
-        smiley: '<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.2" fill="#fff" stroke="none"/><circle cx="15.5" cy="10" r="1.2" fill="#fff" stroke="none"/><path d="M7.5 14.5c1.2 1.8 2.8 2.7 4.5 2.7s3.3-.9 4.5-2.7"/>',
-        mole: '<path d="M4 20c1-5 4-8 8-8s7 3 8 8"/><circle cx="9.5" cy="14" r="1.1" fill="#fff" stroke="none"/><circle cx="14.5" cy="14" r="1.1" fill="#fff" stroke="none"/><path d="M15 3l6 6M13 5l4-4 4 4-4 4z"/>',
-        target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="#fff" stroke="none"/><path d="M12 12L20 4M16 4h4v4"/>',
-        paddle: '<circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L20 20"/><circle cx="18" cy="6" r="2.2"/>',
-        slot: '<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M9.3 5v15M14.7 5v15"/><circle cx="20.5" cy="6" r="1.6"/><path d="M20 7.5V12"/>',
-        discs: '<circle cx="8" cy="8" r="4.5"/><circle cx="16" cy="16" r="4.5" fill="#fff" stroke="none"/><circle cx="16" cy="8" r="4.5"/><circle cx="8" cy="16" r="4.5"/>',
-        pawn: '<circle cx="12" cy="6" r="3.2"/><path d="M8.5 21l1.2-6a4.5 4.5 0 0 1 4.6 0l1.2 6zM6 21h12"/>',
-        checkers: '<circle cx="8" cy="8" r="4.6"/><circle cx="16" cy="16" r="4.6"/><path d="M5.8 5.8l4.4 4.4M13.8 13.8l4.4 4.4"/>',
-        connect: '<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8" cy="9" r="2"/><circle cx="16" cy="9" r="2" fill="#fff" stroke="none"/><circle cx="8" cy="15" r="2" fill="#fff" stroke="none"/><circle cx="16" cy="15" r="2"/>',
-        xo: '<path d="M4 4l7 7M11 4l-7 7"/><circle cx="16.5" cy="16.5" r="4.5"/>',
-        chip: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.6"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>',
-        ship: '<path d="M4 16h16l-2.5 4h-11z"/><path d="M12 16V6M12 6l6 6h-6M12 9L7 13h5"/>',
-        dice: '<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="8.5" cy="8.5" r="1.6" fill="#fff" stroke="none"/><circle cx="15.5" cy="8.5" r="1.6" fill="#fff" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="#fff" stroke="none"/><circle cx="8.5" cy="15.5" r="1.6" fill="#fff" stroke="none"/><circle cx="15.5" cy="15.5" r="1.6" fill="#fff" stroke="none"/>'
-      };
-      // [slug, Arabic title, English search name, category, icon, colorA, colorB, description, touch control]
-      var TOUCH_RAW = [
-        ["2048","لعبة 2048","2048","popular","grid2048","#f6b73c","#e2603c","ادمج المربعات المتشابهة واصنع مربع 2048 قبل أن تمتلئ اللوحة.","مرّر بإصبعك يميناً ويساراً وأعلى وأسفل لتحريك كل المربعات."],
-        ["flappy-bird","الطائر المرفرف","Flappy Bird","popular","bird","#37b6ff","#2563eb","طيّر الطائر بين الأنابيب دون أن تلمسها، وكل أنبوب تتجاوزه نقطة.","انقر الشاشة ليرفرف الطائر ويصعد، واتركه ليهبط."],
-        ["t-rex-runner","الديناصور الراكض","T-Rex Runner Dino","popular","dino","#8b93a7","#3f4a63","الديناصور الشهير يركض في الصحراء — اقفز فوق الصبّار وانحنِ تحت الطيور.","انقر للقفز، واسحب لأسفل للانحناء."],
-        ["pacman","باك مان","Pac-Man","popular","pac","#ffd60a","#f59e0b","كُل كل النقاط في المتاهة واهرب من الأشباح الأربعة.","اسحب بإصبعك في الاتجاه الذي تريده عند كل منعطف."],
-        ["tetris","تتريس","Tetris","popular","blocks","#7c5cff","#3b2fb8","رتّب القطع الساقطة في خطوط كاملة لتختفي قبل أن تصل للقمة.","اسحب لتحريك القطعة، وانقر لتدويرها، واسحب لأسفل لإنزالها بسرعة."],
-        ["snake","الثعبان","Snake","popular","snake","#2fbf71","#0e7a4a","كُل التفاح ليطول الثعبان، واحذر أن تعضّ نفسك أو تصطدم بالجدار.","اسحب بإصبعك لتغيير اتجاه الثعبان."],
-        ["bubble-shooter","قاذف الفقاعات","Bubble Shooter","popular","bubbles","#ff5d8f","#c2187a","صوّب الفقاعات الملوّنة واجمع ثلاثاً من نفس اللون لتفرقعها.","اسحب لتوجيه التصويب وارفع إصبعك للإطلاق."],
-        ["asteroids","الكويكبات","Asteroids","arcade","asteroid","#5b8def","#1e2a78","دمّر الكويكبات المتطايرة بسفينتك قبل أن تصطدم بك.","حرّك السفينة باللمس وانقر لإطلاق النار."],
-        ["breakout","كسر الطوب","Breakout","arcade","bricks","#ef7d3c","#b83a1e","حرّك المضرب لترتد الكرة وتكسر كل الطوب في الأعلى.","اسحب إصبعك يميناً ويساراً لتحريك المضرب."],
-        ["space-invaders","غزاة الفضاء","Space Invaders","arcade","invader","#00b8a9","#065f5b","صدّ موجات الغزاة النازلين من الفضاء قبل أن يصلوا إليك.","اسحب لتحريك المدفع وانقر لإطلاق النار."],
-        ["frogger","الضفدع","Frogger","arcade","frog","#35c759","#14713a","ساعد الضفدع على عبور الطريق المزدحم والنهر سالماً.","اسحب أو انقر في الاتجاه الذي تريد القفز إليه."],
-        ["linkup","وصّل المتشابه","Link Up Onet","puzzle","link","#ff8a5c","#d94f30","وصّل كل زوج من القطع المتطابقة بخط لا ينكسر أكثر من مرتين.","انقر قطعتين متطابقتين لوصلهما."],
-        ["sudoku","سودوكو","Sudoku","puzzle","sudoku","#4a7dd4","#243b8f","املأ الشبكة بالأرقام من 1 إلى 9 دون تكرار في أي صف أو عمود أو مربع.","انقر الخلية ثم انقر الرقم المناسب."],
-        ["wordle","خمّن الكلمة","Wordle","puzzle","word","#2fbf71","#146c43","خمّن الكلمة السرية في ست محاولات، والألوان تدلّك على الحروف الصحيحة.","انقر الحروف على لوحة المفاتيح داخل اللعبة."],
-        ["hangman","الرجل المشنوق","Hangman","puzzle","hangman","#a06cd5","#5b2a86","خمّن حروف الكلمة قبل اكتمال رسم الرجل المشنوق.","انقر الحرف الذي تخمّنه."],
-        ["minesweeper","كاسحة الألغام","Minesweeper","puzzle","bomb","#e84393","#8e1e5a","اكشف المربعات الآمنة واستدل بالأرقام على أماكن الألغام المخفية.","انقر لكشف المربع، واضغط مطوّلاً لوضع علم."],
-        ["memory-cards","بطاقات الذاكرة","Memory Cards","puzzle","cards2","#ff6b9d","#c2185b","اقلب البطاقات وطابق كل زوج متشابه بأقل عدد من المحاولات.","انقر البطاقة لقلبها."],
-        ["mahjong","ماجونغ","Mahjong","puzzle","tile","#c0392b","#7b1d12","طابق قطع الماجونغ الحرة المتشابهة حتى تفرغ اللوحة كلها.","انقر قطعتين حرتين متطابقتين."],
-        ["sliding-puzzle","الأحجية المنزلقة","Sliding Puzzle","puzzle","slide","#f39c12","#b96a00","زلّق المربعات المرقّمة حتى ترتّبها بالترتيب الصحيح.","انقر المربع المجاور للفراغ لينزلق إليه."],
-        ["mastermind","خمّن الرمز","Mastermind","puzzle","code","#5b8def","#2b3a8f","اكسر الرمز السرّي الملوّن بالاستنتاج من تلميحات كل محاولة.","انقر الألوان لاختيارها ثم أكّد محاولتك."],
-        ["simon-says","سيمون يقول","Simon Says","puzzle","simon","#e2603c","#8f2d12","شاهد تسلسل الألوان والأصوات وكرّره بنفس الترتيب تماماً.","انقر الألوان بنفس ترتيب ظهورها."],
-        ["nonogram","نونوغرام","Nonogram","puzzle","nono","#3a86ff","#1d3fae","لوّن المربعات حسب الأرقام على الأطراف لتكشف الصورة المخفية.","انقر المربع لتلوينه أو وضع علامة عليه."],
-        ["lights-out","أطفئ الأنوار","Lights Out","puzzle","bulb","#ffb800","#c26d00","أطفئ كل الأنوار، لكن كل نقرة تبدّل النور وجيرانه معاً.","انقر أي نور لتبديله مع جيرانه."],
-        ["tilting-maze","المتاهة","Tilting Maze","puzzle","maze","#00a8a8","#005f66","قُد الكرة عبر المتاهة إلى الهدف دون أن تقع في الحفر.","اسحب أو أمِل للتحكم باتجاه الكرة."],
-        ["quiz","الاختبار","Quiz","puzzle","quiz","#7b61c9","#3d2a8f","أسئلة معلومات عامة سريعة — كم سؤالاً ستجيب عنه صح؟","انقر الإجابة الصحيحة من الخيارات."],
-        ["star-battle","معركة النجوم","Star Battle","action","star","#3b2fb8","#12082e","معركة فضائية سريعة: دمّر سفن الأعداء واجمع النجوم.","اسحب لتحريك سفينتك، وإطلاق النار تلقائي."],
-        ["doodle-jump","القفز العالي","Doodle Jump","skill","jump","#66bb6a","#2e7d32","اقفز من منصة لأخرى واصعد أعلى ما تستطيع دون أن تسقط.","اسحب أو أمِل يميناً ويساراً لتوجيه القفز."],
-        ["crossy-road","اعبر الطريق","Crossy Road","skill","road","#26a69a","#00695c","اعبر الطرق والأنهار المزدحمة خطوة بخطوة دون أن تُدهس.","انقر للتقدم واسحب للتحرك جانباً."],
-        ["tower-blocks","برج المكعبات","Tower Blocks","skill","tower","#ff7043","#bf360c","أسقط المكعبات المتأرجحة بدقة فوق بعضها وابنِ أعلى برج.","انقر في اللحظة المناسبة لإسقاط المكعب."],
-        ["black-hole-square","الثقب الأسود","Black Hole Square","skill","hole","#5e35b1","#1a0533","ابتلع كل ما حولك بالثقب الأسود وكبُره قبل انتهاء الوقت.","اسحب لتحريك الثقب الأسود."],
-        ["taptaptap","انقر بسرعة","Tap Tap Tap","skill","tap","#ec407a","#880e4f","كم نقرة تستطيع في ثوانٍ معدودة؟ تحدَّ سرعتك بنفسك.","انقر بأسرع ما تستطيع."],
-        ["rock-paper-scissors","حجر ورقة مقص","Rock Paper Scissors","skill","rps","#8d6e63","#4e342e","اللعبة الكلاسيكية ضد الكمبيوتر: حجر يكسر مقصاً، وورقة تغلّف حجراً.","انقر اختيارك: حجر أو ورقة أو مقص."],
-        ["insect-catch","اصطد الحشرات","Insect Catch","skill","bug","#9ccc65","#33691e","اصطد الحشرات الطائرة قبل أن تهرب من الشاشة.","انقر الحشرة لاصطيادها."],
-        ["shape-clicker","انقر الشكل","Shape Clicker","skill","shapes","#42a5f5","#0d47a1","انقر الشكل المطلوب بسرعة قبل أن يختفي أو يتغير.","انقر الشكل الصحيح فور ظهوره."],
-        ["emoji-catcher","اصطد الإيموجي","Emoji Catcher","skill","smiley","#ffca28","#ef6c00","التقط الوجوه السعيدة الساقطة وتجنّب الباقي.","اسحب لتحريك السلّة والتقاط الوجوه."],
-        ["whack-a-mole","اضرب الخلد","Whack a Mole","skill","mole","#a1887f","#4e342e","الخلد يطلّ من جحوره بسرعة — اضربه قبل أن يختفي.","انقر الخلد فور ظهوره."],
-        ["archery","الرماية بالقوس","Archery","sports","target","#ef5350","#8e1414","صوّب سهمك نحو قلب الهدف واحسب قوة الرياح.","اسحب للتصويب وارفع إصبعك للإطلاق."],
-        ["ping-pong","بينج بونج","Ping Pong","sports","paddle","#29b6f6","#01579b","تنس طاولة سريع ضد الكمبيوتر — لا تدع الكرة تتجاوز مضربك.","اسحب إصبعك لتحريك المضرب."],
-        ["slot-machine","ماكينة الحظ","Slot Machine","board","slot","#ab47bc","#4a148c","أدر البكرات وطابق الرموز لتفوز بالنقاط.","انقر زر الإدارة لتدوير البكرات."],
-        ["reversi","ريفيرسي","Reversi Othello","board","discs","#26a69a","#004d40","اقلب أقراص خصمك بحصرها بين أقراصك، والأكثر عدداً في النهاية يفوز.","انقر الخلية التي تريد وضع قرصك فيها."],
-        ["chess","الشطرنج","Chess","board","pawn","#78909c","#263238","الشطرنج الكلاسيكي ضد الكمبيوتر — خطط وحاصر الملك.","انقر القطعة ثم انقر المربع الذي تتحرك إليه."],
-        ["checkers","الداما","Checkers","board","checkers","#d84315","#6d1b00","اقفز فوق قطع خصمك وخذها كلها قبل أن يأخذ قطعك.","انقر القطعة ثم انقر مكان القفز."],
-        ["connect-four","أربعة على التوالي","Connect Four","board","connect","#fdd835","#c62828","أسقط أقراصك واصنع خطاً من أربعة قبل خصمك.","انقر العمود الذي تريد إسقاط قرصك فيه."],
-        ["tic-tac-toe","إكس أو","Tic Tac Toe","board","xo","#5c6bc0","#1a237e","ثلاثة على خط واحد تفوز — ضد الكمبيوتر أو صديق على نفس الهاتف.","انقر الخلية الفارغة لوضع علامتك."],
-        ["blackjack","بلاك جاك","Blackjack","board","cards2","#2e7d32","#0b3d1a","اقترب من 21 دون أن تتجاوزها واهزم يد الموزّع.","انقر «اسحب» لورقة جديدة أو «قف» للاكتفاء."],
-        ["poker","بوكر","Poker","board","chip","#6a1b9a","#2a0a45","بوكر الورق ضد الكمبيوتر — ابنِ أقوى يد واربح الرقائق.","انقر أزرار الرهان والتبديل داخل اللعبة."],
-        ["battleship","حرب السفن","Battleship","board","ship","#0288d1","#012a4a","خمّن مواقع سفن العدو وأغرق أسطوله قبل أن يغرق أسطولك.","انقر المربع الذي تريد قصفه."],
-        ["dice","رمي النرد","Dice","board","dice","#ef6c00","#7a2e00","ارمِ النرد واجمع النقاط في لعبة حظ سريعة.","انقر النرد أو زر الرمي."]
-      ];
-      var TOUCH_GAMES = TOUCH_RAW.map(function (r, i) {
-        return { id: "t:" + r[0], slug: r[0], t: r[1], en: r[2], k: r[3],
-                 icon: r[4], c1: r[5], c2: r[6], d: r[7], ctl: r[8],
-                 touch: true, o: i };
+      /* ---------- real games (GameMonetize catalog, embedded) ---------- */
+      // 537 real HTML5 games, embedded straight from GameMonetize on tap —
+      // no press-to-play step, like Poki. Each row:
+      // [title, category key, game id, orientation: p portrait / l landscape]
+      // Play URL: https://html5.gamemonetize.co/<id>/
+      // Cover:    https://img.gamemonetize.com/<id>/512x384.jpg
+      var GM_RAW = [["Capybara School Math Challenge","puzzle","wnnai2cljpgwfweyllaqlo9jxaqoa9d1","p"],["Candy Tower Fall","puzzle","v239k9fibax75ue9t0ua5q26kfqj4ndd","p"],["Storm Legions","puzzle","rk0ed35qltule0uslgi7ra5ultionniw","p"],["Block Strategy Puzzles","puzzle","e1oyqj9i5qxc2g1gn5zpaz86dje6ijtt","p"],["Candy Combo Trail","puzzle","cuf9sbm2ydxugapz3fad91x2gqbazwhh","p"],["Cat Sort: Kitten Rescue","puzzle","tlc9hpti5htbsd8txl9vhit1e5vea1lt","p"],["Colony Flow","puzzle","7qdtf4cuegwu0yyoff2vrpporeb350ft","p"],["Funny Walk","puzzle","tsaklkviefinart60asn2m30o1cbjpnp","p"],["Hush Maze: Horror Escape","puzzle","yn02wfdvcqoncpqu5pm7izp55tnmmi3l","p"],["Jelly Fruit","puzzle","jbf32ft76d8gl85pk2rehocu2etqmqk0","p"],["Build It Up","puzzle","v2wz5xn46dzkd4c318r05imesjrj0ysu","p"],["Off the Tracks","puzzle","gwinsgqnmdjlgf92kcsxi8h049mwi2zr","p"],["Pattern Mover","puzzle","81ipr0bacsnxujl6jms4ojd3bsgt29oq","p"],["Jelly Vortex 3D","puzzle","pex9kjqp1igfkttn2o96jk7gwl2h11gg","p"],["Save the Pets","puzzle","r24jzargiki5u4t9a8e5pubeyfxvar59","p"],["Cute Aquarium: Triple Match","puzzle","imtb6h7s5fuaws4wsw6suu40vtfjeppz","p"],["DIY Sticker Dream House","puzzle","n9079auerl5mbysiul8jgeyy8nkdha3u","p"],["Sticky Scenes","puzzle","38b9v0s4wrjm9pra3uoo6dminlbybx8s","p"],["Arrow Rush Escape","puzzle","w0oilqa4lre5zgabjjoj8zybd0i3rgh8","p"],["Ring Unhook","puzzle","c2fe1c43umcmby4hx1mxdmorwvcx51q0","p"],["Help Me: Brain Tricky Story","puzzle","si3n3lq3re14z3920y9djp9syit0awit","p"],["Ocean Land Fish Game","puzzle","yw4bxe2ljn6iuwuyrl9ienyjmp1u9w2d","p"],["Fruit Jam: Color Sort","puzzle","c9qoowzo181v29s5xnxdfifb67s1wten","p"],["Girl Crush Escape","puzzle","48fw192udyyypjrn16ur4xlcpqn9wck8","p"],["Card Sort Solitaire","puzzle","50qononrllomjgufe32l1hl5qsjzksph","p"],["Parcel Pulse Toy Factory","puzzle","yfdj546g73behamptyfy3s92xvqpg3ne","p"],["Fruit Box Sort","puzzle","au6crdudkwzdpwt0w1jbis0po9k6v9b8","p"],["Crazy Cart","puzzle","86mboqa4elofmu8yp5zb2joi7z7w360p","p"],["Mecha Screw 3D","puzzle","2vhs87pxxkgmixbw0p997t23zlp9szhb","p"],["Bus Jam   Sort Escape","puzzle","1xkx2sekpq9i99f7ek5tsj57tb0g0hs3","p"],["Block Drop Escape Puzzle","puzzle","zef4dbx833cpmmgfswkva8eaj811jfym","p"],["Trick Or Treat Candy Carnival","puzzle","xsnwvh21wyptpcxi757n0ji1w1h6n8zt","p"],["CORE RUSH","puzzle","l22ke63gr05vl366ye9vq5k385h5rue8","p"],["Boo Chains","puzzle","meb1p0ebehdlwx4821lxmd1rxqfpxixv","p"],["Screw Nuts Snap Puzzle","puzzle","nzdwvo7grlaufccplox9l801kxwwsi0j","p"],["Halloween Dentist For Kids 2","puzzle","4jczt1e19q5etdr3uq7xqt4tqwmtqpbq","p"],["PushPlush","puzzle","gic9w0nqx79mazjrsiiyqpskw9low912","p"],["Open Rings","puzzle","ji6mqwfgw7bw6ct081n6zcn4gnwqaemc","p"],["Spooky Vending Machine 2","puzzle","sqgn5sbdcd658wmtwjy293c7bo7t1jon","p"],["Line Color 2D","puzzle","erq3upnl7ngb12xt630z62xb1lbtogqb","p"],["Meow Sudoku","puzzle","xfq00jtcho9xu8ks7k0lkennwqaq3jte","p"],["Bus Mania: Parking Puzzle","puzzle","ki22g3f8xt06ew3wrn3uef49z9exmm7h","p"],["Crazy Plinko","puzzle","1kq6nm65mxkb0v6wxfd00s1r2j638plb","p"],["Pixel Shooter Puzzle","puzzle","kakx25nm868ya1cao4jw5gvkrmt86z35","p"],["Galaxy Pop","puzzle","29ip4dxzvi2vnd4m75uhe3d6bijiso6y","p"],["Jewel Loop Color Sort","puzzle","sqxs7c7ae09y605k47irbe2nku970owx","p"],["Fish Sort Puzzle","puzzle","diiob6luzs7e36nbbt1iz74wlvf4vo2d","p"],["Car Sort","puzzle","wi2sygz4u42d0ri6hzc0vg47eo1gsvz6","p"],["Animal Pair Card Match","puzzle","943achq6sxf10jbqe7tfm77p8p95lcbs","p"],["Spellbound Orbs","puzzle","x4zdnywz188d1kkb5j9cqrvx27jm2nxj","p"],["Sands of Anubis","puzzle","p2my1v1gytx425ym0gd1rqh66x2cpe85","p"],["Rooster Ranch","puzzle","vxjix1iu7qa7t8yt7tro0gfn3qnjkhlc","p"],["Ball Packing Master Puzzle – Fill Box","puzzle","fqzftj93zhevbnamlgd71dg5nu02p43n","p"],["Pixel Feast","puzzle","jvvims8k0ie1qh6b5osi2eqpjuvz5vcp","p"],["Arrow Jam","puzzle","kwot86pdiunconynaylhbijd9bw70hk1","p"],["Sneaky fits","puzzle","gxcirvxdt4uvd9o079d6wetx0uup40qc","p"],["Watermelon Stack 3D","puzzle","xisjr2uvtukx7h3n135uc8oh4hs4r5aq","p"],["Box Press Puzzle","puzzle","4kkfpjj31fh5dqjrp5te6i3qfq82kcvs","p"],["Unite Words","puzzle","vkvx6r7l111kpk3p3o3dyu1afnxhrhxb","p"],["Candy Shop: 3D Match Puzzle","puzzle","heu4g92iuvjt2rz4pam3ffo0y7j7qx4g","p"],["Slime Buffet","puzzle","9u7mfjgm45tqcsjfov9vd589n4190cxm","p"],["Snake Way","puzzle","o5e7m8e2mtinge36zhf3u0f5fy6cgejd","p"],["Ants Clear All : Color Block Puzzle","puzzle","xkx4li4hwagsgoa3c5fpt6q3b7l1l2i6","p"],["Candy Match Pop","puzzle","xiegkd74ic49rp9oxpzbsqosdj84dspa","p"],["Ocean Match Crush","puzzle","58x9185xpeogr84l4oqb8i6mb6lcjoog","p"],["Match 3: Forest Crew","puzzle","jofqeo75ii82f97nmsnek9vquo1o21q5","p"],["Big Smash","puzzle","nkyvl0iw2sdi1zizdb1mpcsbb6yaifql","p"],["Roll Ball: Hole Puzzle","puzzle","lfdv2xg62wb18d1jk8e1r4f6mlvcoq43","p"],["GEM MAHJONG","puzzle","rm6er7dvppj7i80obfx162z410osnw41","p"],["Badabump","puzzle","yc0riki6xqc1dxp177ba70v6rimcy8qs","p"],["Cozy Sort: Theme Collect","puzzle","xmiisth95yvktwdbitk08wl8wqz16w9b","p"],["Block Puzzle: Brain Blast","puzzle","5ffvw6wtu21wks8rstfahyhmgkpccl9d","p"],["ANT COLONY","puzzle","j36zzdrjp126s5m6h58eyytzuzxqqs1i","p"],["MATCH NONSTOP","puzzle","9pohf5f7ub123dv9nmyr3t3xhfpfnmul","p"],["Rolling Cubes: 3D Puzzle","puzzle","cs7pmj7ntuwi943paqggg86zwyi14c4l","p"],["Tricky Prank: Annoying Quest","puzzle","9yp49r6f9r9hbjckgb9bso7y9r7fhble","p"],["Mischievous Pairs","puzzle","9ymbe8zpsqhxfhfp3d4nqcohrorgcr9g","p"],["Dama Stars","puzzle","56bqufae6eplbmeoxa0zex2661phsxyh","p"],["CargoMatchMaster","puzzle","jbohl7tduuytakejnn7hxp2pz35vhfwm","p"],["Sorting Games Toy Sort","puzzle","n2gp97q5l23ppldmma0pkx35bgk3c6vf","p"],["Trump Wall Building","puzzle","bjvjs3009orff9e22oq5lm5z884o41ty","p"],["PixelBlock","puzzle","p3mhrt08s5r3004tmvkcu6511dcchqao","p"],["Red Flow","puzzle","qhhb4iv1pdxucs96dfx73jf5w3f0nwrx","p"],["Cute Farm Match Puzzle","puzzle","ihrv24pwbcnctn9bb6m2m3fu5eq4ou47","p"],["Circularmatrix","puzzle","8tjtux29gtqcgveived4g3h6q8xj2nbj","p"],["Indian Delights Match 3","puzzle","z134jn5qbjnluw75pvuqt0unrzjbnuil","p"],["Serpento","puzzle","py2veku80q63sydod38xx0nssqbti2kc","p"],["Wolfoo 2048","puzzle","cqhr41iqvtf0q7h3am54cv2oe48tu15f","p"],["Color Mosaic","puzzle","g6mf3gukavqcg53vulqeuas5f80fiqn9","p"],["Emoji Line Puzzle","puzzle","ussw9l3ypn90k3dq23xugv25xfde2h0z","p"],["PENKI 2","skill","53nzp9zg86kpxulsfjkfen9ogxm3z9t4","p"],["Ants Daily Life","skill","qvijmz70zyigshiyd8kkymxm1jbqsuh3","p"],["Age On A Bit of Life Simulator","skill","paxw62ga7qjvyvwzafhr8hrvwt05si7y","p"],["Road Crash Merge","skill","4rgng7w7ee6hos791qq4zy8l6435d3vy","p"],["Kids Cooking Shop","skill","d0cwijbpo6shcb1g47yi4p67n4474jst","p"],["Bao Bazaar ASMR","skill","w70yqv3p4vu2djhkkiiws05eso0jtr80","p"],["Ring Clash","skill","65rr7hqpmjplyhfnf2pk5afptdkh1axh","p"],["Glow Hop","skill","f99cr50jac2mdo7ex4uv3fvim0uglxnw","p"],["Monster Chef","skill","bgdpkpt8yys7kbihrpzdr1ui5pwyl1jc","p"],["+1 Speed Keyboard Escape","skill","31pv20ha1r1cl1vby6cbwb3odkbl8xak","p"],["Merge Cars: Defense","skill","djd525t0z6gaquqynbvna1wpdmn5mgch","p"],["Square Fling","skill","lslo22hs4fnhiks9hhpf4l2djlgasqke","p"],["DEEPER! Crystal Descent","skill","a7ul0cx318ja0p3b3wucgdaopfospqcz","p"],["Barbie unicorn dress up","skill","jo0zjzptla3q78nulck3vv144bkdy2in","p"],["jumpNinja","skill","9k7dfjr4vxr5l1yucaq4ixdzl481q94d","p"],["Color Brick Battle","skill","kvo0loltb54etj3h5ottjodk82xbjgh4","p"],["Sila","skill","jpdfq7l8s9yve9rmkvl8kyvvhrbauoz3","p"],["Ninja on the Run","skill","t8s82rq1o8991w55wzdccw4gv683i5sp","p"],["Charlotte crossing Game","skill","9w0qmuj86ajgcllpr8vlwsfb9l74tgr4","p"],["Dangerous Turn","skill","xvltur4crww6rmp5pv8z2n6nn9vt5baz","p"],["Ember Ascent","skill","cjlcihmbg4zmw0uy7bbmwn8sjyckm3mb","p"],["Twist Your Path","skill","43y6wzia2dwrzfpdtr5y16n9fhuejwoa","p"],["World Cup Eye Art","skill","cg9qdd7pu5an4q94optr06xkv5jrjvha","p"],["Slap Sahur","skill","25wrpj13qyvc38lxwymjql9dlionlgrt","p"],["Hop Hop","skill","sbt3vsoi2b1vmia16xbwkm11rvwk3285","p"],["PuzzleBubble","skill","vmb5jtp4rejy40vxmf66wrcd5brcan1d","p"],["Forest Monster Breaker","skill","p38l47irfq0r12rwcxsa4ky6x8te9618","p"],["Dress Up Outfit Match","skill","prqjspd2xtzcccu7sm4cu2ydg56e205o","p"],["Tapping on Fruit","skill","imebx29rrsjqqz8uvcsazbc1cr51ttzw","p"],["Zoo Restaurant","skill","r0snbsgle13bzsd3puqcgns98lzooz9u","p"],["Eating Simulator Physics Food","skill","54vuzsmeb31b1xiyb5wcpfwr1fnz6un9","p"],["Popit World","skill","oo3qtnwr2sorafoqwb3akkfxdj4zm4h0","p"],["ASMR Cat Doctor Clinic","skill","qfpr226dj5yd9ayrll38hjesj3b6ymsa","p"],["FireBoom","skill","l37tqemv234y6n8i9f2kwn3g3m020ngx","p"],["Doodle Cats","skill","kz5ep4po4u4e2y3lgd9jlf1ygqppsgzo","p"],["Sweepscraper","skill","4yc3l0zmr92lr0x01nuker6p41ogdvys","l"],["Caveman Grill","skill","q38kw4ym9duor6h36jqddv4eokvy8qmf","l"],["Zoe’s Snack Run","skill","4kjz5u64yuqd0t6dfmnckvnwtvf76at8","l"],["Food Stack","skill","k1vyjps34c72ia3nfyia0z7m2l7udifp","l"],["Spin Rush","skill","echw41jhjwjxew7qzh9hhhs7lr8mrmmg","l"],["My Dream Salon","skill","mewd9rbeh84gxk638tous7xu8ezzpe8k","l"],["Nijoaju: Together in Forest","skill","eicb0c18i05kez6634nfqdts326kcw3f","l"],["Mow It All","skill","2q6o4bxnocxgdur56w35018iv6em01j6","l"],["Pebble Hop: Ten Lakes","skill","88clc2qsg6tmapdqggcylm5xr56ep2mo","l"],["Dig To Earths Core","skill","2r9jybu617rh8a3tifgnmde0a1v5xwcd","l"],["My Cute Panda House","skill","f1ba7f8d7euxye7p9ace9sgayf9796gk","l"],["Frosty Boulder","skill","d5erm81ubaaaxjsiy653ojz7wnfd7elh","l"],["Penguin Slugger","skill","855v1trk3goof2kxa7r9o8s8utz67656","l"],["My HotPot Store","skill","bwnwd62dlichf80m9w10rhjkzr9riwl3","l"],["Kraken Seas","skill","rhjw3r9qo2dodidh05spswj5asda3yjf","l"],["Style Duel","skill","q1u0jt5hu3eu6vcn9x9yy460dgsjzb2n","l"],["Roll Rush: Ice Cream Tycoon","skill","ww0dsw2lfk90n0cge996awo5p9bh0sf4","l"],["Pothole Party","skill","f4ckpw1319gmulnzg2l4ubovzpiu3k0z","l"],["Mech Arena Robots War","skill","1k3lplcuaws3zwo6cwo02yd70qv055ts","l"],["Mini Parkour Escape","skill","5hfywpvi1iz2j6fmbc1ywkk4jjtyuwts","l"],["Sir Shiba: Monster Island","skill","jixb9bv6knw4z0mstjm5t9py2ciri8rn","l"],["PANIC ROLL","skill","23imdc25ylbhm7dzphatc1d0i0c3qsu5","l"],["Plane Launch: Fly & Upgrade","skill","htbquurb45bw0wxdm6c8fcjxbwfkgh7y","l"],["Police Department 3D","skill","jfquw19x7ayem6ybhl5ixivz2fkhxu31","l"],["Cozy Garden","skill","t3o76jy6azv7k13v3180fhlg0wovallp","l"],["Hero vs Traps","skill","rqyng89014yaoskcbee9e88bgf854uh9","l"],["Splash Rush","skill","s1rqvojgwdpuia5f84udakgk9ss8rgfy","l"],["Hold To Grow","skill","sfzjuxc5f5fvusf14l6sgkfk3uutq12d","l"],["Little Monster Shop","skill","vkpl35mrq8b0wcgmsq4as35rjwkzzqkw","l"],["Arrow Survival: 15 Seconds DEMO","skill","khdyfe7na1ptmmc0j60wwxpd6voyltay","l"],["Avatar Maker For Girl","skill","a28aakfvqihdh6gts4zegs8csdw2l7jz","l"],["Crazy Geometry dash","skill","4l5r2499eb04liso1rubi9z2nk5rfm09","l"],["Birds Jump 2","skill","aeg86hu60xb1rkhs4gmuk9agfidfgy5s","l"],["Anti Spider Run","skill","p969z2qusrk1utlzcbr3t4htnxdjfmew","l"],["Ocean Dash","skill","arvyl12trgul0tfrumhsdt9u1gdoo98k","l"],["Number Jungle   Math game for kids","arcade","ckgor1uxiy5z65fvf2pjltiiiokdpu48","p"],["Cat & Dog: Rope Buddies","arcade","5pt3ytgdwxerjegxy97gr08d8z5ju9xu","p"],["Deadpack","arcade","isjhecxu9gcmj01nh58gmcftowcuatm4","p"],["Crash Core","arcade","7g7sotgq7i75vbhvyx31q9hnns00zp4d","p"],["Fin Freedom","arcade","o2f3e9bf9tuncyq8wscvwd97tzn6rfcd","p"],["Duckling Rush.io","arcade","vuj35pjyhr7b8cd85gk2f28p351exqwn","p"],["Kick the Zombie: Ragdoll Sandbox","arcade","thc5u1mml88ak50zkb2atfzxc127itzr","p"],["Poppy Playtime: Impostor Hunt","arcade","d1x6zghw101i8xseb4f4vqe3zpxzgggz","p"],["Skibidi Vent Jumper","arcade","ngvzpif8dvzq12mkj1iqrzsfy519tzu2","p"],["Double Boy Jump","arcade","htv574y927omensue8mm49juebyan7z1","p"],["Elemental Barrage","arcade","khneo8mnfzpm7fmxwr70or0tieye6uyu","p"],["Arms Race","arcade","dphh4xkagsd1zby9ymlrnviidy12q1d7","p"],["Mathematics Frenzy","arcade","4ozu4vugt5gyl8kmllv5kpaw5lrq5n1p","p"],["Car modding contest","arcade","j49m58ulm9j6szz9b16funi8xe3wxewp","p"],["Skybound Dash: Crown Rush","arcade","du458ql8zys4bgvourom0t5p900tyalj","p"],["Monster Versus Human","arcade","zt6dvwgq7ckwyau5ry7tao0o6xaydfvy","p"],["Cosmetic Run","arcade","nt4f4wm767onc1hr64eon89up2ywq4b2","p"],["YAOGUARD","arcade","qq86b75qxr5pvzp481th5whn3q25fdbz","p"],["Ragdoll Teleport Arena","arcade","h54oyhe1lic3l3h6xvhqey4o8rpi66m8","p"],["Town Builder Inc.","arcade","ndz7tvza2vhiuyho8i6fvpo12ki4qd19","p"],["Snake Block Rush","arcade","wq1tfwmy6wvhb5canuwoqcu7xz6fvzdm","p"],["Jumpy Rabbits","arcade","k7k78iql0afx62m9bqo8sjk9dv8b2t5c","p"],["Drive and Park Master","arcade","4xsqx80rcc0r6133r6etth0t38kxtyw8","p"],["Mega Crowd","arcade","svjezaag7kqvl7dp8k5vnuvf06plnaz7","p"],["Meme Tiles","arcade","l31h8oivamb47iflk00ojp3ie9pjszd8","p"],["MONSTER STOMPER","arcade","8mv0fxseod6ttm0rddecmuofvtvgrke3","p"],["Skygarden Siege","arcade","8v7nllhc6p3oyuzdmh2ru22t9dp9g984","p"],["Disc Battle Ultimate","arcade","yt8s3oimt2vvpxfwyktrqv4om5hq9uu6","p"],["Jungle Run","arcade","jjz8bm7tz6gyjp5anavqu0bux8fuseto","l"],["Mini Gunner : Arena Action","arcade","tog7tb14299bgbljqt7yf743ybdfld7f","l"],["Snow War","arcade","voj5hbjnefsh73q1rba8mflg514rj1nk","l"],["SUNLEAF","arcade","veg2f874uzu82mvtikks8arw746amvwa","l"],["Clear Snow Town Simulator","arcade","sg890lkxnhvim6flxcsslw8wlgx8f01p","l"],["Toys Cleaning ASMR","arcade","te13s6tg5e1uibznb4wlbzcfet9lcbko","l"],["Kingdom Kohort Army","arcade","l1cd147ju3k5ft7nqohgcdqcbpm2058d","l"],["Class Run!","arcade","0s8k1034ds2bb7ghdvk06rfraerqj5zb","l"],["Shihab: World Run","arcade","amsig1armnkgi7ls6cr5qrr86z4g5kjg","l"],["Gravebound The Last Watch","arcade","v9d5s1qfppcny57gia1n1buju8gjnjar","l"],["Piloto runner","arcade","gad1jx5ggbxwx75hl4el3kx3p5bzvkpd","l"],["Scampurr","arcade","w6gg431z5602fk9aw7au6nnijmz31k44","l"],["Trap Castle: Troll Platformer","arcade","0r3i3sog6g33qldogt176rcsqcbhlxmt","l"],["Obby: Steal a Pumpkin","arcade","ycjav2wwbxdd1zu7oo6x73tmlrzgyt3q","l"],["Prototype: Cityfall","arcade","z8mgk1c3ojp5dpixz17xw58nccxopl6l","l"],["Droppy World","arcade","ss3s6e4v2llbzntlsbgib9p152ihj72z","l"],["Tokyo Extreme Battleground","arcade","h48zi6uwqqm0nx2zqf8qgie92oo7x3p7","l"],["Bull Run Ranch","arcade","5hbe6czzsxfmba7pdeia4yrvvdh2j3mc","l"],["Dust Dynamite: Voxel Bomberman","arcade","dctdhvic6nrdl6x3po1lh6j3kuai9vua","l"],["Mega Chicken Run","arcade","62ewtmmb2j6svoctyibp9wf6vdbzreqe","l"],["Lunar Sweepers: Moon Dust Simulator","arcade","cb6uffxf9v6wlo0ydxo3hs7gsmqp8ely","l"],["Bone Crypt","arcade","5nk1q1hzpb8zejrgi1n9rs1qtdskr2o7","l"],["Hop Hero: A Lollipop Adventure","arcade","9icyur8ear15tzxctxe95icx6h9tovlf","l"],["Nitro Moto Stunt 3D","arcade","agxoqpvqfxyoh4d9i212w4z6z1tp4fzk","l"],["Chancla Fury Auntie Bertha World","arcade","1q4t37aitprnu7bq1c348o8jnj9y16ju","l"],["Ninja Assassin: Revenge","arcade","b07a7bks5citxd80lguoh6yw5027zmnw","l"],["Fart Monkeys Obby Parkour","arcade","re83ya5mu5270wzjtzd21p4lnpm69152","l"],["Obby Park Tycoon","arcade","7uq2buj9078mkyyylsezfmfv488yo6wc","l"],["Blokoparkur","arcade","jly8mfzn5s61wocn3oji8k3bautogwme","l"],["Moon Dust Simulator","arcade","8vg4m5slioj3lxy15oielve5hrirh9zu","l"],["Ricochet Rage","arcade","0hr6pzzunddgm2l4c15h2q5rp6hnm7ph","l"],["COLD IMPACT: Rocket Missions","arcade","rrur3azqt0b487dh6vhdib77yg9agpm6","l"],["Animals Go Kart 2","racing","5lvm7dgodoay2myw73rbj3bb882qn9pr","p"],["Spooky Racing","racing","dy8qllef8ugerjkghfvjnv8fk07priu4","p"],["Super Nitro Racing 3","racing","kx3u26klu4nv69u1g0mroqick2kyibmg","p"],["Bus & Subway Rush","racing","pa0iy3wslg00wpgbamriz2bgwg1mkgbr","p"],["Turbo Team Racing","racing","8b02mtykblur16cydn1hkg316mp0e0ir","p"],["Drive and Dodge: Car Racing 3D","racing","eevs3wrwe1jwqi87dh1ov6n2opkmdb1y","p"],["Police Chase Run","racing","ug1zf1xxd9mujhwnmtnmskyc3waohc1w","p"],["Highway Rush","racing","3sl2g4pcon6uwny2h16xaqplmm675spv","p"],["Extreme Buggy Rush","racing","kkme33zpb3ryl3zlszpu0c0d55je6brh","l"],["Highway Rush Overtake Racing","racing","5v564h21cqhx4hah34s22a686mxzvg13","l"],["Apex Race","racing","578rzr86ubi83wjxmquadx868c88jqi7","l"],["Rally Riot 08","racing","6ilv1ocfng8rhcv46dmlnvqxob2pwwss","l"],["Car Driving Academy","racing","ey6bvggkn69a83t3tsz1yo5775eol7u4","l"],["Racing Car   Traffic Racer","racing","ohujgr85d8tx48ibs4uqc169i80jdqhl","l"],["Blocky Car Descent","racing","zcqvu4iopol0lkpm0m0cl7opn75x9p2d","l"],["Night Line 3D","racing","btyour5t3un4dcvuq94bz50bhj262jmf","l"],["Highway Rush Car","racing","5qhvx2qoqgchc4rs2f9glb4hjl3pta2i","l"],["RogueTorque: Pickup Ramp Rush","racing","qab7m1g69qftilh6vz1a2dj1fwottj32","l"],["Rickshaw Rush 3D","racing","nsv88gg832y9zgnxzpflukybp6tntgpd","l"],["Corsa Park 3D","racing","zxteb5d9718u1lb0v4tdql4y63no83ze","l"],["Army Road Assault","racing","c83osuovccp8pz2g7xjk0hr436euxd0i","l"],["Trail Clash","racing","wdj6epax3nrax6e1fyznysqe9hzpt4i0","l"],["Crazy Food","racing","a0f5uvv0l2pp5uwoche5stajzb7e1am2","l"],["Urban Car Parking Simulator","racing","t6le92yq8rw4sxgtuyyrcoc0w9c1vvri","l"],["Glow Rush Racing","racing","peia5fcrf71ka2j28sn0ssdze9pv39id","l"],["Race Rumble","racing","c9a45n8f69dt6vm9xd717wiamgrd2sxt","l"],["Vice Coast Overdrive","racing","cyfps6kgotlko1u9pi9nw8ts4a2q0lu9","l"],["Drift Avenue","racing","rb29hurbiv0j9piozr3jt2ixzwvqdid3","l"],["Postman Rush: Mail Delivery","racing","v3c6z1nloz12alcmn87n6py5rnu19s6y","l"],["Bus Driver Legends","racing","afd9tfun519fnyznsxz6wpj0nogcdyeq","l"],["Throttle Kings: Dirt Bike","racing","yzaomh6alm1t2d53al2gywf8wv1ar9z3","l"],["Drone Simulator: FPV Racing","racing","sx06abbrorgpu2z895okdbipj3ycng3l","l"],["Parking School 3D","racing","oebrmrqa1ikt01i97e97k9sn7jwf38w2","l"],["TinyRacers.io","racing","y12jrygka7dw1w2s224wrqru2jp7jcma","l"],["Car GT Apex Touring","racing","16q8gke3ae76etnft5icr6sdi2yx5myy","l"],["Meow Rush: Merge Run","racing","kcrrytcy2bsu8ocbhdpj7yrqzcsmeo0g","l"],["RALLY ART","racing","cali8da8z4too5k7675rybnf5oifuzft","l"],["Scamper Karts","racing","s42xod14spnm2oumqywed3qbp8ut9uh2","l"],["Kart Volcano","racing","8ztwujcxmlnukpqektsn1b0npu4rzd53","l"],["Hover Rush","racing","4fjq0kzdnxp5528bpkxeaz80yo6yacwm","l"],["Apex Drift","racing","mh3m76ny9x2us9zflygjy2s5tdmv4ban","l"],["Blockcraft Racing Championship","racing","wfg984rqwv16b54qs2g9xheif6lfm1by","l"],["Torque Trail","racing","9qs4z9lrn15alrsrxsznz8txk9zhkyrr","l"],["DRONE ZERO RACING","racing","7qb17j82wkq6m3xyc5nfrkp2m18cvwdk","l"],["Sunny Wheels Adventure","racing","pyz0hbc98lbxssjrib1pd0onu965a8u5","l"],["Micro GT Racing","racing","uk7aj3jxm3m01jrhcuh1y85vev05l3gu","l"],["GOKART RUSH","racing","wh32i5929ps1i13v1a4ca4w8jonh9r8o","l"],["Drift Rush: Stunt Park","racing","63fx5vwpiz1foeg3kh760tajtrwwg33h","l"],["Peak Racer","racing","dl10jq4bdw8hch3jybphkx8jp61qw2ao","l"],["Oil Tanker Truck Simulator","racing","v1ljm87i05oypn7ce9kcmuuv67xly1lf","l"],["Balloon Pop: Pop & Blast","adventure","80uzz51w8ap19f5tmm8iwhy4k4devvsv","p"],["Full Space Shooter","adventure","lujx9suduyknt4z6sagtn6do1jspxv79","p"],["Snake Run: Eat & Grow","adventure","gmpcprgilmbrlucu4l1w73ub3vplmy9k","p"],["Space Defense: Guard Heroes","adventure","yx7q2i3ipd6m65gnlptqie1sj9f07e1v","p"],["blockcraft sniper","adventure","dt9r4j50m6ri1mvjv9udawk63vkvhv1k","l"],["city disaster simulator","adventure","1ugrpngiusww0ka58brmhv6dqn008phi","l"],["Gangster Lion: Crime City","adventure","v582ukeh9e18op2e1531k5ccj9hftcns","l"],["MIDNIGHT AT MOONBEAM","adventure","1bk7ejbvc36nqz88c6wps8sed8ruk3wz","l"],["LorenMine","adventure","2jf9p5xxpnguwaxr62f3cs7gfbws731v","l"],["Sunny Valley","adventure","zi7d76ytoi5rhjx64dogw44kiee7jgv0","l"],["Ironspark RPG","adventure","3gwetpdkd9nqndpm8pkw6a758cmj412u","l"],["HYPOFANGS","adventure","gx2yxlbxjgw5mvpi6e11phqa74x2igfr","l"],["Dear Passengers Bus Simulator","adventure","j0cfdig4xwwajqq0i2c1muchxsu5dvl7","l"],["Mimic Mart","adventure","d9704ukr3jscxtiwffplzyvo8gz7iasf","l"],["The Barrow March","adventure","wlt44xm6wds52li88250geduq589p36j","l"],["Void Shroud","adventure","h14t9njltta333tuf6o823g3x39wzuzx","l"],["Sky Parkour 3D","adventure","qjd42w0lcnlfbryjkv23kstutsjnjk8y","l"],["Sky Pedal","adventure","anmvkw7019rwbvxvpznjdg3e9wx0j8f7","l"],["Kiwi Run","adventure","ndjl212jgk40f6lrvj744y2fxllxambt","l"],["Riftanvil 3D","adventure","bp0tvwi1zddm0tfpyxfbrk833di56n7c","l"],["Dig Deep to the Core","adventure","bix2uydad475g8jug8molixk0t2ze0x5","l"],["Thornvale","adventure","mf37ta7lu9bbbn54zxumygro3yyftwe6","l"],["Deep Treasure Dive 3D","adventure","c5eei0tq2ixq3yos9drp37wn98amnevb","l"],["RED KITE by ROEGA","adventure","cvzp80u411vz0nddbpib0v3g8bmzuopq","l"],["Mischief Mutt","adventure","2tnbauo2872rczzexuf4eq84cfzsf59r","l"],["Pearl Diver: Ocean Adventure","adventure","8k6wmt8ms041p3ykgqf2jrc1sd2vm3e9","l"],["Zombie Mission: Old Factory","adventure","7jz2zxyep8e4glx7hhvqrc84gpbnwjuo","l"],["Roblox Hero City Adventure","adventure","e5o4aoheprqyrau56nvb2foj94jp2gim","l"],["Lampbearer","adventure","vnqmwgx3itfvsiilgbvh3ibf961zkpyu","l"],["Princess Adventure","adventure","zu25p90a6ern00v3k234t4aee4gvo4l7","l"],["Flying Ants Quest","adventure","f30492m5q51p4are7jvh310zd7qrzamn","l"],["Fart Monkeys Splash Escape","adventure","cs85zte8xs9vqp3dipwqkkplxmcwisut","l"],["Car Wash Business Simulator","adventure","ncif4ickm14t8lnqsz9jtr6vjxgypn4d","l"],["Goal Arena Game","adventure","xd646ls3xck13ly5jefh09ayg577q2e4","l"],["Soul Hunter","adventure","ozcnxe8wcekfg3o8pr5oi6yf6d1ipvz9","l"],["Oops Air: Airplane Crew","adventure","ddn1ikg1b7fi8ao8ykttz6tlopp84uqu","l"],["Shiba Crossing","adventure","degneeojubj2b4r4pgm8wsoaiyt9xih0","l"],["One Last Clown","adventure","ybuvqkl4eovcdmfatz6z3l8lfurigg8f","l"],["Frosty Peak: Santas 3D Odyssey","adventure","was5rk73clunv5v5igw2mvy5umx976zb","l"],["Road Trip Taxi Adventure","adventure","lt6plobm2rbc3xto7b9yf7xffrusf9xa","l"],["Grand Father Action 6","adventure","ul3a98oubgkb497278lpuqhaao10ig9o","l"],["Sky Fling","adventure","w7t3lwlxq46987rzrmmgdmt6mzgsgwl8","l"],["Blockfront","adventure","4sc0bzzn2p5r2p10bdhccr9topz7dw5b","l"],["Modern Strike Shooting Game","adventure","gb1p2hjo6ij6h733k1regku3jwuvk98s","l"],["Panda Run 1","adventure","r771adpx4j9ki0krbv21ghs7rte1s3m0","l"],["Merge Gun Shooting King","shooter","caqx4t87saic4zhtmct56tee7usieh7y","p"],["Sky Strike: Alien Squadron","shooter","zmb2cfqfm8z9by9x7hs8vz6x15g6jj48","p"],["Zombie Charge","shooter","k7cxts5ki47hbl8j1x446lqm1lspq3ox","p"],["Zombie Surge","shooter","794f8br6oo2sm1mlpa0o2ovvwhrq3xhg","p"],["Haunted Panic","shooter","o5569655kvn4t7e7a99mdqo94ev82tnb","p"],["Pirate Dodge","shooter","0rdf6n6gd5nwvq5jqsiqe4cravqlvmdo","p"],["Assassins Hunt","shooter","rw8gka5rxk8w1i0r1z7sxyr0gyz2hs95","p"],["Tiny Zomby The Barricade","shooter","4k659ffl4wc7d2qbhtw7nyfta8lbxiic","p"],["Super Grotto Escape","shooter","7y3k24fp7z5jjun4841k3m7btov33b4y","p"],["FruitBattle","shooter","ej0m9gk6alr7pubytkwxq1jp0mqh7mly","p"],["Galala","shooter","0tg35u18x03s7oqcwj07gb1ep21ztkbw","p"],["Zombie Siege","shooter","tark0i208v8u3vh634f5k7p2xffftwgv","p"],["Gun Merge Mr Bullet","shooter","zo84gg3i8qgcl813g0crx5r8r7s9uz8u","p"],["Stickman3D Shooter","shooter","xkvcj122fc5jpxjc6070xrjlm8i72fvf","p"],["Tank Strike Wasteland Rogue","shooter","pd4jq4ikzsg0fsk18vs6ofyhpbfiimem","p"],["Ashgate Outbreak","shooter","518h6t1brw8or0oxyo6snzl2lfjejpnk","l"],["Bullet Toon","shooter","vpuj7y6y3okq2m47xoumx7oiofuavta8","l"],["Hexshot ARENA","shooter","b5og4em2j13sab7fm3741lwp2v407b1w","l"],["Route Z","shooter","tppxf44ulil0k9gmmu9f8irc53t7mhx0","l"],["Block Tide","shooter","k9gzhxv6w18ezcycbgqr61iz210h34ov","l"],["ECHO HAVOC","shooter","g3wb7ln4q821685jjuuqu5qfbylt0f2y","l"],["Evac Street","shooter","pt316pm3txjrp2jl3r170ttbcskl5e2r","l"],["Rescue Claus 3D","shooter","7dsrq2q3xoj9jibwb7cm6jizob4eo72l","l"],["Twisted BlockCraft Vigilante","shooter","j8sy5on3cf2i60w3cn7a5kr4h2lsv0rl","l"],["Chameleon Hunt","shooter","ddgx25wyktjvwuxpkewziowe1an63qr8","l"],["Escape from Zombies Game","shooter","tfutx4uws4sq5z9k6x2w5uoomda2mhia","l"],["Tankpocalypse","shooter","tenh1t2ebksh1cqxzjoebkfha9zespsp","l"],["+1 Power FPS","shooter","o5mvy0kqgn5h5ogp3at171r4rko7lm7i","l"],["EggShot 3D","shooter","xqnkg0gesfkp6oml47n2rcm9hpgh6kno","l"],["Blockcraft Shooter 2027","shooter","gih1dwd2w1lv1jdui1rehq7flm1y89rk","l"],["Undead Walking 2","shooter","moxw2jkhxb8fdjpmn116c3kqeaaqpj60","l"],["Brainrot Knight","shooter","04084luc3cwxpfqe3rn9y3sd646cjy77","l"],["RoboStrike 3D","shooter","yrdx5ckdm2xnfglz7mgsizbk8si1o2ql","l"],["Special Strike Multiplayer","shooter","kz9ogh3vap8jb1oprfv1mg0660cz0oug","l"],["IRON TANK 3D","shooter","kv65vdysgxx9n00pdvhjh8vmg888knc9","l"],["Last Shift: Bot Battle","shooter","ckppbwh5105f2n7cwzo0vlx86kh7xq4f","l"],["CANDY BUBBLE 2","shooter","s1c12fpskagmfq2kp850dkrn8fn06ql0","l"],["Crossfire Legends","shooter","m4gagodyl8kpj0x5lf5j3fh9seyhihfu","l"],["Flip Shot Heist","shooter","dqj2rzggcy3us6k0912zpnnjdp7gnmda","l"],["Last Road Out","shooter","4y8g43s8g8xkp1ysxe9ayii4drg9mh4b","l"],["3D Mini Tennis","sports","18gh8vzgkk1xhfy4y2t6c1vbifnaki1p","p"],["Animals Kart","sports","7m7z4lgsu1psmos6cki8fkuqrqq18ivt","p"],["King Of Boxer","sports","bhqhuecc4aeqlti2mv8vqxp4oi36r0b9","p"],["Netherton Volleyball","sports","9kuz4crhnv4b36fvv51j5jg3n90f0nvn","p"],["Super Kick Boxing","sports","j5zus81dxf916fkiyd1oo2m4wgzlvi0q","p"],["Infini Golf","sports","yh9fk48n9a31wbw2582xzbb3e7yekv94","p"],["Quarterback","sports","a4hx4j2hd0jrgyccr29k0sgvjt6f5ydl","p"],["Football Crash 2","sports","xiwve7mg3u1ei5h9n6x1upih5ls84qrv","p"],["Mini Boxing Final Round","sports","75qwpngek98802qfcz71n538jou9f71u","p"],["Funny Volleyball","sports","9uxpbx5t0rvyg600zmldkd7wlkrxg73i","p"],["WorldCup Ball Crowd","sports","14ckhxducpq5r1k2ai99466rli0eddy3","p"],["Mini Tennis 3D","sports","rpjz3ekcnuu2pswrxlsy7dbr5bo5mi1e","p"],["Bloxy Soccer Challenge","sports","jn809mn4qajns2u3qaovf3ko2ozyzdjg","l"],["MOTOCROSS 22 SUPER","sports","vjazso3yhuz1yqpviemgmd4wivnjn0xd","l"],["Table Tennis Rivals","sports","l9dcpax6kjhn1qirnucqrbsarau40zru","l"],["Paddel Masterclass","sports","0dejdluy1ldec186meq2f2g8gy6zwtjw","l"],["Santa Sleigh Racing","sports","kmm6m6pnbm8dvvhupx4lsm3mb2xnm30p","l"],["Unmatched Basketball","sports","xhl2lk2hxs2soe7b7hy8dwq6q33oacyk","l"],["Slope Goal 3D","sports","tjvujf35zdpw9js15rwa2tln2gv0dp6y","l"],["ROBOT SUMO","sports","3kaekuvjomfuz2nuklakl88e3ki56upj","l"],["Pocket Rumble","sports","dsoed6v00oawqebwkb4npgw6x9kwt87r","l"],["Mini Boxing 2","sports","1iut61wa2wz4skloujgqnh2co6tfprco","l"],["Soccer Masters Euro 2027","sports","pf61tnepx5o62gtigh6mkc30jops6j2w","l"],["CrestLine","sports","gtu520fykybqbwe2ffxz3sxiu20gyo5f","l"],["Blocky Hoops","sports","grr0z08q5tljndw6zhl633oh71lz78c9","l"],["Moto Rush Highway Rider","sports","d5v567i3xufnqrv640acsew6cn94jfd3","l"],["PlaySurf","sports","g71jow42415kd8n4z4q86gesywcf4swd","l"],["Leisure Golf","sports","am9japtv0hgdvixrjcpu5upg2g1r0prf","l"],["PicklePop","sports","86mzbrc54ghlnhw00gq79xa97g5s8h2g","l"],["Mini Soccer 3D","sports","ydb5z2mbz7bd4hfks1vdjrqp0vg91a9a","l"],["Car Outlaws Nitro","sports","dilhqk8erw4sx4mrsgf5b1mw3klhm6j9","l"],["Freekick Clash","sports","ujehelzcmmfzjrrb1myp5dcyhxkcva38","l"],["DunkIt","sports","be9cm4qpp08itlkunkhoua82m8v4fskc","l"],["Downhill Bike Stunt Race","sports","xj99vgtryj27sa37l22ksklmzf1433zw","l"],["Wreck Kings Car","sports","wsz76wetbp9nhabm2og24jkmv20zrdx4","l"],["Teleport Blade: Ninja Strike","action","imnoige3vyg79yslpzh8qhgayys9bh3y","p"],["Popcorn Thief","action","bga2r1ixygcya20puwdl0ffcvlrscz30","p"],["Neck Stack Rush","action","da91ozg3wbzs01514505puzfnmw0zl62","p"],["Grim Spell","action","ntarb0si3u09hs06ikfzrs3az3nj5289","l"],["Low Poly Hoops","action","uhskcngnes5zxgmvwk87lwit42x1ftxj","l"],["Street Brawl 3D: Beat Em Up Fighter","action","pv04x7jydah21c1ko8357rgg1t5n2c5f","l"],["FLAKSTORM: Naval AA Gunner 3D","action","3u4v8rc85don41ym4xqoqx7bcacyu2pg","l"],["AetherTreads: Armor Clash 3D","action","clmyujgmsbwt10y7s5775h9vvebt6riv","l"],["Miami Mirage","action","9y6anms66776wno10shejq4i34ttp80k","l"],["Brainrot Fighting","action","yrudpav3txainq4xue1j1vsumh0x21mj","l"],["Kingdom Tower Defense 3D","action","lvmv1ww2qpref5cj2pr12q1gahayry26","l"],["Forest Brawl","action","9ccgxqr73hhxwm0zyp1jamqegaz7vmvj","l"],["Toon Hero: Superhero Game","action","kpr75eybrlmpro56s5qkcfea46y1j53h","l"],["Hero Siege","action","tensupuqc6sth2jvbyhmtqykzfmdk3fd","l"],["Crash Courier","action","8jfax4mgg83528mf07v90lf8bz00h1e0","l"],["FireBreak","action","l9vapay1jzr5dil9sonupdgb6dphxjan","l"],["Blocky Escape","action","cc3m01sckdt32d8ww47r1z4gif8wez8o","l"],["Last Frontier","action","2pkaqbrzvwkya6o8uxtw73aaednhhvfh","l"],["Mach Rush","action","xxyoatucaibl7ca8pvt9u2z5zx21qm9d","l"],["Throw Food","action","ltpmb4qn874ro5tv8o4svmoqashb588o","l"],["Aviator Monkey","action","r2w27xyjiqpe3tqrch0ecj2i9i4n5258","l"],["Brainrot Escape: Diamond Quest","action","5kvbn441j1a8r3v03e4ds8rdamnr0304","l"],["Clearfell: Forest Outpost","action","ox7ry3shy3w6pfw7y8nbrn0itirlf378","l"],["Steal Car Duel","action","ue3nhk2f20r984onh9u9nst268a9yh5r","l"],["Citadel: Fortress Defense","action","s4igc5hefvjcc1xhgh26cwnwjzonhngz","l"],["Strike a Pose","girls","wvi0r7huelq489srpaz1na0telfw3x9k","p"],["Easy Halloween Coloring Quest","girls","uflixoblv06nx030t7bdk8v99v1e7bfa","p"],["Weight Balance Journey","girls","48zpict32o7g5a0qphsyqhoqpuay4sbu","p"],["Live Eating Simulator","girls","nwyqbc4h4aji2oauz95s0mvlu6qjvit5","p"],["Marvelous Girl Skate","girls","et1p3v517bjka801xmclcf38co3vzqqu","p"],["Little Dentist For Kids 3","girls","om0a8jef9aeatsdk8t40c41bnhfprz6n","p"],["Phone Call Simulator: Monsters","girls","sbcftigswfoabh3cwa2auuo3pvk0icrx","p"],["Cosmetic Box Cake Maker 2025","girls","vauf1rr3igjb05daxgc3640byjcmu10k","p"],["Funny Throat Surgery 2","girls","jb9n6j512whcxy8gzq1wxmrfv92qq7fa","l"],["Yummy Waffle Ice Cream 2","girls","ny442mcz9poxy3efoi7x5q0sgbyl6cqo","l"],["Christmas Tree Decorating","girls","y70m3zw4zjr5hg7mtjsgxbjghl37m6az","l"],["Pet Rescue ASMR","girls","ssrr8kz6uspzxez02z1wzjbj0i08o71w","l"],["Once Upon a Wardrobe","girls","n4bp9h3kvr5gufnw5wc6zkpn5jjk32da","l"],["Witchwood Potion Shop","girls","c8ve8mvgeqogu1tme1ith4esoqxc85kx","l"],["Sporty Chic Athleisure","girls","txnw7kjoic86nubh62sinb3q9672tbpo","l"],["Freestyle ASMR Makeup Artist","girls","x8klw6glkewdzjljql01wdnfhw2bh48k","l"],["Body Evolution Game","girls","jcyh2ccbjg0vtc8z6vu1zc41f5v5ijhs","l"],["Spookily Stylish Duo","girls","a336yt8j3zffqnt6pmgkv53hkmilmqkj","l"],["Monster Café: Idle Tycoon","girls","58mlizgpff7kxddjlrim59iye7qx1ejl","l"],["Barbee Fashion Influencer","girls","7uigy2z76y5uv7njb5m9whfsgzhw2u0n","l"],["Wrecking Ball Tycoon","clicker","7z5y4z7gi2afizgqejenzse1faq611s4","p"],["Smash Yard","clicker","40eh4ezzyojwexag8yzwf0t64iqfj944","p"],["Magnet Master 3D","clicker","do1hrzzh2p46fl6i10z5gyjh1zom9cs0","p"],["Crush Yard Tycoon","clicker","sf271vzoj4z4ob0u3mutddq1efuyh9ie","p"],["Cut Rope 2026","clicker","2qpybsxdlf0qf86l3t5w4rpkohmvrw73","p"],["Heroes Unite Idle Clicker","clicker","iihfqvqvo0z3i1d674vvdvgae4jbiv3s","p"],["Cute Animal World","clicker","ifouxpd8uy9ml4nooplwg85o8y0tb3uy","p"],["Clear the Snow","clicker","oszv4ilc8iiqwxgvxapicw1obau2h56d","l"],["BOARDING","clicker","qoje6ce01y91ypnx6mlr3dseoijd9b09","l"],["Jelly Factory","clicker","m5bydiv3gtqs7zw8oqk53we7nnyi7l62","l"],["Lunar Scrub","clicker","cj7pqr02rz4krrlsx5i1hcx3geuq0r53","l"],["Mirage Stop","clicker","gpid0d6ibs366a3p1ymmjl50vtdltp3x","l"],["Bathroom Blitz!","clicker","9oa8ypay0fiurim787qsf3i7h6h913ki","l"],["Suitcase Snap!","clicker","eb9uqlq33grm8kgcsjvo6osw64ivs98h","l"],["Lurk","clicker","8f7a42o36b1k7aoisfqhrbw4jepvw0a5","l"],["Mudslide Mayhem","3d","hmvvcwx1bhsfwbngx7efwbo4i17vr3r7","l"],["MetroHaul X: Cargo Empire","3d","xdajquu957i6p93uctbes7ao1s9e3q30","l"],["Rampocalypse: Mega Stunt","3d","hhsc85xksbr70isk9guoj34e3cfiyqe6","l"],["BeastRise: Mega Ramp","3d","wlvvbui24ryc4c5s09lphjlcef0uckkc","l"],["Extreme Airborne Stunts","3d","467y5ljcwuww2lipbdyocmwc6fd2smza","l"],["ParkVanta 3D","3d","lfjsfy3zn9kcmr5ldz99kpvwokixdtir","l"],["FarmHaul X: Agri Transport Simulator","3d","15199xtkfpl2dmjliy0oxtudd48wk7yu","l"],["Apex Sports Parking: Mega Drive","3d","uultisouiscciw6trcxwexfjksvgp6nn","l"],["Harbor Master Container Tycoon","3d","syqwxy96ui8nrcwlqlfk4xpw2xukueed","l"],["Offroad Buggy Racing","3d","23xbhs0jaj7koh8htbjzj4ypsttobflm","l"],["Monster Truck Stunt cars","3d","01rnyr1p3k8rx6tz0p434kr4ks02moaz","l"],["RushVanta X: Highway Drive","3d","huyda8gmwgp3zz4zej9wjzlkhkm495nq","l"],["Bridge Builder Cargo Transport","3d","tsvwsvlw9upmufelchlpkyyn2fp3q3qg","l"],["BinBloom: City Cleanup","3d","y9c4ncspp4hfrctec5hdw2oo5tw9sf3p","l"],["ValetPro: Parking Rush","3d","my0smd0yy62719rv3px7o11rsn0td84l","l"],["HARVESTORIA: Tractor Farming","3d","dgq6tibw52d82bej0b2fq1ng2dng7mci","l"],["Siren City  Ambulance Game","3d","lo52ehnj192vzzwkdz3uygeag4jfz5p6","l"],["ClutchCraft Drive: Car Driving","3d","ggi3bte1vfb9m7neiooy4aeqknr8haoh","l"],["City Tow Master 3D","3d","wda6lkrux0i1j0x7j3o45fu014u98a6r","l"],["RALLY TRAILBLAZERS","3d","0o1ex6iynrpxoqsmvd56awvkk01cv7bh","l"],["+1 Obby Tsunami Runner","multiplayer","w0ujd9rau85b3gee4zy3c8du6rmrp38b","l"],["Toss Food, Catch Animals","multiplayer","97fazocx6i3wiqmctrhajn3yocmdmuiq","l"],["Supermarket Empire Tycoon","multiplayer","qk1f7irmrqgobrkvjc10xn7ic9ggzsir","l"],["Brainrot Backyard","multiplayer","u7k7grqg8qcohulceciidez6kuci2dtv","l"],["Zarhold","multiplayer","n4z92h94wqz3ustwq10zpgxctej4kg4v","l"],["Tsunami Runner Obby 2","multiplayer","rvl0ai04xvjru4wrs3k1c0ckh3eci1xm","l"],["Gravepowder","multiplayer","yeoakmgf535w9s17tjm4w9zfxdkn4wze","l"],["Brainrot Brawl","multiplayer","ah391vkh1liddaus80j06abng934aeiy","l"],["Night Nabbers","multiplayer","olpc9um17mbaz57gnzlwo21l61o0axi1","l"],["Embermarch","multiplayer","e8kbs5rclw4car60x0fh2yzhhjambb94","l"],["Obby Swim for Egg","multiplayer","uj2dbz892pmiysv3l0pynv59jm3bw7bx","l"],["+1 Wings Keyboard Speed","multiplayer","dnogptr1qkafwhhcq3qltxve9oz0iwxs","l"],["Obby Sail for Egg","multiplayer","qpe5ipzu617h0zb7cr6mytacz2ar0dvj","l"],["Obby Snow Shoveling","multiplayer","08oj8rboxptylyp86aze0cvgpp9cn4cg","l"],["Obby +1 Roll Ice Cream","multiplayer","kixbn3kfldjpagkyfbmvsvzu9mk5b7qw","l"],["Stick Keep: Raid Defense","stickman","2519nswnwn2ww3qfaqwv3c8624mg19wf","l"],["Crazy Office Fight: Punch the Boss","stickman","xa8xgyvym70vtoha5zjjyzvy31tkzkdf","l"],["Arm Yourself","stickman","km35chp6dpew8u94uxiz6fr4qpvebsmb","l"],["Dash & Slash","stickman","56wzq0cuv3c4ryszun8e7zbi5ryy158o","l"],["Stickman Skybow","stickman","tsrm1mntua4si64m2i6nx9vzh24t8l7j","l"],["Crumple Rumble","stickman","befyicw1m4s3skb4i45ct9cgbv4gnpng","l"],["Bow or Die","stickman","ets0wzzui28672jjkkna7crhnyd1k8r9","l"],["Ragdoll Survivor","stickman","gu75czzfxkp613uaahbi6irpdwonsst8","l"],["Stickman Bow Clash","stickman","wngibx4vgc8ssxw714drc45wmfjccsis","l"],["StickNinja Mission","stickman","5ktuaermslbv0gihcgyqb2zjm3zdvkce","l"],["Archer Clash","stickman","ae4ybpolgwsf0umxkifezlsdhp7x7nfx","l"],["Lilliput War","stickman","rpuuijqu7vyp6k03jnw740xnw9n1rm03","l"],["Warrior Clash","stickman","kvdzw36d6ryn31k8wqfa966lqlmnyo4y","l"],["Gun Strike Runner","stickman","3eh7y4r1cjh6z4c9jvcrhh6xrgllxb6o","l"],["Age Evolution Run","stickman","heebcnnbhblxlmm27uvfdfjy8g7z8tvi","l"],["Paper Stick Figures","stickman","3didn90hfvkoy0ib84zl67x4jfbd0bla","l"],["Mountain Bike Xtreme","stickman","zyhebe7h94bxl7ig0gw7mcesn9tst3bm","l"],["Stickboy Hook","stickman","mufd844mv45sh8oco61ir6iz31bw0aig","l"],["Crowd Rush","boys","s78z55gtwj0vg55pge85nbxjmejl1le4","p"],["Tank Craft Merge","boys","pzqucy6ew2i5jep1a9gyp9oynxwg5e3f","p"],["Pitbull vs Jaguar","boys","b50bbrppbjkma2cyzfe85qp283v7jkk1","l"],["BEATEMUP","boys","xyymsg3qk8tnu4pxowvrzmilpqy2q2se","l"],["Prado Parking Master 3D","boys","k0xsy9r7ncw790mai4fwlo7kh4fnhyam","l"],["Fire Rescue","boys","w4s6nlmo1xiz7467pat4bm7qfw8b1s7a","l"],["Taxi Car Parking Driving Test 3D","boys","f3qjfejxm7vye9s5zrflvzbu896c7n38","l"],["Car Parking Master 3D","boys","d4jpgfpyn7z30yabw1zx4vjsttli37oi","l"],["Aliens Need Redheads","boys","a0cnhav86sob665ghqfqcxd4gir8g4cw","l"],["Funny Gummy Characters","boys","szinh5i636m3o3euuz0at9y14w024q94","l"],["stickman kombat 2d","boys","tq1a8h39i13lpvk6wm6oeuigljmorjjr","l"],["People Blaster","boys","ebnq54fc336mgcz8uifwrqdvl85w3yaw","l"],["URBAN JUMP","boys","vwxrl49jbzmysbvwccpze3tmkly09jj9","l"],["Rise Zombies","boys","z7qsjaenzkjwxxygugf00vkpti9kxc90","l"],["Kitty Home","boys","9lrg8dlkj00icyg4jvhy9t825uq32mo6","l"],["Footballer of the Year","football","ebef4rqz7pw2i6fbcdzle933t6a3xcm4","p"],["YT Merge","football","9269k9m7bht8vsec1cpuf5wwln4ihfd0","l"],["Goal Guard","football","isr8dxg1f3ex7gd4xpiwi47uadspdtia","l"],["Rocket Car Football Championship","football","igh20c17cjmwac7n1k127u0q815az4vz","l"],["Chubby Duck Jump","football","bqp870scog1zytubznmkveipim9jw8ok","l"],["motorcarvolleyball","football","kvw6gnfir0lnk9pg315h4ppcpxgdfzqv","l"],["League of Football","football","addozt0jok1iovrmxaye4f9k6qgg0lna","l"],["SUPER SAVING FOOTBALL","football","ldwjgalpmfkuoqpgt93yws5lns4n8ky8","l"],["Chips bakery simulator","cooking","fxnulzgmozp8rlcnf35nnqgr6k9wc6xt","p"],["Cat Boba Tea: Food ASMR Master","cooking","sldjwgnba1l3u2iayln78ywc6ix1xfho","p"],["a survival legend","cooking","r2h0vobvk4ih705otem8f4vb2v58hf2r","p"],["DDZombiesComing","cooking","g3r0bpki3v8gh1y1p5liyfc1kdjd5udz","p"],["Coffe Merge House","cooking","8c0acgkq4yjf1vqecjczduiglvx4t4jl","l"],["My Mini Mart 3D","cooking","7hrw0adv5wxux5822pnrppv3ks6owedf","l"],["Lovely Cat: Dessert Bakery","cooking","fusx01gf7ofn4wl53s98bwy5wqab46bu","l"],["Kids Kitchen Cozy Cooking","cooking","d4ynqqhfdqkac3rypbfc6r2w717vukll","l"],["Boom Cell","io","m3qnpahqdnc3eltlnsjev9u37g7ujt70","l"],["Grab.io","io","f0bwtedu8xg3fu2qi5rg9ofz63lk0hz8","l"],["Rocketcar Cup","2player","y771xcn0bnakil1525c08uyvt7mfqv9l","l"]];
+      var GM_GAMES = GM_RAW.map(function (r, i) {
+        return { id: "g:" + r[2], t: r[0], k: r[1], ori: r[3],
+                 url: "https://html5.gamemonetize.co/" + r[2] + "/",
+                 thumb: "https://img.gamemonetize.com/" + r[2] + "/512x384.jpg",
+                 gm: true, ord: i };
       });
-      var touchByCat = {};
-      TOUCH_GAMES.forEach(function (g) {
-        (touchByCat[g.k] = touchByCat[g.k] || []).push(g);
+      var gmByCat = {};
+      GM_GAMES.forEach(function (g) {
+        (gmByCat[g.k] = gmByCat[g.k] || []).push(g);
       });
-      function touchCatGames(key) { return touchByCat[key] || []; }
-
-      // Generated Poki-style cover: gradient + line icon + Arabic name,
-      // drawn as an inline SVG image so tiles need no image files.
-      var coverCache = {};
-      function touchCoverUri(g) {
-        if (coverCache[g.id]) return coverCache[g.id];
-        var svg =
-          '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">' +
-          '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
-          '<stop offset="0" stop-color="' + g.c1 + '"/><stop offset="1" stop-color="' + g.c2 + '"/>' +
-          '</linearGradient></defs>' +
-          '<rect width="400" height="400" fill="url(#g)"/>' +
-          '<circle cx="345" cy="52" r="105" fill="#ffffff" opacity="0.14"/>' +
-          '<circle cx="38" cy="352" r="85" fill="#000000" opacity="0.12"/>' +
-          '<circle cx="200" cy="168" r="118" fill="#ffffff" opacity="0.16"/>' +
-          '<g transform="translate(104,72) scale(8)" fill="none" stroke="#ffffff" ' +
-          'stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">' +
-          (ICON_ART[g.icon] || ICON_ART.star) + '</g>' +
-          '<text x="200" y="352" text-anchor="middle" direction="rtl" ' +
-          'font-family="Cairo, Arial, sans-serif" font-size="47" font-weight="900" ' +
-          'fill="#ffffff" stroke="rgba(0,30,60,0.35)" stroke-width="1.2">' +
-          esc(g.t) + '</text></svg>';
-        var uri = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-        coverCache[g.id] = uri;
-        return uri;
+      function gmCatGames(key) { return gmByCat[key] || []; }
+      // «ألعاب شهيرة»: a mix of the first games of every real category,
+      // interleaved round-robin so no single category dominates the top.
+      function gmMix(fromRound, rounds) {
+        var out = [];
+        for (var r = fromRound; r < fromRound + rounds; r++) {
+          GM_CAT_KEYS.forEach(function (key) {
+            var list = gmCatGames(key);
+            if (list[r]) out.push(list[r]);
+          });
+        }
+        return out;
       }
+      var popularMix = gmMix(0, 4);
+      var popularMixSet = {};
+      popularMix.forEach(function (g) { popularMixSet[g.id] = true; });
+      var gmFeatured = gmMix(4, 4);
 
       var byId = {};
-      TOUCH_GAMES.concat(GAMES).forEach(function (g) { byId[g.id] = g; });
+      GM_GAMES.concat(GAMES).forEach(function (g) { byId[g.id] = g; });
       var popular = GAMES.filter(function (g) { return g.p; })
         .sort(function (a, b) { return a.p - b.p; });
-      var featured = popular.slice(12).concat(
+      var featured = gmFeatured.concat(popular.slice(12),
         GAMES.filter(function (g) { return !g.p; }).slice(0, 30));
       function classicCatGames(key) {
         if (key === "popular") return popular;
@@ -739,10 +661,11 @@
         list.sort(function (a, b) { return (a.p || 999) - (b.p || 999); });
         return list;
       }
-      // Category pages mix both catalogs: touch games first, then classics.
+      // Category pages mix both catalogs: real games first, then classics.
       function catGames(key) {
         if (key === "featured") return featured;
-        return touchCatGames(key).concat(classicCatGames(key));
+        if (key === "popular") return popularMix.concat(popular);
+        return gmCatGames(key).concat(classicCatGames(key));
       }
       function catName(key) {
         if (key === "featured") return "ألعاب مميزة";
@@ -758,7 +681,7 @@
       function $(id) { return document.getElementById(id); }
       function esc(v) {
         return String(v == null ? "" : v).replace(/[&<>"]/g, function (ch) {
-          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch];
+          return { "&": "&", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch];
         });
       }
       function hashOf(s) {
@@ -781,16 +704,13 @@
         var tone = TONES[hashOf(g.id) % TONES.length];
         var fb = document.createElement("span");
         fb.className = "fb";
-        fb.style.background = g.touch
-          ? "linear-gradient(145deg, " + g.c1 + ", " + g.c2 + ")"
-          : "linear-gradient(145deg, " + tone + ", #002b50)";
-        fb.textContent = g.touch ? g.t
-          : (g.t.replace(/[^A-Za-z0-9]/g, "").charAt(0) || "؟").toUpperCase();
+        fb.style.background = "linear-gradient(145deg, " + tone + ", #002b50)";
+        fb.textContent = (g.t.replace(/[^A-Za-z0-9]/g, "").charAt(0) || "؟").toUpperCase();
         a.appendChild(fb);
-        if (g.touch) {
+        if (g.gm) {
           var cov = document.createElement("img");
-          cov.className = "cover touch-cover";
-          cov.src = touchCoverUri(g);
+          cov.className = "cover gm-cover";
+          cov.src = g.thumb;
           cov.alt = "";
           cov.loading = "lazy";
           cov.decoding = "async";
@@ -826,11 +746,10 @@
       }
 
       /* ---------- home ---------- */
-      // Touch games are the front door: mosaic of them first, then their
-      // pastel bands; the classic catalog follows under ألعاب زمان.
-      var touchMosaic = touchCatGames("popular").concat(
-        TOUCH_GAMES.filter(function (g) { return g.k !== "popular"; }));
-      fillMosaic($("home-mosaic"), touchMosaic.slice(0, 27), 9);
+      // Real games are the front door: a Poki mosaic of the popular mix
+      // first, then pastel bands per category; the classic catalog follows
+      // under the ألعاب زمان heading.
+      fillMosaic($("home-mosaic"), popularMix.slice(0, 27), 9);
 
       function makeBand(cat, list) {
         var sec = document.createElement("section");
@@ -850,9 +769,10 @@
         sec.appendChild(row);
         return sec;
       }
-      var touchBandsEl = $("home-touch-bands");
-      TOUCH_CAT_KEYS.forEach(function (key) {
-        touchBandsEl.appendChild(makeBand(catDef(key), touchCatGames(key)));
+      var gmBandsEl = $("home-gm-bands");
+      gmBandsEl.appendChild(makeBand(catDef("popular"), popularMix.slice(27)));
+      GM_CAT_KEYS.forEach(function (key) {
+        gmBandsEl.appendChild(makeBand(catDef(key), gmCatGames(key)));
       });
 
       var bandsEl = $("home-bands");
@@ -920,18 +840,20 @@
       }
       function renderSearch() {
         var q = $("search-q").value.trim().toLowerCase();
-        var list = TOUCH_GAMES.concat(GAMES).filter(function (g) {
-          if (searchCat && g.k !== searchCat && !(searchCat === "popular" && g.p)) return false;
+        var list = GM_GAMES.concat(GAMES).filter(function (g) {
+          if (searchCat === "popular") {
+            if (!popularMixSet[g.id] && !g.p) return false;
+          } else if (searchCat && g.k !== searchCat) return false;
           if (q) {
-            var hay = (g.t + " " + (g.en || "") + " " + (g.slug || "")).toLowerCase();
+            var hay = (g.t + " " + catName(g.k)).toLowerCase();
             if (hay.indexOf(q) === -1) return false;
           }
           return true;
         });
         list.sort(function (a, b) {
-          var ta = a.touch ? 0 : 1, tb = b.touch ? 0 : 1;
+          var ta = a.gm ? 0 : 1, tb = b.gm ? 0 : 1;
           if (ta !== tb) return ta - tb;
-          return a.touch ? a.o - b.o : (a.p || 999) - (b.p || 999);
+          return a.gm ? a.ord - b.ord : (a.p || 999) - (b.p || 999);
         });
         var grid = $("search-grid");
         grid.innerHTML = "";
@@ -1215,10 +1137,14 @@
         $("error-panel").hidden = true;
         $("touch-ui").hidden = true;
         if (frameEl) { frameEl.remove(); frameEl = null; }
-        var th = $("touch-holder");
-        th.innerHTML = "";
-        th.hidden = true;
-        document.querySelector(".game-wrap").classList.remove("touch");
+        if (gmLoadTimer) { clearTimeout(gmLoadTimer); gmLoadTimer = null; }
+        var gh = $("gm-holder");
+        gh.innerHTML = "";
+        gh.hidden = true;
+        gmFrameEl = null;
+        var wrap = document.querySelector(".game-wrap");
+        wrap.classList.remove("gm-p");
+        wrap.classList.remove("gm-l");
         var holder = $("ejs-holder");
         holder.innerHTML = "";
         holder.hidden = true;
@@ -1629,69 +1555,81 @@
       });
       $("player-shell").addEventListener("pointerdown", unlockAudio, true);
 
-      var touchFrameEl = null;
-      function startTouchFrame(g) {
-        var holder = $("touch-holder");
+      var gmFrameEl = null;
+      var gmLoadTimer = null;
+      function startGmFrame(g) {
+        var holder = $("gm-holder");
         holder.innerHTML = "";
         holder.hidden = false;
+        $("error-panel").hidden = true;
+        $("press-panel").hidden = true;
         showLoad("جاري تحميل اللعبة...", null);
         document.querySelector(".load-bar").style.display = "none";
         $("load-pct").textContent = "";
         var fr = document.createElement("iframe");
-        fr.id = "touch-frame";
+        fr.id = "gm-frame";
         fr.title = g.t;
-        fr.setAttribute("allow", "autoplay; fullscreen");
+        fr.setAttribute("allow", "autoplay; fullscreen; gamepad");
         fr.setAttribute("allowfullscreen", "");
+        fr.setAttribute("scrolling", "no");
+        if (gmLoadTimer) clearTimeout(gmLoadTimer);
+        gmLoadTimer = setTimeout(function () {
+          if (currentGame === g && playerMode === "gm") {
+            showError("اللعبة تأخرت كثيراً في البدء. تأكد من اتصالك بالإنترنت واضغط إعادة المحاولة.");
+          }
+        }, 45000);
         fr.addEventListener("load", function () {
-          if (currentGame === g && playerMode === "touch") hideLoad();
+          if (gmLoadTimer) { clearTimeout(gmLoadTimer); gmLoadTimer = null; }
+          if (currentGame === g && playerMode === "gm") hideLoad();
         });
-        fr.src = "games/" + g.slug + ".html?v=2";
+        fr.src = g.url;
         holder.appendChild(fr);
-        touchFrameEl = fr;
+        gmFrameEl = fr;
       }
-      function renderTouchGamePage(g) {
+      function renderGmGamePage(g) {
         document.title = g.t + " — العبها الآن | ألعاب زمان";
-        document.querySelector(".game-wrap").classList.add("touch");
+        var wrap = document.querySelector(".game-wrap");
+        wrap.classList.add(g.ori === "p" ? "gm-p" : "gm-l");
         $("g-name").textContent = g.t;
         $("g-title").textContent = g.t;
-        $("g-desc").textContent = g.d;
+        $("g-desc").textContent = "من قسم «" + catName(g.k) +
+          "» — لعبة حقيقية تعمل مباشرة داخل الموقع على هاتفك باللمس، بدون تحميل وبدون تسجيل.";
         var thumb = $("g-thumb");
-        thumb.onerror = null;
-        thumb.onload = null;
+        thumb.alt = "";
+        thumb.onerror = function () { thumb.style.visibility = "hidden"; };
+        thumb.onload = function () { thumb.style.visibility = ""; };
         thumb.style.visibility = "";
-        thumb.src = touchCoverUri(g);
+        thumb.src = g.thumb;
         var lc = $("load-cover");
         lc.hidden = false;
         lc.onload = null;
         lc.onerror = function () { lc.hidden = true; };
-        lc.src = touchCoverUri(g);
+        lc.src = g.thumb;
         ["btn-touch", "btn-pause", "btn-sound"].forEach(function (id) { $(id).hidden = true; });
         var ul = $("g-controls");
         ul.innerHTML = "";
-        ["<b>التحكم باللمس</b> — " + esc(g.ctl),
+        ["<b>التحكم باللمس</b> — العب بإصبعك مباشرة داخل اللعبة، فهي مصممة للهاتف.",
          "<b>ملء الشاشة</b> — اضغط زر ملء الشاشة في الشريط أسفل اللعبة لتكبيرها على كامل هاتفك.",
          "<b>إعادة البدء</b> — زر الإعادة في الشريط يبدأ اللعبة من جديد."].forEach(function (it) {
           var li = document.createElement("li");
           li.innerHTML = it;
           ul.appendChild(li);
         });
-        var related = touchCatGames(g.k).filter(function (x) { return x.id !== g.id; });
-        TOUCH_GAMES.forEach(function (x) {
+        var related = gmCatGames(g.k).filter(function (x) { return x.id !== g.id; });
+        popularMix.forEach(function (x) {
           if (x.id !== g.id && related.indexOf(x) === -1) related.push(x);
         });
         popular.forEach(function (x) { related.push(x); });
         fillMosaic($("related-mosaic"), related.slice(0, 18), 9);
-        $("press-panel").hidden = true;
-        $("error-panel").hidden = true;
         $("touch-ui").hidden = true;
-        startTouchFrame(g);
+        startGmFrame(g);
       }
-      function openTouchGame(g) {
-        if (currentGame === g && !$("view-game").hidden && playerMode === "touch") return;
+      function openGmGame(g) {
+        if (currentGame === g && !$("view-game").hidden && playerMode === "gm") return;
         teardownPlayer();
         currentGame = g;
-        playerMode = "touch";
-        renderTouchGamePage(g);
+        playerMode = "gm";
+        renderGmGamePage(g);
         $("view-home").hidden = true;
         $("view-cat").hidden = true;
         $("view-game").hidden = false;
@@ -1730,7 +1668,7 @@
           li.innerHTML = it;
           ul.appendChild(li);
         });
-        var related = catGames(g.k).filter(function (x) { return x.id !== g.id; });
+        var related = classicCatGames(g.k).filter(function (x) { return x.id !== g.id; });
         popular.forEach(function (x) {
           if (x.id !== g.id && related.indexOf(x) === -1) related.push(x);
         });
@@ -1739,7 +1677,7 @@
       }
 
       function openGame(g) {
-        if (g.touch) { openTouchGame(g); return; }
+        if (g.gm) { openGmGame(g); return; }
         if (currentGame === g && !$("view-game").hidden &&
             (playerMode === "ready" || playerMode === "loading" || playerMode === "ejs")) return;
         teardownPlayer();
@@ -1784,14 +1722,15 @@
       $("btn-close").addEventListener("click", goHome);
       $("cat-back").addEventListener("click", goHome);
       $("btn-play").addEventListener("click", function () {
-        if (!currentGame || currentGame.touch || playerMode !== "ready") return;
+        if (!currentGame || currentGame.gm || playerMode !== "ready") return;
         // Synchronous, inside the tap: create/resume the shared context
         // the emulator will actually use, then boot the emulator.
         unlockSharedAudio();
         startEJS(currentGame);
       });
       $("btn-retry").addEventListener("click", function () {
-        if (!currentGame || currentGame.touch) return;
+        if (!currentGame) return;
+        if (currentGame.gm) { playerMode = "gm"; startGmFrame(currentGame); return; }
         unlockSharedAudio();
         var g = currentGame;
         teardownPlayer();
@@ -1802,7 +1741,7 @@
       });
       $("btn-restart").addEventListener("click", function () {
         if (!currentGame) return;
-        if (currentGame.touch) { startTouchFrame(currentGame); return; }
+        if (currentGame.gm) { playerMode = "gm"; startGmFrame(currentGame); return; }
         unlockSharedAudio();
         if (playerMode === "ready") { startEJS(currentGame); return; }
         var g = currentGame;
