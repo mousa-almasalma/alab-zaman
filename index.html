@@ -232,8 +232,40 @@
       .load-bar{ width:min(420px, 82%); height:10px; border-radius:99px; background:rgba(255,255,255,.18); overflow:hidden; }
       .load-bar i{ display:block; height:100%; width:0%; border-radius:99px; background:var(--blue); transition:width .25s ease; }
       .load-pct{ color:#bfe6ff; font-weight:800; font-size:.92rem; margin:0; min-height:1.4em; }
-      .error-panel{
+      .press-panel{
         position:absolute; inset:0; z-index:6; display:flex; flex-direction:column;
+        align-items:center; justify-content:center; gap:.9rem; text-align:center; padding:1.2rem;
+        background:radial-gradient(80% 100% at 50% 0%, #0a4a7a 0%, #001a30 85%); overflow:hidden;
+      }
+      .press-bg{
+        position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+        filter:blur(22px) saturate(1.3) brightness(.55); transform:scale(1.15); opacity:.85;
+      }
+      .press-cover{
+        position:relative; max-width:min(300px, 72vw); max-height:48%; width:auto; height:auto;
+        object-fit:contain; border-radius:14px; box-shadow:0 16px 44px rgba(0,0,0,.55);
+      }
+      .play-btn{
+        position:relative; border:none; background:transparent; color:#fff;
+        display:flex; flex-direction:column; align-items:center; gap:.55rem;
+        padding:.4rem 1.2rem; -webkit-tap-highlight-color:transparent;
+      }
+      .play-btn .disc{
+        width:92px; height:92px; border-radius:50%; background:var(--blue);
+        display:grid; place-items:center; box-shadow:0 14px 36px rgba(0,0,0,.45), inset 0 0 0 3px rgba(255,255,255,.35);
+        transition:transform .15s ease, background .15s ease;
+      }
+      .play-btn:hover .disc{ background:#33b0ff; transform:scale(1.05); }
+      .play-btn:active .disc{ transform:scale(.96); }
+      .play-btn .disc svg{ width:40px; height:40px; margin-inline-start:5px; }
+      .play-btn .lbl{ font-weight:900; font-size:1.3rem; line-height:1.2; text-shadow:0 2px 10px rgba(0,0,0,.5); }
+      .press-status{
+        position:relative; margin:0; color:#d8f1ff; font-weight:800; font-size:.95rem;
+        background:rgba(0,20,40,.45); border-radius:999px; padding:.22rem .95rem; min-height:1.9em;
+      }
+      .press-status:empty{ visibility:hidden; }
+      .error-panel{
+        position:absolute; inset:0; z-index:8; display:flex; flex-direction:column;
         align-items:center; justify-content:center; gap:.7rem; text-align:center;
         padding:1.4rem; background:#001a30; color:#fff;
       }
@@ -312,6 +344,7 @@
       .game-bar .gname{
         flex:1; min-width:0; font-weight:900; font-size:1.12rem; line-height:1.3;
         white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+        direction:ltr; text-align:right;
       }
       .gbtn{
         width:44px; height:44px; min-height:44px; flex:none; border:none; border-radius:14px;
@@ -353,7 +386,7 @@
       }
       @media (prefers-reduced-motion: reduce){
         .spinner{ animation-duration:2.4s; }
-        .tile, .tile img.cover, .drawer, .drawer-dim{ transition:none; }
+        .tile, .tile img.cover, .drawer, .drawer-dim, .play-btn .disc{ transition:none; }
         html{ scroll-behavior:auto; }
       }
     </style>
@@ -400,7 +433,16 @@
     <main id="view-game" hidden>
       <div class="game-wrap">
         <div class="player-shell" id="player-shell">
-          <div class="load-panel" id="load-panel">
+          <div class="press-panel" id="press-panel" hidden>
+            <img class="press-bg" id="press-bg" alt="" hidden />
+            <img class="press-cover" id="press-cover" alt="" hidden />
+            <button type="button" class="play-btn" id="btn-play" aria-label="العب الآن">
+              <span class="disc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+              <span class="lbl">العب الآن</span>
+            </button>
+            <p class="press-status" id="press-status" role="status"></p>
+          </div>
+          <div class="load-panel" id="load-panel" hidden>
             <img class="load-cover" id="load-cover" alt="" hidden />
             <div class="spinner" role="status" aria-label="جارٍ التحميل"></div>
             <p class="load-status" id="load-status">جاري تحميل اللعبة...</p>
@@ -409,7 +451,7 @@
           </div>
           <div class="error-panel" id="error-panel" hidden>
             <h2>ما قدرنا نشغّل اللعبة</h2>
-            <p>صار خلل أثناء تحميل ملف اللعبة. تأكد من اتصالك بالإنترنت وجرّب مرة ثانية.</p>
+            <p id="error-text">صار خلل أثناء تحميل ملف اللعبة. تأكد من اتصالك بالإنترنت وجرّب مرة ثانية.</p>
             <button type="button" class="retry-btn" id="btn-retry">حاول مرة ثانية</button>
           </div>
           <div id="ejs-holder" hidden></div>
@@ -702,42 +744,45 @@
       $("search-q").addEventListener("input", renderSearch);
 
       /* ---------- clean touch buttons ---------- */
-      // Libretro button indices: 0=B 1=Y 2=Select 3=Start 4=Up 5=Down
-      // 6=Left 7=Right 8=A 9=X 10=L 11=R
+      // EmulatorJS 4.2.3 simulateInput indices (verified against its own
+      // virtual-gamepad map + defaultControllers in emulator.js):
+      // 0=B(x) 1=Y(s) 2=Select(v) 3=Start(Enter) 4=Up 5=Down 6=Left
+      // 7=Right 8=A(z) 9=X(a) 10=L(q) 11=R(e). Per system: MD A=1 B=0 C=8,
+      // MS/GG 1=0 2=8, Atari fire=0, SNES/GBA X=9 Y=1 A=8 B=0.
       function buttonsFor(g) {
         if (g.c === "atari2600") {
           return { cls: "one", main: [{ label: "●", idx: 0, key: "x", pos: "pos-a" }],
-                   sys: [{ label: "SELECT", idx: 2, key: "Shift" }, { label: "START", idx: 3, key: "Enter" }] };
+                   sys: [{ label: "SELECT", idx: 2, key: "v" }, { label: "START", idx: 3, key: "Enter" }] };
         }
         if (g.c === "segaMD") {
           return { cls: "three", main: [
-                     { label: "A", idx: 1, key: "a", pos: "pos-c" },
-                     { label: "B", idx: 0, key: "z", pos: "pos-b" },
-                     { label: "C", idx: 8, key: "x", pos: "pos-a" }],
+                     { label: "A", idx: 1, key: "s", pos: "pos-c" },
+                     { label: "B", idx: 0, key: "x", pos: "pos-b" },
+                     { label: "C", idx: 8, key: "z", pos: "pos-a" }],
                    sys: [{ label: "START", idx: 3, key: "Enter" }] };
         }
         if (g.c === "snes" || g.c === "gba") {
           return { cls: "", main: [
-                     { label: "X", idx: 9, key: "s", pos: "pos-x" },
-                     { label: "Y", idx: 1, key: "a", pos: "pos-b" },
-                     { label: "A", idx: 8, key: "x", pos: "pos-a" },
-                     { label: "B", idx: 0, key: "z", pos: "pos-y" }],
+                     { label: "X", idx: 9, key: "a", pos: "pos-x" },
+                     { label: "Y", idx: 1, key: "s", pos: "pos-b" },
+                     { label: "A", idx: 8, key: "z", pos: "pos-a" },
+                     { label: "B", idx: 0, key: "x", pos: "pos-y" }],
                    shoulder: [{ label: "L", idx: 10, key: "q" }, { label: "R", idx: 11, key: "e" }],
-                   sys: [{ label: "SELECT", idx: 2, key: "Shift" }, { label: "START", idx: 3, key: "Enter" }] };
+                   sys: [{ label: "SELECT", idx: 2, key: "v" }, { label: "START", idx: 3, key: "Enter" }] };
         }
         if (g.c === "segaMS" || g.c === "segaGG") {
           return { cls: "", main: [
-                     { label: "2", idx: 8, key: "x", pos: "pos-a" },
-                     { label: "1", idx: 0, key: "z", pos: "pos-b" }],
+                     { label: "2", idx: 8, key: "z", pos: "pos-a" },
+                     { label: "1", idx: 0, key: "x", pos: "pos-b" }],
                    sys: [{ label: "START", idx: 3, key: "Enter" }] };
         }
         return { cls: "", main: [
-                   { label: "A", idx: 8, key: "x", pos: "pos-a" },
-                   { label: "B", idx: 0, key: "z", pos: "pos-b" }],
-                 sys: [{ label: "SELECT", idx: 2, key: "Shift" }, { label: "START", idx: 3, key: "Enter" }] };
+                   { label: "A", idx: 8, key: "z", pos: "pos-a" },
+                   { label: "B", idx: 0, key: "x", pos: "pos-b" }],
+                 sys: [{ label: "SELECT", idx: 2, key: "v" }, { label: "START", idx: 3, key: "Enter" }] };
       }
       var KEYCODES = { ArrowUp: 38, ArrowDown: 40, ArrowLeft: 37, ArrowRight: 39,
-                       Enter: 13, Shift: 16, x: 88, z: 90, a: 65, s: 83, q: 81, e: 69 };
+                       Enter: 13, v: 86, x: 88, z: 90, a: 65, s: 83, q: 81, e: 69 };
       var frameEl = null;
       function emuWin() {
         try { return frameEl ? frameEl.contentWindow : null; } catch (e) { return null; }
@@ -746,11 +791,37 @@
         var w = emuWin();
         return w ? w.EJS_emulator : null;
       }
-      // iOS/Safari starts the emulator AudioContext suspended when the game
-      // auto-starts after an async download. Any tap (touch button, game
-      // area) explicitly resumes it and dismisses the emulator's own
-      // resume popup, so the game never sits frozen behind an overlay.
+      // iOS/Safari keeps an AudioContext suspended unless it is created or
+      // resumed inside a user gesture in its own document; an auto-started
+      // emulator then freezes on a grey/black frame. So the game never
+      // auto-starts: the big play button's tap synchronously creates and
+      // resumes this shared context, and the emulator frame's patched
+      // AudioContext constructor returns this same running context to
+      // RetroArch/OpenAL. Every later tap here (touch buttons, game area)
+      // resumes that exact context again, in this document, where the
+      // gesture counts.
+      var sharedAudioCtx = null;
+      function unlockSharedAudio() {
+        try {
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          if (!sharedAudioCtx) sharedAudioCtx = new AC();
+          window.__azSharedAudioCtx = sharedAudioCtx;
+          if (sharedAudioCtx.state === "suspended") {
+            var pr = sharedAudioCtx.resume();
+            if (pr && pr.catch) pr.catch(function () {});
+          }
+          // Silent one-sample buffer: the classic iOS unlock nudge.
+          var buf = sharedAudioCtx.createBuffer(1, 1, 22050);
+          var src = sharedAudioCtx.createBufferSource();
+          src.buffer = buf;
+          src.connect(sharedAudioCtx.destination);
+          src.start(0);
+        } catch (e) {}
+        return sharedAudioCtx;
+      }
       function unlockAudio() {
+        unlockSharedAudio();
         var w = emuWin();
         if (!w) return;
         try { if (typeof w.__unlockAudio === "function") w.__unlockAudio(); } catch (e) {}
@@ -770,7 +841,9 @@
           Object.defineProperty(ev, "keyCode", { get: function () { return KEYCODES[key] || 0; } });
           Object.defineProperty(ev, "which", { get: function () { return KEYCODES[key] || 0; } });
         } catch (e) {}
-        try { w.document.dispatchEvent(ev); } catch (e) {}
+        // EJS binds keydown/keyup on its parent element, not the document.
+        var target = (emu && emu.elements && emu.elements.parent) || w.document.body || w.document;
+        try { target.dispatchEvent(ev); } catch (e) {}
       }
       function bindBtn(btn, idx, key) {
         var active = {};
@@ -844,15 +917,25 @@
           sys.appendChild(b);
         });
         ui.appendChild(sys);
+        updateTouchVisibility();
+      }
+      function updateTouchVisibility() {
         var coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
-        ui.hidden = !(touchForced !== null ? touchForced : coarse);
+        var want = touchForced !== null ? touchForced : coarse;
+        $("touch-ui").hidden = !(want && playerMode === "ejs");
       }
       $("btn-touch").addEventListener("click", function () {
-        touchForced = $("touch-ui").hidden;
-        $("touch-ui").hidden = !touchForced;
+        var coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+        var want = touchForced !== null ? touchForced : coarse;
+        touchForced = !want;
+        updateTouchVisibility();
       });
 
       /* ---------- player ---------- */
+      // Modes: none -> ready (press-to-play shown, ROM prefetching)
+      //        -> loading (play tapped, emulator booting) -> ejs | error.
+      // The emulator is only ever created inside/after the play tap, so
+      // its audio context is born unlocked on iOS (see unlockSharedAudio).
       var currentGame = null;
       var playerMode = "none";
       var playToken = 0;
@@ -861,8 +944,34 @@
       var blobCache = { id: null, blob: null };
       var currentObjectUrl = null;
       var loadCreep = null;
+      var romPromise = null;      // prefetch promise for currentGame
+      var romReady = false;
+      var watchdog = null;
+      var lastProgressAt = 0;
+      var playClickedAt = 0;
       function stopCreep() {
         if (loadCreep) { clearInterval(loadCreep); loadCreep = null; }
+      }
+      function stopWatchdog() {
+        if (watchdog) { clearInterval(watchdog); watchdog = null; }
+      }
+      // No silent grey frame: if play does not start within ~20s of the tap
+      // (or of the last real progress signal from the emulator frame, with
+      // a 75s absolute cap for slow networks), show a clean Arabic error
+      // with a retry button instead.
+      function startWatchdog(token) {
+        stopWatchdog();
+        playClickedAt = Date.now();
+        lastProgressAt = playClickedAt;
+        watchdog = setInterval(function () {
+          if (token !== playToken || playerMode !== "loading") { stopWatchdog(); return; }
+          var now = Date.now();
+          if (now - lastProgressAt > 20000 || now - playClickedAt > 75000) {
+            stopWatchdog();
+            teardownPlayer();
+            showError("اللعبة تأخرت كثيراً في البدء. تأكد من اتصالك بالإنترنت واضغط إعادة المحاولة.");
+          }
+        }, 1000);
       }
       // The emulator lives in its own iframe document. Removing the iframe
       // destroys the wasm core, audio, timers and every listener it added,
@@ -871,6 +980,13 @@
       function teardownPlayer() {
         playToken++;
         stopCreep();
+        stopWatchdog();
+        romPromise = null;
+        romReady = false;
+        $("press-panel").hidden = true;
+        $("load-panel").hidden = true;
+        $("error-panel").hidden = true;
+        $("touch-ui").hidden = true;
         if (frameEl) { frameEl.remove(); frameEl = null; }
         var holder = $("ejs-holder");
         holder.innerHTML = "";
@@ -882,9 +998,20 @@
         playerMode = "none";
         setPlayingUI(false);
       }
+      function showPress(status) {
+        $("load-panel").hidden = true;
+        $("error-panel").hidden = true;
+        $("touch-ui").hidden = true;
+        $("press-panel").hidden = false;
+        if (status != null) $("press-status").textContent = status;
+      }
+      function setPressStatus(status) {
+        if (!$("press-panel").hidden) $("press-status").textContent = status;
+      }
 
       function controlsFor(g) {
         var items = [
+          "<b>البدء</b> — اضغط زر التشغيل الكبير فوق غلاف اللعبة، وستبدأ اللعبة فوراً داخل الصفحة.",
           "<b>على الهاتف</b> — أسهم الاتجاهات أسفل يسار الشاشة، وأزرار اللعب الدائرية أسفل اليمين، وزرا START وSELECT الصغيران في الوسط. فقط الأزرار التي تحتاجها اللعبة تظهر لك."
         ];
         if (g.c === "atari2600") {
@@ -903,7 +1030,7 @@
           items.push("<b>A · B</b> — زرا اللعب الأساسيان");
           items.push("<b>START</b> — البدء · <b>SELECT</b> — خيارات إضافية");
         }
-        items.push("<b>على الكمبيوتر</b> — الأسهم للحركة، وZ وX وA وS للأزرار، وEnter للبدء. ويد تحكم موصولة بالجهاز تعمل مباشرة أيضاً.");
+        items.push("<b>على الكمبيوتر</b> — الأسهم للحركة، وZ وX للأزرار الأساسية وA وS للأزرار الإضافية، وEnter للبدء وV للاختيار. ويد تحكم موصولة بالجهاز تعمل مباشرة أيضاً.");
         return items;
       }
 
@@ -914,6 +1041,7 @@
       }
       function showLoad(status, pct) {
         $("error-panel").hidden = true;
+        $("press-panel").hidden = true;
         $("load-panel").hidden = false;
         setLoad(status, pct);
       }
@@ -927,10 +1055,15 @@
         }
       }
       function hideLoad() { stopCreep(); $("load-panel").hidden = true; }
-      function showError() {
+      function showError(message) {
         playerMode = "error";
+        stopWatchdog();
         hideLoad();
+        $("press-panel").hidden = true;
+        $("touch-ui").hidden = true;
         setPlayingUI(false);
+        $("error-text").textContent = message ||
+          "صار خلل أثناء تحميل ملف اللعبة. تأكد من اتصالك بالإنترنت وجرّب مرة ثانية.";
         $("error-panel").hidden = false;
       }
 
@@ -946,20 +1079,20 @@
           }, function (e) { clearTimeout(timer); reject(e); });
         });
       }
-      function downloadFrom(url) {
+      function downloadFrom(url, onProgress) {
         return fetchWithTimeout(url, 120000).then(function (res) {
           if (!res.ok) throw new Error("http " + res.status);
           var total = Number(res.headers.get("Content-Length")) || 0;
           if (!res.body || !res.body.getReader) return res.blob();
           var reader = res.body.getReader();
           var chunks = [], received = 0;
-          setLoad("جاري تحميل اللعبة...", total ? 2 : null);
+          if (onProgress) onProgress(total ? 2 : null);
           function pump() {
             return reader.read().then(function (step) {
               if (step.done) return new Blob(chunks);
               chunks.push(step.value);
               received += step.value.length;
-              if (total) setLoad(null, 2 + (received / total) * 88);
+              if (total && onProgress) onProgress(2 + (received / total) * 88);
               return pump();
             });
           }
@@ -973,20 +1106,59 @@
         });
       }
       // Chain: direct -> proxy -> (one full retry) -> error panel.
-      function downloadRom(g, round) {
+      function downloadRom(g, round, onProgress) {
         var direct = romUrl(g);
-        return downloadFrom(direct).catch(function () {
-          setLoad("جاري تحميل اللعبة...", null);
-          return downloadFrom(PROXY_BASE + encodeURIComponent(direct));
+        return downloadFrom(direct, onProgress).catch(function () {
+          if (onProgress) onProgress(null);
+          return downloadFrom(PROXY_BASE + encodeURIComponent(direct), onProgress);
         }).catch(function (err) {
           if (round < 2) {
-            setLoad("انقطع التحميل — إعادة المحاولة تلقائياً...", null);
+            if (playerMode === "loading") setLoad("انقطع التحميل — إعادة المحاولة تلقائياً...", null);
             return new Promise(function (r) { setTimeout(r, 1200); }).then(function () {
-              return downloadRom(g, round + 1);
+              return downloadRom(g, round + 1, onProgress);
             });
           }
           throw err;
         });
+      }
+      // Prefetch the ROM behind the press-to-play panel so the tap itself
+      // only has to boot the emulator. Progress shows as a small pill.
+      function prefetchRom(g) {
+        if (blobCache.id === g.id && blobCache.blob) {
+          romReady = true;
+          romPromise = Promise.resolve(blobCache.blob);
+          setPressStatus("جاهزة — اضغط زر التشغيل");
+          return romPromise;
+        }
+        romReady = false;
+        setPressStatus("جارٍ تجهيز اللعبة...");
+        romPromise = downloadRom(g, 1, function (pct) {
+          if (currentGame !== g) return;
+          if (playerMode === "ready") {
+            setPressStatus(typeof pct === "number"
+              ? "جارٍ تجهيز اللعبة... " + Math.round(pct) + "%"
+              : "جارٍ تجهيز اللعبة...");
+          } else if (playerMode === "loading") {
+            setLoad("جاري تحميل اللعبة...", pct);
+            lastProgressAt = Date.now();
+          }
+        }).then(function (blob) {
+          blobCache = { id: g.id, blob: blob };
+          if (currentGame === g) {
+            romReady = true;
+            if (playerMode === "ready") setPressStatus("جاهزة — اضغط زر التشغيل");
+          }
+          return blob;
+        });
+        // A failed prefetch is not shown yet: tapping play retries the
+        // download and only then surfaces the error panel if it fails again.
+        romPromise.catch(function () {
+          if (currentGame === g && playerMode === "ready") {
+            romPromise = null;
+            setPressStatus("اضغط زر التشغيل للبدء");
+          }
+        });
+        return romPromise;
       }
 
       function enterFullscreen() {
@@ -1011,11 +1183,19 @@
                   $("player-shell").classList.contains("fs-fallback"));
       }
 
-      // Builds the isolated emulator document. All EmulatorJS chrome is
-      // hidden by CSS inside the frame (menu bar, virtual gamepad, loading
-      // text, start button and the Safari "Click to resume" popup whose
-      // title renders as a literal "undefined"); the page shows its own
-      // Arabic loading panel and clean touch buttons instead.
+      // Builds the isolated emulator document. The frame is only created
+      // after the play tap, with the parent's already-running shared
+      // AudioContext exposed as __azSharedAudioCtx: the patched
+      // AudioContext constructor below hands that exact context to
+      // RetroArch/OpenAL, so the game is never born suspended on iOS.
+      // Only EmulatorJS chrome we replace ourselves is CSS-hidden (menu
+      // bar, its virtual gamepad, loading text, start button, context
+      // menu, messages, ads). The canvas stays fully visible at 100%x100%
+      // of the 4:3 shell, and the Safari resume popup is NOT blindly
+      // hidden: if audio is ever suspended after start, a clean Arabic
+      // tap-to-resume overlay inside this frame (where the gesture
+      // counts) resumes the real context, and only then is the popup
+      // closed.
       function frameDoc(g, blobUrl, token) {
         var cfg = {
           core: g.c,
@@ -1023,16 +1203,89 @@
           gameName: g.r,
           token: token
         };
-        return "<!doctype html><html><head><meta charset=\"utf-8\">" +
+        return "<!doctype html><html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\">" +
           "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">" +
           "<style>" +
           "html,body{margin:0;padding:0;width:100%;height:100%;background:#000;overflow:hidden}" +
           "#game{position:absolute;inset:0;width:100%;height:100%}" +
+          ".ejs_parent,.ejs_canvas_parent{width:100%!important;height:100%!important}" +
+          "canvas.ejs_canvas{display:block;width:100%!important;height:100%!important}" +
           ".ejs_menu_bar,.ejs_virtualGamepad_parent,.ejs_loading_text," +
-          ".ejs_start_button,.ejs_popup_container,.ejs_context_menu," +
+          ".ejs_start_button,.ejs_context_menu," +
           ".ejs_message,.ejs_ad_iframe{display:none !important}" +
-          "</style></head><body><div id=\"game\"></div><script>" +
+          "#az-resume{position:absolute;inset:0;z-index:10000;display:none;" +
+          "align-items:center;justify-content:center;background:rgba(0,20,40,.55)}" +
+          "#az-resume.on{display:flex}" +
+          "#az-resume button{border:none;cursor:pointer;color:#fff;background:transparent;" +
+          "font-family:system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:14px;padding:24px}" +
+          "#az-resume .disc{width:92px;height:92px;border-radius:50%;background:#009cff;" +
+          "display:grid;place-items:center;box-shadow:0 14px 36px rgba(0,0,0,.45),inset 0 0 0 3px rgba(255,255,255,.35);" +
+          "font-size:38px;line-height:1}" +
+          "#az-resume .lbl{font-weight:900;font-size:22px;text-shadow:0 2px 10px rgba(0,0,0,.6)}" +
+          "</style></head><body><div id=\"game\"></div>" +
+          "<div id=\"az-resume\"><button type=\"button\" id=\"az-resume-btn\" aria-label=\"اضغط هنا لتشغيل اللعبة\">" +
+          "<span class=\"disc\">&#9654;</span><span class=\"lbl\">اضغط هنا لتشغيل اللعبة</span></button></div>" +
+          "<script>" +
           "var CFG=" + JSON.stringify(cfg) + ";" +
+          "function azPost(type,extra){try{var m={type:type,token:CFG.token};" +
+          "if(extra)for(var k in extra)m[k]=extra[k];parent.postMessage(m,\"*\");}catch(_){}}" +
+          // --- shared, already-unlocked audio context from the parent ---
+          "var __shared=null;try{__shared=parent.__azSharedAudioCtx||null;}catch(_){}" +
+          "var __ctxs=[];" +
+          "var __RealAC=window.AudioContext||window.webkitAudioContext;" +
+          "if(__RealAC){" +
+          "var __PatchedAC=function(opts){" +
+          "if(__shared){if(__ctxs.indexOf(__shared)<0)__ctxs.push(__shared);" +
+          "try{if(__shared.state===\"suspended\")__shared.resume();}catch(_){}return __shared;}" +
+          "var c=new __RealAC(opts);__ctxs.push(c);return c;};" +
+          "__PatchedAC.prototype=__RealAC.prototype;" +
+          "try{Object.defineProperty(__PatchedAC,Symbol.hasInstance," +
+          "{value:function(o){return o===__shared||o instanceof __RealAC;}});}catch(_){}" +
+          "window.AudioContext=__PatchedAC;window.webkitAudioContext=__PatchedAC;}" +
+          "function __audioContexts(){" +
+          "var list=__ctxs.slice();if(__shared&&list.indexOf(__shared)<0)list.push(__shared);" +
+          "try{var e=window.EJS_emulator;var al=e&&e.Module&&e.Module.AL;" +
+          "if(al&&al.currentCtx&&al.currentCtx.sources){" +
+          "al.currentCtx.sources.forEach(function(src){try{" +
+          "var ctx=src.gain&&src.gain.context;" +
+          "if(ctx&&list.indexOf(ctx)<0)list.push(ctx);}catch(_){}});}}catch(_){}" +
+          "return list;}" +
+          "function __audioState(){" +
+          "var list=__audioContexts();if(!list.length)return \"none\";" +
+          "for(var i=0;i<list.length;i++)if(list[i].state===\"suspended\")return \"suspended\";" +
+          "return \"running\";}" +
+          "var __resumeTriedAt=0;" +
+          "window.__unlockAudio=function(){" +
+          "__audioContexts().forEach(function(ctx){try{" +
+          "if(ctx.state===\"suspended\"){var pr=ctx.resume();" +
+          "if(pr&&pr.catch)pr.catch(function(){});}}catch(_){}});" +
+          "try{var e=window.EJS_emulator;" +
+          "if(e&&e.started&&e.paused&&e.play)e.play();}catch(_){}" +
+          "setTimeout(__syncResumeUI,60);setTimeout(__syncResumeUI,350);" +
+          "return __audioState();};" +
+          "function __syncResumeUI(){" +
+          "var st=__audioState();var ov=document.getElementById(\"az-resume\");" +
+          "if(st===\"running\"){if(ov)ov.classList.remove(\"on\");" +
+          "try{var e=window.EJS_emulator;if(e&&e.closePopup)e.closePopup();}catch(_){}}" +
+          "else if(window.__azStarted&&st===\"suspended\"){if(ov)ov.classList.add(\"on\");}" +
+          "azPost(\"az-audio\",{state:st});return st;}" +
+          "document.addEventListener(\"pointerdown\",function(){window.__unlockAudio();},true);" +
+          "document.addEventListener(\"touchend\",function(){window.__unlockAudio();},true);" +
+          "document.addEventListener(\"click\",function(){window.__unlockAudio();},true);" +
+          "document.addEventListener(\"keydown\",function(){window.__unlockAudio();},true);" +
+          "document.getElementById(\"az-resume-btn\").addEventListener(\"click\",function(){" +
+          "__resumeTriedAt=Date.now();window.__unlockAudio();" +
+          "setTimeout(function(){if(__audioState()===\"suspended\"&&__resumeTriedAt&&" +
+          "Date.now()-__resumeTriedAt>=3900)azPost(\"az-audio-stuck\",{});},4000);});" +
+          // EJS creates its resume popup (with a broken \"undefined\" title)
+          // when Safari audio is suspended: cover it instantly with our
+          // Arabic overlay; it is closed for real once audio runs.
+          "try{new MutationObserver(function(){" +
+          "if(document.querySelector(\".ejs_popup_container\")&&window.__azStarted)__syncResumeUI();" +
+          "var t=document.querySelector(\".ejs_loading_text\");" +
+          "if(t&&t.textContent&&t.textContent!==window.__azLastText){" +
+          "window.__azLastText=t.textContent;azPost(\"az-progress\",{stage:t.textContent});}" +
+          "}).observe(document.body,{childList:true,subtree:true,characterData:true});}catch(_){}" +
           "window.EJS_player=\"#game\";" +
           "window.EJS_core=CFG.core;" +
           "window.EJS_gameUrl=CFG.gameUrl;" +
@@ -1050,41 +1303,37 @@
           "loadSavFiles:false,quickSave:false,quickLoad:false,screenshot:false," +
           "cacheManager:false,exitEmulation:false,netplay:false,diskButton:false," +
           "contextMenuButton:false,rightClick:false};" +
-          "window.__unlockAudio=function(){try{" +
-          "var e=window.EJS_emulator;if(!e)return;" +
-          "if(e.closePopup)e.closePopup();" +
-          "var al=e.Module&&e.Module.AL;" +
-          "if(al&&al.currentCtx&&al.currentCtx.sources){" +
-          "al.currentCtx.sources.forEach(function(c){try{" +
-          "var ctx=c.gain&&c.gain.context;" +
-          "if(ctx&&ctx.state===\"suspended\")ctx.resume();" +
-          "}catch(_){}});}" +
-          "if(e.started&&e.paused&&e.play)e.play();" +
-          "}catch(_){}};" +
-          "document.addEventListener(\"pointerdown\",window.__unlockAudio,true);" +
-          "document.addEventListener(\"touchend\",window.__unlockAudio,true);" +
+          "window.EJS_ready=function(){azPost(\"az-progress\",{stage:\"ready\"});};" +
           "window.EJS_onGameStart=function(){" +
-          "window.__unlockAudio();" +
-          "parent.postMessage({type:\"az-started\",token:CFG.token},\"*\");};" +
+          "window.__azStarted=true;window.__unlockAudio();" +
+          "var tries=0;var iv=setInterval(function(){tries++;" +
+          "var cv=document.querySelector(\"canvas.ejs_canvas\");" +
+          "var w=cv?cv.clientWidth:0,h=cv?cv.clientHeight:0;" +
+          "if(cv&&(!w||!h)){cv.style.width=\"100%\";cv.style.height=\"100%\";" +
+          "try{window.dispatchEvent(new Event(\"resize\"));}catch(_){}}" +
+          "var st=__syncResumeUI();" +
+          "if(tries===1)azPost(\"az-started\",{audio:st,canvasW:w,canvasH:h});" +
+          "if((w&&h&&st!==\"suspended\")||tries>=24){clearInterval(iv);" +
+          "if(!w||!h)azPost(\"az-canvas-zero\",{});}" +
+          "},250);};" +
           "<\/script>" +
           "<script src=\"https://cdn.emulatorjs.org/4.2.3/data/loader.js\" " +
           "integrity=\"sha384-CwARP2ej7UlPGk5E0IPt89lxjdb3t7zStyLR6PL7Sg4xzHSrvXh/R4vbb4PrSv6U\" " +
           "crossorigin=\"anonymous\" " +
+          "onload=\"parent.postMessage({type:'az-progress',stage:'loader',token:" + token + "},'*')\" " +
           "onerror=\"parent.postMessage({type:'az-error',token:" + token + "},'*')\"><\/script>" +
           "</body></html>";
       }
 
+      // Only ever called from a tap handler (play / retry / restart), after
+      // unlockSharedAudio() ran synchronously inside that same tap.
       function startEJS(g) {
         if (playerMode === "loading" || playerMode === "ejs") return;
         playerMode = "loading";
         var token = ++playToken;
-        showLoad("جاري تحميل اللعبة...", 2);
-        var blobPromise = (blobCache.id === g.id && blobCache.blob)
-          ? Promise.resolve(blobCache.blob)
-          : downloadRom(g, 1).then(function (blob) {
-              blobCache = { id: g.id, blob: blob };
-              return blob;
-            });
+        startWatchdog(token);
+        showLoad("جاري تحميل اللعبة...", romReady ? 94 : 2);
+        var blobPromise = romPromise || prefetchRom(g);
         blobPromise.then(function (blob) {
           if (token !== playToken || currentGame !== g) return;
           setLoad("جاري تجهيز اللعبة...", 94);
@@ -1107,15 +1356,11 @@
           fr.srcdoc = frameDoc(g, currentObjectUrl, token);
           holder.appendChild(fr);
           frameEl = fr;
-          setTimeout(function () {
-            if (token === playToken && playerMode === "loading") {
-              teardownPlayer();
-              showError();
-            }
-          }, 90000);
+          lastProgressAt = Date.now();
         }).catch(function () {
           if (token === playToken && currentGame === g) {
-            playerMode = "none";
+            teardownPlayer();
+            currentGame = g;
             showError();
           }
         });
@@ -1125,13 +1370,28 @@
         if (!frameEl || e.source !== frameEl.contentWindow) return;
         var d = e.data || {};
         if (d.token !== playToken) return;
-        if (d.type === "az-started") {
+        if (d.type === "az-progress") {
+          lastProgressAt = Date.now();
+          if (playerMode === "loading") setLoad("جاري تجهيز اللعبة...", null);
+        } else if (d.type === "az-started") {
           playerMode = "ejs";
+          stopWatchdog();
           hideLoad();
+          $("press-panel").hidden = true;
           setPlayingUI(true);
+          updateTouchVisibility();
           unlockAudio();
-        } else if (d.type === "az-error" && playerMode === "loading") {
+        } else if (d.type === "az-audio") {
+          if (d.state === "running") lastProgressAt = Date.now();
+        } else if (d.type === "az-audio-stuck" || d.type === "az-canvas-zero") {
+          var g = currentGame;
           teardownPlayer();
+          currentGame = g;
+          showError("اللعبة لم تبدأ كما يجب على هذا الجهاز. اضغط إعادة المحاولة، وإذا تكرر الخلل جرّب لعبة أخرى.");
+        } else if (d.type === "az-error" && playerMode === "loading") {
+          var g2 = currentGame;
+          teardownPlayer();
+          currentGame = g2;
           showError();
         }
       });
@@ -1152,6 +1412,14 @@
         lc.onload = function () { lc.hidden = false; };
         lc.onerror = function () { lc.hidden = true; };
         lc.src = "https://archive.org/services/img/" + g.id;
+        ["press-cover", "press-bg"].forEach(function (id) {
+          var im = $(id);
+          im.hidden = true;
+          im.onload = function () { im.hidden = false; };
+          im.onerror = function () { im.hidden = true; };
+          im.src = "https://archive.org/services/img/" + g.id;
+        });
+        $("btn-play").setAttribute("aria-label", "العب " + g.t + " الآن");
         var ul = $("g-controls");
         ul.innerHTML = "";
         controlsFor(g).forEach(function (it) {
@@ -1169,10 +1437,10 @@
 
       function openGame(g) {
         if (currentGame === g && !$("view-game").hidden &&
-            (playerMode === "loading" || playerMode === "ejs")) return;
+            (playerMode === "ready" || playerMode === "loading" || playerMode === "ejs")) return;
         teardownPlayer();
         currentGame = g;
-        $("error-panel").hidden = true;
+        playerMode = "ready";
         $("load-fill").style.width = "0%";
         $("load-pct").textContent = "";
         renderGamePage(g);
@@ -1181,7 +1449,11 @@
         $("view-game").hidden = false;
         if (location.hash !== gameHash(g)) location.hash = gameHash(g);
         window.scrollTo({ top: 0 });
-        startEJS(g);
+        // Poki pattern: cover + one big play button. The ROM prefetches
+        // quietly behind it; the emulator itself starts only on the tap,
+        // so its audio context is born inside a user gesture (iOS).
+        showPress("جارٍ تجهيز اللعبة...");
+        prefetchRom(g);
       }
 
       function goHome() {
@@ -1193,7 +1465,7 @@
         window.scrollTo({ top: 0 });
       }
 
-      // Tile taps open the game page and start loading immediately.
+      // Tile taps open the game page on its press-to-play panel.
       document.addEventListener("click", function (e) {
         if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         var tile = e.target.closest ? e.target.closest("a.tile[data-game-id]") : null;
@@ -1207,15 +1479,33 @@
 
       $("btn-close").addEventListener("click", goHome);
       $("cat-back").addEventListener("click", goHome);
+      $("btn-play").addEventListener("click", function () {
+        if (!currentGame || playerMode !== "ready") return;
+        // Synchronous, inside the tap: create/resume the shared context
+        // the emulator will actually use, then boot the emulator.
+        unlockSharedAudio();
+        startEJS(currentGame);
+      });
       $("btn-retry").addEventListener("click", function () {
         if (!currentGame) return;
+        unlockSharedAudio();
+        var g = currentGame;
         teardownPlayer();
-        startEJS(currentGame);
+        currentGame = g;
+        playerMode = "ready";
+        prefetchRom(g);
+        startEJS(g);
       });
       $("btn-restart").addEventListener("click", function () {
         if (!currentGame) return;
+        unlockSharedAudio();
+        if (playerMode === "ready") { startEJS(currentGame); return; }
+        var g = currentGame;
         teardownPlayer();
-        startEJS(currentGame);
+        currentGame = g;
+        playerMode = "ready";
+        prefetchRom(g);
+        startEJS(g);
       });
       $("btn-fs").addEventListener("click", function () {
         if (isFullscreen()) exitFullscreen(); else enterFullscreen();
