@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="data:," />
-    <title>ألعاب زمان — العب ألعاباً كلاسيكية مجاناً على هاتفك</title>
-    <meta name="description" content="ألعاب زمان: ألعاب كلاسيكية مختارة بعناية لتعمل بسلاسة على هاتفك بأزرار لمس بسيطة. اضغط أي لعبة والعب فوراً داخل الموقع، بدون تحميل وبدون تسجيل." />
+    <title>ألعاب زمان — العب مجاناً على هاتفك باللمس</title>
+    <meta name="description" content="ألعاب زمان: ألعاب لمس حديثة وألعاب كلاسيكية مختارة لتعمل بسلاسة على هاتفك. اضغط أي لعبة والعب فوراً داخل الموقع، بدون تحميل وبدون تسجيل." />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="ألعاب زمان — العب فوراً على هاتفك" />
-    <meta property="og:description" content="ألعاب كلاسيكية مختارة لتعمل باللمس على هاتفك: منصة، ألغاز، اكشن، سباق، قتال وأركيد. اضغط والعب فوراً." />
+    <meta property="og:description" content="ألعاب لمس حديثة وألعاب زمان الكلاسيكية: ألغاز، مهارة، اكشن، سباق، قتال وأركيد. اضغط والعب فوراً على هاتفك." />
     <meta name="twitter:card" content="summary" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -96,6 +96,12 @@
       .tile img.cover{ object-fit:contain; transition:transform .25s ease; }
       .tile:hover img.cover{ transform:scale(1.04); }
 
+      .tile img.cover.touch-cover{ object-fit:cover; }
+      .tile:hover img.cover.touch-cover{ transform:scale(1.05); }
+      .zaman-head{ padding:2rem 14px .4rem; text-align:center; }
+      .zaman-head h2{ margin:0; font-size:2.1rem; line-height:1.2; }
+      .zaman-head h2 .z{ color:var(--blue-d); }
+      .zaman-head p{ margin:.35rem auto 0; font-weight:800; color:#0b4a73; max-width:52ch; }
       .more-wrap{ display:flex; justify-content:center; padding:.2rem 0 1.6rem; }
       .more-btn{
         border:none; background:#fff; color:var(--blue-d); font-weight:900; font-size:1.02rem;
@@ -207,6 +213,14 @@
         width:100%; height:100dvh; border-radius:0;
       }
       #ejs-holder{ position:absolute; inset:0; }
+      #touch-holder{ position:absolute; inset:0; background:#fff; }
+      #touch-frame{ position:absolute; inset:0; width:100%; height:100%; border:0; display:block; background:#fff; }
+      .game-wrap.touch .player-shell{
+        aspect-ratio:3/4; width:min(100%, calc((100dvh - 235px) * 3 / 4));
+      }
+      .game-wrap.touch .game-bar{ width:min(100%, calc((100dvh - 235px) * 3 / 4)); }
+      .game-wrap.touch .gname{ direction:rtl; }
+      .player-shell:fullscreen #touch-holder, .player-shell.fs-fallback #touch-holder{ inset:0; }
       #ejs-frame{
         position:absolute; inset:0; width:100%; height:100%;
         border:0; display:block; background:#000;
@@ -406,8 +420,13 @@
     </header>
 
     <main id="view-home">
-      <h1 class="sr-only">ألعاب زمان — العب ألعاباً كلاسيكية مجاناً على هاتفك</h1>
+      <h1 class="sr-only">ألعاب زمان — العب ألعاب لمس حديثة وألعاباً كلاسيكية مجاناً على هاتفك</h1>
       <div class="mosaic" id="home-mosaic"></div>
+      <div id="home-touch-bands"></div>
+      <section class="zaman-head" aria-label="ألعاب زمان">
+        <h2>ألعاب <span class="z">زمان</span></h2>
+        <p>320 لعبة كلاسيكية من زمن جميل — ماريو وسونيك وزيلدا وغيرها، بأزرار لمس بسيطة على هاتفك.</p>
+      </section>
       <div id="home-bands"></div>
       <div class="mosaic" id="home-mixed"></div>
       <div class="more-wrap">
@@ -455,6 +474,7 @@
             <button type="button" class="retry-btn" id="btn-retry">حاول مرة ثانية</button>
           </div>
           <div id="ejs-holder" hidden></div>
+          <div id="touch-holder" hidden></div>
           <div class="touch-ui" id="touch-ui" hidden></div>
           <button type="button" class="fs-exit" id="btn-fs-exit" aria-label="الخروج من ملء الشاشة">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -496,7 +516,7 @@
     <footer>
       <div class="fwrap">
         <div class="flogo">ألعاب <span class="z">زمان</span></div>
-        <p style="margin:0">ألعاب كلاسيكية مختارة بعناية لتعمل بسلاسة على هاتفك بأزرار لمس بسيطة — اضغط أي لعبة والعب فوراً داخل الموقع، بدون تحميل وبدون تسجيل.</p>
+        <p style="margin:0">ألعاب لمس حديثة وألعاب زمان الكلاسيكية، مختارة لتعمل بسلاسة على هاتفك — اضغط أي لعبة والعب فوراً داخل الموقع، بدون تحميل وبدون تسجيل.</p>
         <nav id="footer-nav" aria-label="تصنيفات الألعاب"></nav>
         <p style="margin:0">جميع الألعاب والعلامات التجارية ملك لأصحابها الأصليين، والموقع للاستمتاع بذكريات الزمن الجميل.</p>
       </div>
@@ -529,15 +549,26 @@
 
       var CATS = [
         { key: "popular",   name: "ألعاب شهيرة",      color: "#fff0a3", icon: "flame" },
-        { key: "platform",  name: "ألعاب منصة",       color: "#ffd9e8", icon: "flag" },
         { key: "puzzle",    name: "ألعاب ألغاز",      color: "#e3dcff", icon: "puzzle" },
-        { key: "action",    name: "ألعاب اكشن",       color: "#ffe3c2", icon: "burst" },
-        { key: "racing",    name: "ألعاب سباق وسيارات", color: "#cdeaff", icon: "wheel" },
-        { key: "sports",    name: "ألعاب رياضة",      color: "#c9f2d4", icon: "ball" },
-        { key: "fighting",  name: "ألعاب قتال",       color: "#ffd2d2", icon: "bolt" },
+        { key: "skill",     name: "ألعاب مهارة",      color: "#d2f4e8", icon: "target" },
+        { key: "board",     name: "ألعاب ورق وطاولة", color: "#ffe8d6", icon: "cards" },
         { key: "arcade",    name: "ألعاب أركيد",      color: "#f3d9ff", icon: "joystick" },
+        { key: "action",    name: "ألعاب اكشن",       color: "#ffe3c2", icon: "burst" },
+        { key: "sports",    name: "ألعاب رياضة",      color: "#c9f2d4", icon: "ball" },
+        { key: "platform",  name: "ألعاب منصة",       color: "#ffd9e8", icon: "flag" },
+        { key: "racing",    name: "ألعاب سباق وسيارات", color: "#cdeaff", icon: "wheel" },
+        { key: "fighting",  name: "ألعاب قتال",       color: "#ffd2d2", icon: "bolt" },
         { key: "adventure", name: "ألعاب مغامرة",     color: "#fff3cf", icon: "compass" }
       ];
+      // Touch games lead the home page in these bands, in this order.
+      var TOUCH_CAT_KEYS = ["popular", "puzzle", "skill", "board", "arcade", "action", "sports"];
+      // The classic catalog keeps its own bands under the ألعاب زمان heading.
+      var CLASSIC_CAT_KEYS = ["popular", "platform", "puzzle", "action", "racing",
+                              "sports", "fighting", "arcade", "adventure"];
+      function catDef(key) {
+        for (var i = 0; i < CATS.length; i++) if (CATS[i].key === key) return CATS[i];
+        return CATS[0];
+      }
       var ICONS = {
         flame: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.6 3.2-1.2 4.9-2.6 6.3C8 10.8 7 12.2 7 14.2A5 5 0 0 0 17 14.2c0-1.5-.7-2.7-1.6-3.9-.4 1-1.1 1.7-2 2.1.3-2.9-.3-6.4-1.4-9.4z"/></svg>',
         sparkles: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4l1.5 4.6L17 10l-4.5 1.4L11 16l-1.5-4.6L5 10l4.5-1.4z"/><path d="M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>',
@@ -548,22 +579,170 @@
         ball: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8l3.2 2.3-1.2 3.7h-4l-1.2-3.7zM12 3v5M20.5 9.5l-5.3.8M17.5 19l-3.5-5M6.5 19L10 14M3.5 9.5l5.3.8"/></svg>',
         bolt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.5L4.5 13.5H11L9.5 21.5 19 10h-6.5z"/></svg>',
         joystick: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5.5" r="3"/><path d="M12 8.5V15"/><path d="M4 21v-2.5A3.5 3.5 0 0 1 7.5 15h9A3.5 3.5 0 0 1 20 18.5V21z"/></svg>',
-        compass: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>'
+        compass: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>',
+        target: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>',
+        cards: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="12" height="15" rx="2.5" transform="rotate(-8 9 13)"/><rect x="10" y="3" width="12" height="15" rx="2.5" transform="rotate(8 16 10)"/></svg>'
       };
       var TONES = ["#ff5d8f", "#009cff", "#ffb800", "#2fbf71", "#7b61c9", "#ef7d3c", "#00b8a9", "#e84393", "#5b8def", "#f2604c"];
 
+      /* ---------- modern touch games (open-source, hosted in games/) ---------- */
+      // Each game is one self-contained HTML file with native touch controls,
+      // served next to this page at games/<slug>.html and loaded straight
+      // into the player frame on tap — no press-to-play step, like Poki.
+      var ICON_ART = {
+        grid2048: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/><circle cx="12" cy="12" r="1.6" fill="#fff" stroke="none"/>',
+        bird: '<path d="M4 15c5 1 8-1 10-5l4-3-1 5c2 1 3 3 3 5-3 4-8 6-12 4l-4 1 2-4c-1-1-2-2-2-3z"/><circle cx="15" cy="9" r="1.1" fill="#fff" stroke="none"/>',
+        dino: '<path d="M6 21v-6l-2-3 5-1 1-6 6-2 2 4-4 2 1 5 3 2v5h-4v-4H9v4z"/><circle cx="15" cy="6" r="1" fill="#fff" stroke="none"/>',
+        pac: '<path d="M20 12L12 12 18 5a9 9 0 1 0 0 14z"/><circle cx="10" cy="7" r="1.2" fill="#fff" stroke="none"/>',
+        blocks: '<rect x="3" y="14" width="6" height="6"/><rect x="9" y="14" width="6" height="6"/><rect x="15" y="14" width="6" height="6"/><rect x="9" y="8" width="6" height="6"/><rect x="9" y="2" width="6" height="6"/>',
+        snake: '<path d="M4 18c6 0 4-6 10-6h4"/><circle cx="19" cy="12" r="2.4"/><circle cx="6" cy="6" r="2.2"/>',
+        bubbles: '<circle cx="8" cy="8" r="4.5"/><circle cx="16.5" cy="6.5" r="3.5"/><circle cx="15" cy="15" r="5"/><circle cx="6.5" cy="17" r="3"/>',
+        asteroid: '<path d="M12 3l6 3 3 6-3 7-7 2-6-4-1-7 4-5z"/><circle cx="10" cy="10" r="2"/><circle cx="16" cy="15" r="1.4"/>',
+        bricks: '<path d="M3 5h18M3 10h18M9 5v5M15 5v5M6 10v5M12 10v5M18 10v5"/><circle cx="12" cy="18" r="1.8" fill="#fff" stroke="none"/><path d="M6 21h12"/>',
+        invader: '<path d="M7 4h10v3h3v6h-3v3h-3v-3h-4v3H7v-3H4V7h3z"/><circle cx="9" cy="10" r="1.2" fill="#fff" stroke="none"/><circle cx="15" cy="10" r="1.2" fill="#fff" stroke="none"/>',
+        frog: '<circle cx="7.5" cy="7" r="3"/><circle cx="16.5" cy="7" r="3"/><path d="M4 15c0-3 3.5-5 8-5s8 2 8 5-3.5 6-8 6-8-3-8-6z"/><circle cx="7.5" cy="7" r="1" fill="#fff" stroke="none"/><circle cx="16.5" cy="7" r="1" fill="#fff" stroke="none"/>',
+        link: '<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 1 0-6-6l-1.5 1.5"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 1 0 6 6L12.5 17.5"/>',
+        sudoku: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/><circle cx="6" cy="6" r="1.2" fill="#fff" stroke="none"/><circle cx="18" cy="12" r="1.2" fill="#fff" stroke="none"/><circle cx="12" cy="18" r="1.2" fill="#fff" stroke="none"/>',
+        word: '<rect x="3" y="4" width="8" height="8" rx="2"/><rect x="13" y="4" width="8" height="8" rx="2"/><rect x="3" y="14" width="8" height="8" rx="2"/><rect x="13" y="14" width="8" height="8" rx="2"/><path d="M6 8h2M16 8h2M6 18h2"/>',
+        hangman: '<path d="M5 21h10M8 21V3h9v4"/><circle cx="17" cy="10" r="3"/><path d="M17 13v4M14 15h6"/>',
+        bomb: '<circle cx="11" cy="14" r="7"/><path d="M15 8l2-3M17 5l1-2M19 6h2M20 3l1-1"/>',
+        cards2: '<rect x="3" y="6" width="11" height="15" rx="2.5"/><rect x="10" y="3" width="11" height="15" rx="2.5"/><path d="M15.5 7l1.2 2.4L19 10l-2.3.6L15.5 13l-1.2-2.4L12 10l2.3-.6z"/>',
+        tile: '<rect x="5" y="3" width="14" height="18" rx="3"/><circle cx="12" cy="10" r="3.4"/><path d="M8.5 17h7"/>',
+        slide: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h12M15 9v6M9 15v6M15 15h6"/>',
+        code: '<circle cx="6" cy="7" r="2.6"/><circle cx="12" cy="7" r="2.6"/><circle cx="18" cy="7" r="2.6"/><circle cx="6" cy="16" r="2.6"/><circle cx="12" cy="16" r="2.6"/><path d="M17 14l4 4M21 14l-4 4"/>',
+        simon: '<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="2.6"/>',
+        nono: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/><path d="M3 3h6v6H3zM15 15h6v6h-6z" fill="#fff" stroke="none" opacity=".85"/>',
+        bulb: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1.2-1 2.1h-5c0-.9-.3-1.6-1-2.1A6 6 0 0 1 12 3z"/>',
+        maze: '<path d="M4 4h16v16H4zM4 9h11M9 9v6M9 15h7M16 9v11"/><circle cx="6.5" cy="6.5" r="1.3" fill="#fff" stroke="none"/>',
+        quiz: '<path d="M9.5 9a2.8 2.8 0 1 1 4.4 2.2c-.9.5-1.9 1.2-1.9 2.8"/><circle cx="12" cy="18.5" r="1.3" fill="#fff" stroke="none"/><circle cx="12" cy="12" r="9.5"/>',
+        star: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/>',
+        jump: '<path d="M12 20V7M6 12l6-6 6 6"/><path d="M4 21h16"/>',
+        road: '<path d="M7 21L10 3M17 21L14 3"/><path d="M12 6v3M12 12v3M12 18v2"/>',
+        tower: '<path d="M5 21h14M7 21v-4h10v4M8.5 17v-4h7v4M10 13V9h4v4M11 9V5h2v4"/>',
+        hole: '<circle cx="12" cy="12" r="4.5" fill="#fff" stroke="none"/><circle cx="12" cy="12" r="8.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/>',
+        tap: '<circle cx="12" cy="10" r="4"/><circle cx="12" cy="10" r="8"/><path d="M12 18v3"/>',
+        rps: '<circle cx="8" cy="8" r="4"/><path d="M14 5l7 7M21 5l-7 7"/><path d="M4 20c3-4 6-4 8 0 2-4 5-4 8 0"/>',
+        bug: '<ellipse cx="12" cy="14" rx="5" ry="6"/><circle cx="12" cy="6" r="2.6"/><path d="M7 11L3 8M7 15H3M8 19l-3 2M17 11l4-3M17 15h4M16 19l3 2M12 9v11"/>',
+        shapes: '<circle cx="8" cy="8" r="4.5"/><path d="M16 4l5 9H11z"/><rect x="4" y="15" width="8" height="7"/><path d="M17 15l3 3-3 3-3-3z"/>',
+        smiley: '<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.2" fill="#fff" stroke="none"/><circle cx="15.5" cy="10" r="1.2" fill="#fff" stroke="none"/><path d="M7.5 14.5c1.2 1.8 2.8 2.7 4.5 2.7s3.3-.9 4.5-2.7"/>',
+        mole: '<path d="M4 20c1-5 4-8 8-8s7 3 8 8"/><circle cx="9.5" cy="14" r="1.1" fill="#fff" stroke="none"/><circle cx="14.5" cy="14" r="1.1" fill="#fff" stroke="none"/><path d="M15 3l6 6M13 5l4-4 4 4-4 4z"/>',
+        target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="#fff" stroke="none"/><path d="M12 12L20 4M16 4h4v4"/>',
+        paddle: '<circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L20 20"/><circle cx="18" cy="6" r="2.2"/>',
+        slot: '<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M9.3 5v15M14.7 5v15"/><circle cx="20.5" cy="6" r="1.6"/><path d="M20 7.5V12"/>',
+        discs: '<circle cx="8" cy="8" r="4.5"/><circle cx="16" cy="16" r="4.5" fill="#fff" stroke="none"/><circle cx="16" cy="8" r="4.5"/><circle cx="8" cy="16" r="4.5"/>',
+        pawn: '<circle cx="12" cy="6" r="3.2"/><path d="M8.5 21l1.2-6a4.5 4.5 0 0 1 4.6 0l1.2 6zM6 21h12"/>',
+        checkers: '<circle cx="8" cy="8" r="4.6"/><circle cx="16" cy="16" r="4.6"/><path d="M5.8 5.8l4.4 4.4M13.8 13.8l4.4 4.4"/>',
+        connect: '<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8" cy="9" r="2"/><circle cx="16" cy="9" r="2" fill="#fff" stroke="none"/><circle cx="8" cy="15" r="2" fill="#fff" stroke="none"/><circle cx="16" cy="15" r="2"/>',
+        xo: '<path d="M4 4l7 7M11 4l-7 7"/><circle cx="16.5" cy="16.5" r="4.5"/>',
+        chip: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.6"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>',
+        ship: '<path d="M4 16h16l-2.5 4h-11z"/><path d="M12 16V6M12 6l6 6h-6M12 9L7 13h5"/>',
+        dice: '<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="8.5" cy="8.5" r="1.6" fill="#fff" stroke="none"/><circle cx="15.5" cy="8.5" r="1.6" fill="#fff" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="#fff" stroke="none"/><circle cx="8.5" cy="15.5" r="1.6" fill="#fff" stroke="none"/><circle cx="15.5" cy="15.5" r="1.6" fill="#fff" stroke="none"/>'
+      };
+      // [slug, Arabic title, English search name, category, icon, colorA, colorB, description, touch control]
+      var TOUCH_RAW = [
+        ["2048","لعبة 2048","2048","popular","grid2048","#f6b73c","#e2603c","ادمج المربعات المتشابهة واصنع مربع 2048 قبل أن تمتلئ اللوحة.","مرّر بإصبعك يميناً ويساراً وأعلى وأسفل لتحريك كل المربعات."],
+        ["flappy-bird","الطائر المرفرف","Flappy Bird","popular","bird","#37b6ff","#2563eb","طيّر الطائر بين الأنابيب دون أن تلمسها، وكل أنبوب تتجاوزه نقطة.","انقر الشاشة ليرفرف الطائر ويصعد، واتركه ليهبط."],
+        ["t-rex-runner","الديناصور الراكض","T-Rex Runner Dino","popular","dino","#8b93a7","#3f4a63","الديناصور الشهير يركض في الصحراء — اقفز فوق الصبّار وانحنِ تحت الطيور.","انقر للقفز، واسحب لأسفل للانحناء."],
+        ["pacman","باك مان","Pac-Man","popular","pac","#ffd60a","#f59e0b","كُل كل النقاط في المتاهة واهرب من الأشباح الأربعة.","اسحب بإصبعك في الاتجاه الذي تريده عند كل منعطف."],
+        ["tetris","تتريس","Tetris","popular","blocks","#7c5cff","#3b2fb8","رتّب القطع الساقطة في خطوط كاملة لتختفي قبل أن تصل للقمة.","اسحب لتحريك القطعة، وانقر لتدويرها، واسحب لأسفل لإنزالها بسرعة."],
+        ["snake","الثعبان","Snake","popular","snake","#2fbf71","#0e7a4a","كُل التفاح ليطول الثعبان، واحذر أن تعضّ نفسك أو تصطدم بالجدار.","اسحب بإصبعك لتغيير اتجاه الثعبان."],
+        ["bubble-shooter","قاذف الفقاعات","Bubble Shooter","popular","bubbles","#ff5d8f","#c2187a","صوّب الفقاعات الملوّنة واجمع ثلاثاً من نفس اللون لتفرقعها.","اسحب لتوجيه التصويب وارفع إصبعك للإطلاق."],
+        ["asteroids","الكويكبات","Asteroids","arcade","asteroid","#5b8def","#1e2a78","دمّر الكويكبات المتطايرة بسفينتك قبل أن تصطدم بك.","حرّك السفينة باللمس وانقر لإطلاق النار."],
+        ["breakout","كسر الطوب","Breakout","arcade","bricks","#ef7d3c","#b83a1e","حرّك المضرب لترتد الكرة وتكسر كل الطوب في الأعلى.","اسحب إصبعك يميناً ويساراً لتحريك المضرب."],
+        ["space-invaders","غزاة الفضاء","Space Invaders","arcade","invader","#00b8a9","#065f5b","صدّ موجات الغزاة النازلين من الفضاء قبل أن يصلوا إليك.","اسحب لتحريك المدفع وانقر لإطلاق النار."],
+        ["frogger","الضفدع","Frogger","arcade","frog","#35c759","#14713a","ساعد الضفدع على عبور الطريق المزدحم والنهر سالماً.","اسحب أو انقر في الاتجاه الذي تريد القفز إليه."],
+        ["linkup","وصّل المتشابه","Link Up Onet","puzzle","link","#ff8a5c","#d94f30","وصّل كل زوج من القطع المتطابقة بخط لا ينكسر أكثر من مرتين.","انقر قطعتين متطابقتين لوصلهما."],
+        ["sudoku","سودوكو","Sudoku","puzzle","sudoku","#4a7dd4","#243b8f","املأ الشبكة بالأرقام من 1 إلى 9 دون تكرار في أي صف أو عمود أو مربع.","انقر الخلية ثم انقر الرقم المناسب."],
+        ["wordle","خمّن الكلمة","Wordle","puzzle","word","#2fbf71","#146c43","خمّن الكلمة السرية في ست محاولات، والألوان تدلّك على الحروف الصحيحة.","انقر الحروف على لوحة المفاتيح داخل اللعبة."],
+        ["hangman","الرجل المشنوق","Hangman","puzzle","hangman","#a06cd5","#5b2a86","خمّن حروف الكلمة قبل اكتمال رسم الرجل المشنوق.","انقر الحرف الذي تخمّنه."],
+        ["minesweeper","كاسحة الألغام","Minesweeper","puzzle","bomb","#e84393","#8e1e5a","اكشف المربعات الآمنة واستدل بالأرقام على أماكن الألغام المخفية.","انقر لكشف المربع، واضغط مطوّلاً لوضع علم."],
+        ["memory-cards","بطاقات الذاكرة","Memory Cards","puzzle","cards2","#ff6b9d","#c2185b","اقلب البطاقات وطابق كل زوج متشابه بأقل عدد من المحاولات.","انقر البطاقة لقلبها."],
+        ["mahjong","ماجونغ","Mahjong","puzzle","tile","#c0392b","#7b1d12","طابق قطع الماجونغ الحرة المتشابهة حتى تفرغ اللوحة كلها.","انقر قطعتين حرتين متطابقتين."],
+        ["sliding-puzzle","الأحجية المنزلقة","Sliding Puzzle","puzzle","slide","#f39c12","#b96a00","زلّق المربعات المرقّمة حتى ترتّبها بالترتيب الصحيح.","انقر المربع المجاور للفراغ لينزلق إليه."],
+        ["mastermind","خمّن الرمز","Mastermind","puzzle","code","#5b8def","#2b3a8f","اكسر الرمز السرّي الملوّن بالاستنتاج من تلميحات كل محاولة.","انقر الألوان لاختيارها ثم أكّد محاولتك."],
+        ["simon-says","سيمون يقول","Simon Says","puzzle","simon","#e2603c","#8f2d12","شاهد تسلسل الألوان والأصوات وكرّره بنفس الترتيب تماماً.","انقر الألوان بنفس ترتيب ظهورها."],
+        ["nonogram","نونوغرام","Nonogram","puzzle","nono","#3a86ff","#1d3fae","لوّن المربعات حسب الأرقام على الأطراف لتكشف الصورة المخفية.","انقر المربع لتلوينه أو وضع علامة عليه."],
+        ["lights-out","أطفئ الأنوار","Lights Out","puzzle","bulb","#ffb800","#c26d00","أطفئ كل الأنوار، لكن كل نقرة تبدّل النور وجيرانه معاً.","انقر أي نور لتبديله مع جيرانه."],
+        ["tilting-maze","المتاهة","Tilting Maze","puzzle","maze","#00a8a8","#005f66","قُد الكرة عبر المتاهة إلى الهدف دون أن تقع في الحفر.","اسحب أو أمِل للتحكم باتجاه الكرة."],
+        ["quiz","الاختبار","Quiz","puzzle","quiz","#7b61c9","#3d2a8f","أسئلة معلومات عامة سريعة — كم سؤالاً ستجيب عنه صح؟","انقر الإجابة الصحيحة من الخيارات."],
+        ["star-battle","معركة النجوم","Star Battle","action","star","#3b2fb8","#12082e","معركة فضائية سريعة: دمّر سفن الأعداء واجمع النجوم.","اسحب لتحريك سفينتك، وإطلاق النار تلقائي."],
+        ["doodle-jump","القفز العالي","Doodle Jump","skill","jump","#66bb6a","#2e7d32","اقفز من منصة لأخرى واصعد أعلى ما تستطيع دون أن تسقط.","اسحب أو أمِل يميناً ويساراً لتوجيه القفز."],
+        ["crossy-road","اعبر الطريق","Crossy Road","skill","road","#26a69a","#00695c","اعبر الطرق والأنهار المزدحمة خطوة بخطوة دون أن تُدهس.","انقر للتقدم واسحب للتحرك جانباً."],
+        ["tower-blocks","برج المكعبات","Tower Blocks","skill","tower","#ff7043","#bf360c","أسقط المكعبات المتأرجحة بدقة فوق بعضها وابنِ أعلى برج.","انقر في اللحظة المناسبة لإسقاط المكعب."],
+        ["black-hole-square","الثقب الأسود","Black Hole Square","skill","hole","#5e35b1","#1a0533","ابتلع كل ما حولك بالثقب الأسود وكبُره قبل انتهاء الوقت.","اسحب لتحريك الثقب الأسود."],
+        ["taptaptap","انقر بسرعة","Tap Tap Tap","skill","tap","#ec407a","#880e4f","كم نقرة تستطيع في ثوانٍ معدودة؟ تحدَّ سرعتك بنفسك.","انقر بأسرع ما تستطيع."],
+        ["rock-paper-scissors","حجر ورقة مقص","Rock Paper Scissors","skill","rps","#8d6e63","#4e342e","اللعبة الكلاسيكية ضد الكمبيوتر: حجر يكسر مقصاً، وورقة تغلّف حجراً.","انقر اختيارك: حجر أو ورقة أو مقص."],
+        ["insect-catch","اصطد الحشرات","Insect Catch","skill","bug","#9ccc65","#33691e","اصطد الحشرات الطائرة قبل أن تهرب من الشاشة.","انقر الحشرة لاصطيادها."],
+        ["shape-clicker","انقر الشكل","Shape Clicker","skill","shapes","#42a5f5","#0d47a1","انقر الشكل المطلوب بسرعة قبل أن يختفي أو يتغير.","انقر الشكل الصحيح فور ظهوره."],
+        ["emoji-catcher","اصطد الإيموجي","Emoji Catcher","skill","smiley","#ffca28","#ef6c00","التقط الوجوه السعيدة الساقطة وتجنّب الباقي.","اسحب لتحريك السلّة والتقاط الوجوه."],
+        ["whack-a-mole","اضرب الخلد","Whack a Mole","skill","mole","#a1887f","#4e342e","الخلد يطلّ من جحوره بسرعة — اضربه قبل أن يختفي.","انقر الخلد فور ظهوره."],
+        ["archery","الرماية بالقوس","Archery","sports","target","#ef5350","#8e1414","صوّب سهمك نحو قلب الهدف واحسب قوة الرياح.","اسحب للتصويب وارفع إصبعك للإطلاق."],
+        ["ping-pong","بينج بونج","Ping Pong","sports","paddle","#29b6f6","#01579b","تنس طاولة سريع ضد الكمبيوتر — لا تدع الكرة تتجاوز مضربك.","اسحب إصبعك لتحريك المضرب."],
+        ["slot-machine","ماكينة الحظ","Slot Machine","board","slot","#ab47bc","#4a148c","أدر البكرات وطابق الرموز لتفوز بالنقاط.","انقر زر الإدارة لتدوير البكرات."],
+        ["reversi","ريفيرسي","Reversi Othello","board","discs","#26a69a","#004d40","اقلب أقراص خصمك بحصرها بين أقراصك، والأكثر عدداً في النهاية يفوز.","انقر الخلية التي تريد وضع قرصك فيها."],
+        ["chess","الشطرنج","Chess","board","pawn","#78909c","#263238","الشطرنج الكلاسيكي ضد الكمبيوتر — خطط وحاصر الملك.","انقر القطعة ثم انقر المربع الذي تتحرك إليه."],
+        ["checkers","الداما","Checkers","board","checkers","#d84315","#6d1b00","اقفز فوق قطع خصمك وخذها كلها قبل أن يأخذ قطعك.","انقر القطعة ثم انقر مكان القفز."],
+        ["connect-four","أربعة على التوالي","Connect Four","board","connect","#fdd835","#c62828","أسقط أقراصك واصنع خطاً من أربعة قبل خصمك.","انقر العمود الذي تريد إسقاط قرصك فيه."],
+        ["tic-tac-toe","إكس أو","Tic Tac Toe","board","xo","#5c6bc0","#1a237e","ثلاثة على خط واحد تفوز — ضد الكمبيوتر أو صديق على نفس الهاتف.","انقر الخلية الفارغة لوضع علامتك."],
+        ["blackjack","بلاك جاك","Blackjack","board","cards2","#2e7d32","#0b3d1a","اقترب من 21 دون أن تتجاوزها واهزم يد الموزّع.","انقر «اسحب» لورقة جديدة أو «قف» للاكتفاء."],
+        ["poker","بوكر","Poker","board","chip","#6a1b9a","#2a0a45","بوكر الورق ضد الكمبيوتر — ابنِ أقوى يد واربح الرقائق.","انقر أزرار الرهان والتبديل داخل اللعبة."],
+        ["battleship","حرب السفن","Battleship","board","ship","#0288d1","#012a4a","خمّن مواقع سفن العدو وأغرق أسطوله قبل أن يغرق أسطولك.","انقر المربع الذي تريد قصفه."],
+        ["dice","رمي النرد","Dice","board","dice","#ef6c00","#7a2e00","ارمِ النرد واجمع النقاط في لعبة حظ سريعة.","انقر النرد أو زر الرمي."]
+      ];
+      var TOUCH_GAMES = TOUCH_RAW.map(function (r, i) {
+        return { id: "t:" + r[0], slug: r[0], t: r[1], en: r[2], k: r[3],
+                 icon: r[4], c1: r[5], c2: r[6], d: r[7], ctl: r[8],
+                 touch: true, o: i };
+      });
+      var touchByCat = {};
+      TOUCH_GAMES.forEach(function (g) {
+        (touchByCat[g.k] = touchByCat[g.k] || []).push(g);
+      });
+      function touchCatGames(key) { return touchByCat[key] || []; }
+
+      // Generated Poki-style cover: gradient + line icon + Arabic name,
+      // drawn as an inline SVG image so tiles need no image files.
+      var coverCache = {};
+      function touchCoverUri(g) {
+        if (coverCache[g.id]) return coverCache[g.id];
+        var svg =
+          '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">' +
+          '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+          '<stop offset="0" stop-color="' + g.c1 + '"/><stop offset="1" stop-color="' + g.c2 + '"/>' +
+          '</linearGradient></defs>' +
+          '<rect width="400" height="400" fill="url(#g)"/>' +
+          '<circle cx="345" cy="52" r="105" fill="#ffffff" opacity="0.14"/>' +
+          '<circle cx="38" cy="352" r="85" fill="#000000" opacity="0.12"/>' +
+          '<circle cx="200" cy="168" r="118" fill="#ffffff" opacity="0.16"/>' +
+          '<g transform="translate(104,72) scale(8)" fill="none" stroke="#ffffff" ' +
+          'stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">' +
+          (ICON_ART[g.icon] || ICON_ART.star) + '</g>' +
+          '<text x="200" y="352" text-anchor="middle" direction="rtl" ' +
+          'font-family="Cairo, Arial, sans-serif" font-size="47" font-weight="900" ' +
+          'fill="#ffffff" stroke="rgba(0,30,60,0.35)" stroke-width="1.2">' +
+          esc(g.t) + '</text></svg>';
+        var uri = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+        coverCache[g.id] = uri;
+        return uri;
+      }
+
       var byId = {};
-      GAMES.forEach(function (g) { byId[g.id] = g; });
+      TOUCH_GAMES.concat(GAMES).forEach(function (g) { byId[g.id] = g; });
       var popular = GAMES.filter(function (g) { return g.p; })
         .sort(function (a, b) { return a.p - b.p; });
       var featured = popular.slice(12).concat(
         GAMES.filter(function (g) { return !g.p; }).slice(0, 30));
-      function catGames(key) {
+      function classicCatGames(key) {
         if (key === "popular") return popular;
         if (key === "featured") return featured;
         var list = GAMES.filter(function (g) { return g.k === key; });
         list.sort(function (a, b) { return (a.p || 999) - (b.p || 999); });
         return list;
+      }
+      // Category pages mix both catalogs: touch games first, then classics.
+      function catGames(key) {
+        if (key === "featured") return featured;
+        return touchCatGames(key).concat(classicCatGames(key));
       }
       function catName(key) {
         if (key === "featured") return "ألعاب مميزة";
@@ -602,9 +781,23 @@
         var tone = TONES[hashOf(g.id) % TONES.length];
         var fb = document.createElement("span");
         fb.className = "fb";
-        fb.style.background = "linear-gradient(145deg, " + tone + ", #002b50)";
-        fb.textContent = (g.t.replace(/[^A-Za-z0-9]/g, "").charAt(0) || "؟").toUpperCase();
+        fb.style.background = g.touch
+          ? "linear-gradient(145deg, " + g.c1 + ", " + g.c2 + ")"
+          : "linear-gradient(145deg, " + tone + ", #002b50)";
+        fb.textContent = g.touch ? g.t
+          : (g.t.replace(/[^A-Za-z0-9]/g, "").charAt(0) || "؟").toUpperCase();
         a.appendChild(fb);
+        if (g.touch) {
+          var cov = document.createElement("img");
+          cov.className = "cover touch-cover";
+          cov.src = touchCoverUri(g);
+          cov.alt = "";
+          cov.loading = "lazy";
+          cov.decoding = "async";
+          cov.addEventListener("error", function () { cov.remove(); });
+          a.appendChild(cov);
+          return a;
+        }
         var coverUrl = "https://archive.org/services/img/" + g.id;
         var bg = document.createElement("img");
         bg.className = "blurbg";
@@ -633,10 +826,13 @@
       }
 
       /* ---------- home ---------- */
-      fillMosaic($("home-mosaic"), popular.slice(0, 27), 9);
+      // Touch games are the front door: mosaic of them first, then their
+      // pastel bands; the classic catalog follows under ألعاب زمان.
+      var touchMosaic = touchCatGames("popular").concat(
+        TOUCH_GAMES.filter(function (g) { return g.k !== "popular"; }));
+      fillMosaic($("home-mosaic"), touchMosaic.slice(0, 27), 9);
 
-      var bandsEl = $("home-bands");
-      CATS.forEach(function (cat) {
+      function makeBand(cat, list) {
         var sec = document.createElement("section");
         sec.className = "band";
         sec.style.background = cat.color;
@@ -650,7 +846,31 @@
         sec.appendChild(head);
         var row = document.createElement("div");
         row.className = "band-row";
-        catGames(cat.key).slice(0, 8).forEach(function (g) { row.appendChild(makeTile(g, false)); });
+        list.slice(0, 8).forEach(function (g) { row.appendChild(makeTile(g, false)); });
+        sec.appendChild(row);
+        return sec;
+      }
+      var touchBandsEl = $("home-touch-bands");
+      TOUCH_CAT_KEYS.forEach(function (key) {
+        touchBandsEl.appendChild(makeBand(catDef(key), touchCatGames(key)));
+      });
+
+      var bandsEl = $("home-bands");
+      CLASSIC_CAT_KEYS.map(catDef).forEach(function (cat) {
+        var sec = document.createElement("section");
+        sec.className = "band";
+        sec.style.background = cat.color;
+        var head = document.createElement("div");
+        head.className = "band-head";
+        head.innerHTML =
+          '<span class="bico">' + ICONS[cat.icon] + "</span>" +
+          "<h2>" + esc(cat.name) + "</h2>" +
+          '<a class="chev" href="#/cat/' + cat.key + '" aria-label="عرض كل ' + esc(cat.name) + '">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5L8 12l6.5 7"/></svg></a>';
+        sec.appendChild(head);
+        var row = document.createElement("div");
+        row.className = "band-row";
+        classicCatGames(cat.key).slice(0, 8).forEach(function (g) { row.appendChild(makeTile(g, false)); });
         sec.appendChild(row);
         bandsEl.appendChild(sec);
       });
@@ -700,12 +920,19 @@
       }
       function renderSearch() {
         var q = $("search-q").value.trim().toLowerCase();
-        var list = GAMES.filter(function (g) {
+        var list = TOUCH_GAMES.concat(GAMES).filter(function (g) {
           if (searchCat && g.k !== searchCat && !(searchCat === "popular" && g.p)) return false;
-          if (q && g.t.toLowerCase().indexOf(q) === -1) return false;
+          if (q) {
+            var hay = (g.t + " " + (g.en || "") + " " + (g.slug || "")).toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
           return true;
         });
-        list.sort(function (a, b) { return (a.p || 999) - (b.p || 999); });
+        list.sort(function (a, b) {
+          var ta = a.touch ? 0 : 1, tb = b.touch ? 0 : 1;
+          if (ta !== tb) return ta - tb;
+          return a.touch ? a.o - b.o : (a.p || 999) - (b.p || 999);
+        });
         var grid = $("search-grid");
         grid.innerHTML = "";
         list.slice(0, 60).forEach(function (g) { grid.appendChild(makeTile(g, false)); });
@@ -988,6 +1215,10 @@
         $("error-panel").hidden = true;
         $("touch-ui").hidden = true;
         if (frameEl) { frameEl.remove(); frameEl = null; }
+        var th = $("touch-holder");
+        th.innerHTML = "";
+        th.hidden = true;
+        document.querySelector(".game-wrap").classList.remove("touch");
         var holder = $("ejs-holder");
         holder.innerHTML = "";
         holder.hidden = true;
@@ -1040,6 +1271,7 @@
         if (!on) { isPaused = false; isMuted = false; }
       }
       function showLoad(status, pct) {
+        document.querySelector(".load-bar").style.display = "";
         $("error-panel").hidden = true;
         $("press-panel").hidden = true;
         $("load-panel").hidden = false;
@@ -1397,8 +1629,79 @@
       });
       $("player-shell").addEventListener("pointerdown", unlockAudio, true);
 
+      var touchFrameEl = null;
+      function startTouchFrame(g) {
+        var holder = $("touch-holder");
+        holder.innerHTML = "";
+        holder.hidden = false;
+        showLoad("جاري تحميل اللعبة...", null);
+        document.querySelector(".load-bar").style.display = "none";
+        $("load-pct").textContent = "";
+        var fr = document.createElement("iframe");
+        fr.id = "touch-frame";
+        fr.title = g.t;
+        fr.setAttribute("allow", "autoplay; fullscreen");
+        fr.setAttribute("allowfullscreen", "");
+        fr.addEventListener("load", function () {
+          if (currentGame === g && playerMode === "touch") hideLoad();
+        });
+        fr.src = "games/" + g.slug + ".html";
+        holder.appendChild(fr);
+        touchFrameEl = fr;
+      }
+      function renderTouchGamePage(g) {
+        document.title = g.t + " — العبها الآن | ألعاب زمان";
+        document.querySelector(".game-wrap").classList.add("touch");
+        $("g-name").textContent = g.t;
+        $("g-title").textContent = g.t;
+        $("g-desc").textContent = g.d;
+        var thumb = $("g-thumb");
+        thumb.onerror = null;
+        thumb.onload = null;
+        thumb.style.visibility = "";
+        thumb.src = touchCoverUri(g);
+        var lc = $("load-cover");
+        lc.hidden = false;
+        lc.onload = null;
+        lc.onerror = function () { lc.hidden = true; };
+        lc.src = touchCoverUri(g);
+        ["btn-touch", "btn-pause", "btn-sound"].forEach(function (id) { $(id).hidden = true; });
+        var ul = $("g-controls");
+        ul.innerHTML = "";
+        ["<b>التحكم باللمس</b> — " + esc(g.ctl),
+         "<b>ملء الشاشة</b> — اضغط زر ملء الشاشة في الشريط أسفل اللعبة لتكبيرها على كامل هاتفك.",
+         "<b>إعادة البدء</b> — زر الإعادة في الشريط يبدأ اللعبة من جديد."].forEach(function (it) {
+          var li = document.createElement("li");
+          li.innerHTML = it;
+          ul.appendChild(li);
+        });
+        var related = touchCatGames(g.k).filter(function (x) { return x.id !== g.id; });
+        TOUCH_GAMES.forEach(function (x) {
+          if (x.id !== g.id && related.indexOf(x) === -1) related.push(x);
+        });
+        popular.forEach(function (x) { related.push(x); });
+        fillMosaic($("related-mosaic"), related.slice(0, 18), 9);
+        $("press-panel").hidden = true;
+        $("error-panel").hidden = true;
+        $("touch-ui").hidden = true;
+        startTouchFrame(g);
+      }
+      function openTouchGame(g) {
+        if (currentGame === g && !$("view-game").hidden && playerMode === "touch") return;
+        teardownPlayer();
+        currentGame = g;
+        playerMode = "touch";
+        renderTouchGamePage(g);
+        $("view-home").hidden = true;
+        $("view-cat").hidden = true;
+        $("view-game").hidden = false;
+        if (location.hash !== gameHash(g)) location.hash = gameHash(g);
+        window.scrollTo({ top: 0 });
+      }
+
       function renderGamePage(g) {
         document.title = g.t + " — العبها الآن | ألعاب زمان";
+        ["btn-touch", "btn-pause", "btn-sound"].forEach(function (id) { $(id).hidden = false; });
         $("g-name").textContent = g.t;
         $("g-title").textContent = g.t + (g.y ? " (" + g.y + ")" : "");
         $("g-desc").textContent = g.d || "";
@@ -1436,6 +1739,7 @@
       }
 
       function openGame(g) {
+        if (g.touch) { openTouchGame(g); return; }
         if (currentGame === g && !$("view-game").hidden &&
             (playerMode === "ready" || playerMode === "loading" || playerMode === "ejs")) return;
         teardownPlayer();
@@ -1480,14 +1784,14 @@
       $("btn-close").addEventListener("click", goHome);
       $("cat-back").addEventListener("click", goHome);
       $("btn-play").addEventListener("click", function () {
-        if (!currentGame || playerMode !== "ready") return;
+        if (!currentGame || currentGame.touch || playerMode !== "ready") return;
         // Synchronous, inside the tap: create/resume the shared context
         // the emulator will actually use, then boot the emulator.
         unlockSharedAudio();
         startEJS(currentGame);
       });
       $("btn-retry").addEventListener("click", function () {
-        if (!currentGame) return;
+        if (!currentGame || currentGame.touch) return;
         unlockSharedAudio();
         var g = currentGame;
         teardownPlayer();
@@ -1498,6 +1802,7 @@
       });
       $("btn-restart").addEventListener("click", function () {
         if (!currentGame) return;
+        if (currentGame.touch) { startTouchFrame(currentGame); return; }
         unlockSharedAudio();
         if (playerMode === "ready") { startEJS(currentGame); return; }
         var g = currentGame;
@@ -1534,7 +1839,7 @@
         $("view-cat").hidden = name !== "cat";
         $("view-game").hidden = name !== "game";
         if (name === "home") {
-          document.title = "ألعاب زمان — العب ألعاباً كلاسيكية مجاناً على هاتفك";
+          document.title = "ألعاب زمان — العب مجاناً على هاتفك باللمس";
         }
       }
       function route() {
