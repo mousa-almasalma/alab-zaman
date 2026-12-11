@@ -7,7 +7,7 @@ Modified: inlined into a single file; external links/ads removed; touch support 
 -->
 <!doctype html>
 <html lang="en" dir="ltr">
-  <head><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"><style>html,body{touch-action:manipulation;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}</style>
+  <head><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"><style>html,body{touch-action:manipulation;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}.controls i{font-style:normal}.controls i[data-key="ArrowLeft"]::before{content:"◀"}.controls i[data-key="ArrowUp"]::before{content:"▲"}.controls i[data-key="ArrowRight"]::before{content:"▶"}.controls i[data-key="ArrowDown"]::before{content:"▼"}</style>
     <meta charset="utf-8">
     <title>Talha - Snake Game</title>
 
@@ -104,7 +104,26 @@ body {
 </style>
     
     
-    <script>
+    
+  </head>
+  <body>
+ 
+    <div class="wrapper">
+      <div class="game-details">
+        <span class="score">Score: 0</span>
+        <span class="high-score">High Score: 0</span>
+      </div>
+      <div class="play-board"></div>
+      <div class="controls">
+        <i data-key="ArrowLeft" class="fa-solid fa-arrow-left-long"></i>
+        <i data-key="ArrowUp" class="fa-solid fa-arrow-up-long"></i>
+        <i data-key="ArrowRight" class="fa-solid fa-arrow-right-long"></i>
+        <i data-key="ArrowDown" class="fa-solid fa-arrow-down-long"></i>
+      </div>
+    </div>
+
+  
+<script>
 const playBoard = document.querySelector(".play-board");
 const scoreElement = document.querySelector(".score");
 const highScoreElement = document.querySelector(".high-score");
@@ -199,25 +218,6 @@ updateFoodPosition();
 setIntervalId = setInterval(initGame, 100);
 document.addEventListener("keyup", changeDirection);
 </script>
-  </head>
-  <body>
- 
-    <div class="wrapper">
-      <div class="game-details">
-        <span class="score">Score: 0</span>
-        <span class="high-score">High Score: 0</span>
-      </div>
-      <div class="play-board"></div>
-      <div class="controls">
-        <i data-key="ArrowLeft" class="fa-solid fa-arrow-left-long"></i>
-        <i data-key="ArrowUp" class="fa-solid fa-arrow-up-long"></i>
-        <i data-key="ArrowRight" class="fa-solid fa-arrow-right-long"></i>
-        <i data-key="ArrowDown" class="fa-solid fa-arrow-down-long"></i>
-      </div>
-    </div>
-
-  
-
 <script>/* touch shim: swipe -> arrow keys, tap -> ArrowUp/Space */
 (function(){var sx=0,sy=0,st=0;
 function key(k){var c={ArrowLeft:37,ArrowUp:38,ArrowRight:39,ArrowDown:40,' ':32}[k];
