@@ -87,10 +87,14 @@
       }
       .tile.big .fb{ font-size:4.5rem; }
       .tile img{
-        position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;
-        transition:transform .25s ease;
+        position:absolute; inset:0; width:100%; height:100%; display:block;
       }
-      .tile:hover img{ transform:scale(1.07); }
+      .tile img.blurbg{
+        object-fit:cover; filter:blur(16px) saturate(1.25) brightness(.92);
+        transform:scale(1.18); opacity:.9;
+      }
+      .tile img.cover{ object-fit:contain; transition:transform .25s ease; }
+      .tile:hover img.cover{ transform:scale(1.04); }
 
       .more-wrap{ display:flex; justify-content:center; padding:.2rem 0 1.6rem; }
       .more-btn{
@@ -150,11 +154,15 @@
       .drawer{
         position:fixed; top:0; right:0; z-index:95; height:100dvh;
         width:min(430px, 92vw); background:var(--bg);
-        transform:translateX(105%); transition:transform .26s ease;
+        transform:translateX(105%); visibility:hidden;
+        transition:transform .26s ease, visibility 0s linear .26s;
         display:flex; flex-direction:column; padding:14px 14px calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
         box-shadow:-12px 0 36px rgba(0,43,80,.25);
       }
-      .drawer.open{ transform:none; }
+      .drawer.open{
+        transform:none; visibility:visible;
+        transition:transform .26s ease, visibility 0s;
+      }
       .drawer-top{ display:flex; align-items:center; gap:.6rem; }
       .drawer-close{
         width:44px; height:44px; min-height:44px; flex:none; border:none; border-radius:50%;
@@ -189,20 +197,20 @@
       .game-wrap{ max-width:1120px; margin:0 auto; padding:14px 10px 0; }
       .player-shell{
         position:relative; background:#000; border-radius:20px 20px 0 0; overflow:hidden;
-        aspect-ratio:4/3; max-height:calc(100dvh - 210px); width:100%;
+        aspect-ratio:4/3; margin-inline:auto;
+        width:min(100%, calc((100dvh - 235px) * 4 / 3));
         box-shadow:var(--shadow-lg);
       }
-      @media (max-width:640px){ .player-shell{ max-height:calc(100dvh - 190px); } }
-      .player-shell:fullscreen{ aspect-ratio:auto; max-height:none; height:100%; border-radius:0; }
+      .player-shell:fullscreen{ aspect-ratio:auto; width:100%; height:100%; border-radius:0; }
       .player-shell.fs-fallback{
-        position:fixed; inset:0; z-index:300; aspect-ratio:auto; max-height:none;
-        height:100dvh; border-radius:0;
+        position:fixed; inset:0; z-index:300; aspect-ratio:auto;
+        width:100%; height:100dvh; border-radius:0;
       }
       #ejs-holder{ position:absolute; inset:0; }
-      #ejs-game{ position:absolute; inset:0; }
-      /* Hide the emulator's own gamepad drawing and menu bar:
-         our clean touch buttons below replace them. */
-      .ejs_virtualGamepad_parent, .ejs_menu_bar{ display:none !important; }
+      #ejs-frame{
+        position:absolute; inset:0; width:100%; height:100%;
+        border:0; display:block; background:#000;
+      }
 
       .load-panel{
         position:absolute; inset:0; z-index:5; display:flex; flex-direction:column;
@@ -210,7 +218,8 @@
         background:radial-gradient(80% 100% at 50% 0%, #0a4a7a 0%, #001a30 85%);
       }
       .load-cover{
-        width:min(260px, 56vw); aspect-ratio:1/1; object-fit:cover; border-radius:18px;
+        max-width:min(300px, 72vw); max-height:46%; width:auto; height:auto;
+        object-fit:contain; border-radius:14px;
         box-shadow:0 16px 44px rgba(0,0,0,.5);
       }
       .spinner{
@@ -295,9 +304,10 @@
       .game-bar{
         background:#fff; border-radius:0 0 20px 20px; box-shadow:var(--shadow);
         display:flex; align-items:center; gap:.55rem; padding:.55rem .7rem;
+        width:min(100%, calc((100dvh - 235px) * 4 / 3)); margin-inline:auto;
       }
       .game-bar .thumb{
-        width:52px; height:52px; border-radius:13px; object-fit:cover; flex:none; background:#dff4ff;
+        width:52px; height:52px; border-radius:13px; object-fit:contain; flex:none; background:#dff4ff;
       }
       .game-bar .gname{
         flex:1; min-width:0; font-weight:900; font-size:1.12rem; line-height:1.3;
@@ -343,7 +353,7 @@
       }
       @media (prefers-reduced-motion: reduce){
         .spinner{ animation-duration:2.4s; }
-        .tile, .tile img, .drawer, .drawer-dim{ transition:none; }
+        .tile, .tile img.cover, .drawer, .drawer-dim{ transition:none; }
         html{ scroll-behavior:auto; }
       }
     </style>
@@ -451,7 +461,7 @@
     </footer>
 
     <div class="drawer-dim" id="drawer-dim"></div>
-    <aside class="drawer" id="drawer" aria-label="بحث عن لعبة" aria-hidden="true">
+    <aside class="drawer" id="drawer" aria-label="بحث عن لعبة" aria-hidden="true" hidden>
       <div class="drawer-top">
         <button type="button" class="drawer-close" id="drawer-close" aria-label="إغلاق البحث">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -553,12 +563,23 @@
         fb.style.background = "linear-gradient(145deg, " + tone + ", #002b50)";
         fb.textContent = (g.t.replace(/[^A-Za-z0-9]/g, "").charAt(0) || "؟").toUpperCase();
         a.appendChild(fb);
+        var coverUrl = "https://archive.org/services/img/" + g.id;
+        var bg = document.createElement("img");
+        bg.className = "blurbg";
+        bg.src = coverUrl;
+        bg.alt = "";
+        bg.loading = "lazy";
+        bg.decoding = "async";
+        bg.setAttribute("aria-hidden", "true");
+        bg.addEventListener("error", function () { bg.remove(); });
+        a.appendChild(bg);
         var img = document.createElement("img");
-        img.src = "https://archive.org/services/img/" + g.id;
+        img.className = "cover";
+        img.src = coverUrl;
         img.alt = "";
         img.loading = "lazy";
         img.decoding = "async";
-        img.addEventListener("error", function () { img.remove(); });
+        img.addEventListener("error", function () { img.remove(); bg.remove(); });
         a.appendChild(img);
         return a;
       }
@@ -649,17 +670,28 @@
         $("search-empty").hidden = list.length > 0;
       }
       function openDrawer() {
-        $("drawer").classList.add("open");
-        $("drawer-dim").classList.add("open");
-        $("drawer").setAttribute("aria-hidden", "false");
+        var d = $("drawer");
+        d.hidden = false;
         renderChips();
         renderSearch();
-        setTimeout(function () { $("search-q").focus(); }, 280);
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            d.classList.add("open");
+            $("drawer-dim").classList.add("open");
+          });
+        });
+        d.setAttribute("aria-hidden", "false");
+        setTimeout(function () { $("search-q").focus(); }, 300);
       }
       function closeDrawer() {
-        $("drawer").classList.remove("open");
+        var d = $("drawer");
+        if (d.hidden) return;
+        d.classList.remove("open");
         $("drawer-dim").classList.remove("open");
-        $("drawer").setAttribute("aria-hidden", "true");
+        d.setAttribute("aria-hidden", "true");
+        setTimeout(function () {
+          if (!d.classList.contains("open")) d.hidden = true;
+        }, 300);
       }
       $("btn-search").addEventListener("click", openDrawer);
       $("drawer-close").addEventListener("click", closeDrawer);
@@ -706,12 +738,31 @@
       }
       var KEYCODES = { ArrowUp: 38, ArrowDown: 40, ArrowLeft: 37, ArrowRight: 39,
                        Enter: 13, Shift: 16, x: 88, z: 90, a: 65, s: 83, q: 81, e: 69 };
+      var frameEl = null;
+      function emuWin() {
+        try { return frameEl ? frameEl.contentWindow : null; } catch (e) { return null; }
+      }
+      function getEmu() {
+        var w = emuWin();
+        return w ? w.EJS_emulator : null;
+      }
+      // iOS/Safari starts the emulator AudioContext suspended when the game
+      // auto-starts after an async download. Any tap (touch button, game
+      // area) explicitly resumes it and dismisses the emulator's own
+      // resume popup, so the game never sits frozen behind an overlay.
+      function unlockAudio() {
+        var w = emuWin();
+        if (!w) return;
+        try { if (typeof w.__unlockAudio === "function") w.__unlockAudio(); } catch (e) {}
+      }
       function sendInput(idx, key, down) {
-        var emu = window.EJS_emulator;
+        var emu = getEmu();
         if (emu && emu.gameManager && emu.gameManager.simulateInput) {
           try { emu.gameManager.simulateInput(0, idx, down ? 1 : 0); return; } catch (e) {}
         }
-        var ev = new KeyboardEvent(down ? "keydown" : "keyup", {
+        var w = emuWin();
+        if (!w) return;
+        var ev = new w.KeyboardEvent(down ? "keydown" : "keyup", {
           key: key, code: key.length === 1 ? "Key" + key.toUpperCase() : key,
           bubbles: true, cancelable: true
         });
@@ -719,14 +770,13 @@
           Object.defineProperty(ev, "keyCode", { get: function () { return KEYCODES[key] || 0; } });
           Object.defineProperty(ev, "which", { get: function () { return KEYCODES[key] || 0; } });
         } catch (e) {}
-        document.dispatchEvent(ev);
-        var canvas = document.querySelector("#ejs-game canvas");
-        if (canvas) canvas.dispatchEvent(ev);
+        try { w.document.dispatchEvent(ev); } catch (e) {}
       }
       function bindBtn(btn, idx, key) {
         var active = {};
         function press(e) {
           e.preventDefault();
+          unlockAudio();
           if (active[e.pointerId]) return;
           active[e.pointerId] = true;
           btn.classList.add("pressed");
@@ -804,11 +854,34 @@
 
       /* ---------- player ---------- */
       var currentGame = null;
-      var ejsStartedFor = null;
       var playerMode = "none";
       var playToken = 0;
       var isPaused = false;
       var isMuted = false;
+      var blobCache = { id: null, blob: null };
+      var currentObjectUrl = null;
+      var loadCreep = null;
+      function stopCreep() {
+        if (loadCreep) { clearInterval(loadCreep); loadCreep = null; }
+      }
+      // The emulator lives in its own iframe document. Removing the iframe
+      // destroys the wasm core, audio, timers and every listener it added,
+      // so routing, tiles and search in this page are never affected and
+      // no page reload is ever needed to leave or switch a game.
+      function teardownPlayer() {
+        playToken++;
+        stopCreep();
+        if (frameEl) { frameEl.remove(); frameEl = null; }
+        var holder = $("ejs-holder");
+        holder.innerHTML = "";
+        holder.hidden = true;
+        if (currentObjectUrl) {
+          try { URL.revokeObjectURL(currentObjectUrl); } catch (e) {}
+          currentObjectUrl = null;
+        }
+        playerMode = "none";
+        setPlayingUI(false);
+      }
 
       function controlsFor(g) {
         var items = [
@@ -853,7 +926,7 @@
           $("load-pct").textContent = p + "%";
         }
       }
-      function hideLoad() { $("load-panel").hidden = true; }
+      function hideLoad() { stopCreep(); $("load-panel").hidden = true; }
       function showError() {
         playerMode = "error";
         hideLoad();
@@ -938,60 +1011,131 @@
                   $("player-shell").classList.contains("fs-fallback"));
       }
 
+      // Builds the isolated emulator document. All EmulatorJS chrome is
+      // hidden by CSS inside the frame (menu bar, virtual gamepad, loading
+      // text, start button and the Safari "Click to resume" popup whose
+      // title renders as a literal "undefined"); the page shows its own
+      // Arabic loading panel and clean touch buttons instead.
+      function frameDoc(g, blobUrl, token) {
+        var cfg = {
+          core: g.c,
+          gameUrl: blobUrl,
+          gameName: g.r,
+          token: token
+        };
+        return "<!doctype html><html><head><meta charset=\"utf-8\">" +
+          "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">" +
+          "<style>" +
+          "html,body{margin:0;padding:0;width:100%;height:100%;background:#000;overflow:hidden}" +
+          "#game{position:absolute;inset:0;width:100%;height:100%}" +
+          ".ejs_menu_bar,.ejs_virtualGamepad_parent,.ejs_loading_text," +
+          ".ejs_start_button,.ejs_popup_container,.ejs_context_menu," +
+          ".ejs_message,.ejs_ad_iframe{display:none !important}" +
+          "</style></head><body><div id=\"game\"></div><script>" +
+          "var CFG=" + JSON.stringify(cfg) + ";" +
+          "window.EJS_player=\"#game\";" +
+          "window.EJS_core=CFG.core;" +
+          "window.EJS_gameUrl=CFG.gameUrl;" +
+          "window.EJS_gameName=CFG.gameName;" +
+          "window.EJS_pathtodata=\"https://cdn.emulatorjs.org/4.2.3/data/\";" +
+          "window.EJS_startOnLoaded=true;" +
+          "window.EJS_color=\"#009cff\";" +
+          "window.EJS_backgroundColor=\"#000000\";" +
+          "window.EJS_volume=0.8;" +
+          "window.EJS_language=\"en-US\";" +
+          "window.EJS_disableAutoLang=true;" +
+          "window.EJS_Buttons={playPause:false,restart:false,mute:false,settings:false," +
+          "fullscreen:false,saveState:false,loadState:false,screenRecord:false," +
+          "gamepad:false,cheat:false,volume:false,saveSavFiles:false," +
+          "loadSavFiles:false,quickSave:false,quickLoad:false,screenshot:false," +
+          "cacheManager:false,exitEmulation:false,netplay:false,diskButton:false," +
+          "contextMenuButton:false,rightClick:false};" +
+          "window.__unlockAudio=function(){try{" +
+          "var e=window.EJS_emulator;if(!e)return;" +
+          "if(e.closePopup)e.closePopup();" +
+          "var al=e.Module&&e.Module.AL;" +
+          "if(al&&al.currentCtx&&al.currentCtx.sources){" +
+          "al.currentCtx.sources.forEach(function(c){try{" +
+          "var ctx=c.gain&&c.gain.context;" +
+          "if(ctx&&ctx.state===\"suspended\")ctx.resume();" +
+          "}catch(_){}});}" +
+          "if(e.started&&e.paused&&e.play)e.play();" +
+          "}catch(_){}};" +
+          "document.addEventListener(\"pointerdown\",window.__unlockAudio,true);" +
+          "document.addEventListener(\"touchend\",window.__unlockAudio,true);" +
+          "window.EJS_onGameStart=function(){" +
+          "window.__unlockAudio();" +
+          "parent.postMessage({type:\"az-started\",token:CFG.token},\"*\");};" +
+          "<\/script>" +
+          "<script src=\"https://cdn.emulatorjs.org/4.2.3/data/loader.js\" " +
+          "integrity=\"sha384-CwARP2ej7UlPGk5E0IPt89lxjdb3t7zStyLR6PL7Sg4xzHSrvXh/R4vbb4PrSv6U\" " +
+          "crossorigin=\"anonymous\" " +
+          "onerror=\"parent.postMessage({type:'az-error',token:" + token + "},'*')\"><\/script>" +
+          "</body></html>";
+      }
+
       function startEJS(g) {
         if (playerMode === "loading" || playerMode === "ejs") return;
         playerMode = "loading";
         var token = ++playToken;
         showLoad("جاري تحميل اللعبة...", 2);
-        downloadRom(g, 1).then(function (blob) {
+        var blobPromise = (blobCache.id === g.id && blobCache.blob)
+          ? Promise.resolve(blobCache.blob)
+          : downloadRom(g, 1).then(function (blob) {
+              blobCache = { id: g.id, blob: blob };
+              return blob;
+            });
+        blobPromise.then(function (blob) {
           if (token !== playToken || currentGame !== g) return;
           setLoad("جاري تجهيز اللعبة...", 94);
-          ejsStartedFor = g.id;
+          stopCreep();
+          var creepPct = 94;
+          loadCreep = setInterval(function () {
+            if (creepPct < 99) { creepPct++; setLoad(null, creepPct); }
+          }, 2500);
+          if (currentObjectUrl) {
+            try { URL.revokeObjectURL(currentObjectUrl); } catch (e) {}
+          }
+          currentObjectUrl = URL.createObjectURL(blob);
           var holder = $("ejs-holder");
+          holder.innerHTML = "";
           holder.hidden = false;
-          holder.innerHTML = '<div id="ejs-game"></div>';
-          window.EJS_player = "#ejs-game";
-          window.EJS_core = g.c;
-          window.EJS_gameUrl = new File([blob], g.r, { type: "application/octet-stream" });
-          window.EJS_gameName = g.r;
-          window.EJS_pathtodata = "https://cdn.emulatorjs.org/4.2.3/data/";
-          window.EJS_startOnLoaded = true;
-          window.EJS_color = "#009cff";
-          window.EJS_backgroundColor = "#000000";
-          window.EJS_backgroundImage = "https://archive.org/services/img/" + g.id;
-          window.EJS_volume = 0.8;
-          window.EJS_Buttons = {
-            playPause: false, restart: false, mute: false, settings: false,
-            fullscreen: false, saveState: false, loadState: false,
-            screenRecord: false, gamepad: false, cheat: false, volume: false,
-            saveSavFiles: false, loadSavFiles: false, quickSave: false,
-            quickLoad: false, screenshot: false, cacheManager: false
-          };
-          var started = false;
-          window.EJS_ready = function () {
-            if (token === playToken) setLoad("جاري بدء اللعبة...", 100);
-          };
-          window.EJS_onGameStart = function () {
-            started = true;
-            if (token !== playToken) return;
-            playerMode = "ejs";
-            hideLoad();
-            setPlayingUI(true);
-          };
-          var sc = document.createElement("script");
-          sc.src = "https://cdn.emulatorjs.org/4.2.3/data/loader.js";
-          sc.integrity = "sha384-CwARP2ej7UlPGk5E0IPt89lxjdb3t7zStyLR6PL7Sg4xzHSrvXh/R4vbb4PrSv6U";
-          sc.crossOrigin = "anonymous";
-          sc.async = true;
-          sc.onerror = function () { if (!started && token === playToken) showError(); };
-          document.body.appendChild(sc);
+          var fr = document.createElement("iframe");
+          fr.id = "ejs-frame";
+          fr.title = g.t;
+          fr.setAttribute("allow", "autoplay; fullscreen; gamepad");
+          fr.srcdoc = frameDoc(g, currentObjectUrl, token);
+          holder.appendChild(fr);
+          frameEl = fr;
           setTimeout(function () {
-            if (!started && token === playToken && playerMode === "loading") showError();
-          }, 60000);
+            if (token === playToken && playerMode === "loading") {
+              teardownPlayer();
+              showError();
+            }
+          }, 90000);
         }).catch(function () {
-          if (token === playToken && currentGame === g) showError();
+          if (token === playToken && currentGame === g) {
+            playerMode = "none";
+            showError();
+          }
         });
       }
+
+      window.addEventListener("message", function (e) {
+        if (!frameEl || e.source !== frameEl.contentWindow) return;
+        var d = e.data || {};
+        if (d.token !== playToken) return;
+        if (d.type === "az-started") {
+          playerMode = "ejs";
+          hideLoad();
+          setPlayingUI(true);
+          unlockAudio();
+        } else if (d.type === "az-error" && playerMode === "loading") {
+          teardownPlayer();
+          showError();
+        }
+      });
+      $("player-shell").addEventListener("pointerdown", unlockAudio, true);
 
       function renderGamePage(g) {
         document.title = g.t + " — العبها الآن | ألعاب زمان";
@@ -1024,18 +1168,10 @@
       }
 
       function openGame(g) {
-        if (ejsStartedFor && ejsStartedFor !== g.id) {
-          location.hash = gameHash(g);
-          location.reload();
-          return;
-        }
         if (currentGame === g && !$("view-game").hidden &&
-            playerMode !== "none" && playerMode !== "error") return;
+            (playerMode === "loading" || playerMode === "ejs")) return;
+        teardownPlayer();
         currentGame = g;
-        playerMode = "none";
-        setPlayingUI(false);
-        $("ejs-holder").hidden = true;
-        $("ejs-holder").innerHTML = "";
         $("error-panel").hidden = true;
         $("load-fill").style.width = "0%";
         $("load-pct").textContent = "";
@@ -1050,16 +1186,11 @@
 
       function goHome() {
         exitFullscreen();
-        if (ejsStartedFor) {
-          location.hash = "#/";
-          location.reload();
-          return;
-        }
-        playToken++;
+        teardownPlayer();
         currentGame = null;
-        playerMode = "none";
-        location.hash = "#/";
+        if (location.hash !== "#/" && location.hash !== "") location.hash = "#/";
         showView("home");
+        window.scrollTo({ top: 0 });
       }
 
       // Tile taps open the game page and start loading immediately.
@@ -1078,21 +1209,20 @@
       $("cat-back").addEventListener("click", goHome);
       $("btn-retry").addEventListener("click", function () {
         if (!currentGame) return;
-        if (ejsStartedFor) { location.reload(); return; }
-        playerMode = "none";
+        teardownPlayer();
         startEJS(currentGame);
       });
       $("btn-restart").addEventListener("click", function () {
         if (!currentGame) return;
-        if (ejsStartedFor) location.reload();
-        else { playerMode = "none"; startEJS(currentGame); }
+        teardownPlayer();
+        startEJS(currentGame);
       });
       $("btn-fs").addEventListener("click", function () {
         if (isFullscreen()) exitFullscreen(); else enterFullscreen();
       });
       $("btn-fs-exit").addEventListener("click", exitFullscreen);
       $("btn-pause").addEventListener("click", function () {
-        var emu = window.EJS_emulator;
+        var emu = getEmu();
         if (!emu || playerMode !== "ejs") return;
         try {
           if (isPaused) { emu.play(); isPaused = false; }
@@ -1100,7 +1230,7 @@
         } catch (e) {}
       });
       $("btn-sound").addEventListener("click", function () {
-        var emu = window.EJS_emulator;
+        var emu = getEmu();
         if (!emu || playerMode !== "ejs") return;
         try {
           isMuted = !isMuted;
@@ -1119,14 +1249,16 @@
       }
       function route() {
         var hash = location.hash || "#/";
+        closeDrawer();
         if (hash.indexOf("#/game/") === 0) {
           var id = decodeURIComponent(hash.slice(7));
           var g = byId[id];
           if (!g) { location.hash = "#/"; return; }
-          if (ejsStartedFor && ejsStartedFor !== g.id) { location.reload(); return; }
           openGame(g);
         } else if (hash.indexOf("#/cat/") === 0) {
-          if (ejsStartedFor) { location.reload(); return; }
+          exitFullscreen();
+          teardownPlayer();
+          currentGame = null;
           var key = decodeURIComponent(hash.slice(6));
           $("cat-title").textContent = catName(key);
           $("cat-icon").innerHTML = catIcon(key);
@@ -1135,8 +1267,9 @@
           showView("cat");
           window.scrollTo({ top: 0 });
         } else {
-          if (ejsStartedFor) { location.reload(); return; }
-          playToken++;
+          exitFullscreen();
+          teardownPlayer();
+          currentGame = null;
           showView("home");
         }
       }
