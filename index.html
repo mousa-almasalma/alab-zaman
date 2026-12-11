@@ -1645,7 +1645,7 @@
         fr.addEventListener("load", function () {
           if (currentGame === g && playerMode === "touch") hideLoad();
         });
-        fr.src = "games/" + g.slug + ".html";
+        fr.src = "games/" + g.slug + ".html?v=2";
         holder.appendChild(fr);
         touchFrameEl = fr;
       }
