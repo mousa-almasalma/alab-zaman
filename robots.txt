@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gamehub.qd.je/sitemap.xml
+Sitemap: https://gameskingdom.web.app/sitemap.xml
