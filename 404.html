@@ -208,7 +208,8 @@ const cache={};
 let searchData=null;
 const favs=()=>JSON.parse(localStorage.getItem('fav')||'[]');
 const recent=()=>JSON.parse(localStorage.getItem('recent')||'[]');
-function tile(g,ci,big){const[id,t,o]=g;return `<a class="tile${big?' big':''}" href="/game/${ci}/${id}"><img loading="lazy" src="${thumb(id)}" alt="${t.replace(/"/g,'')}" onerror="this.parentNode.classList.add('skel')"><div class="play"><span>▶</span></div><div class="nm">${t}</div></a>`}
+function slugify(t){return t.toLowerCase().replace(/&[a-z]+;/g,' ').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'game'}
+function tile(g,ci,big){const[id,t,o]=g;return `<a class="tile${big?' big':''}" href="/game/${slugify(t)}"><img loading="lazy" src="${thumb(id)}" alt="${t.replace(/"/g,'')}" onerror="this.parentNode.classList.add('skel')"><div class="play"><span>▶</span></div><div class="nm">${t}</div></a>`}
 function sec(ci,band){const m=META[ci];return `<section class="sec"><div class="secband" style="background:${band}"><div class="sechead"><h2>ألعاب ${m.ar}</h2><span class="cnt">${m.n.toLocaleString('ar-EG')} لعبة</span><a href="/cat/${m.slug}">عرض الكل ‹</a></div><div class="grid">${m.top.slice(0,band?12:14).map((g,i)=>tile(g,ci,false)).join('')}</div></div></section>`}
 function home(){
  const total=META.reduce((s,m)=>s+m.n,0);
@@ -248,6 +249,7 @@ function moreCat(){
  if(catState.shown>=data.length)document.getElementById('morebtn').remove();
 }
 async function gamePage(ci,id){
+ if(id===undefined){const slug=ci;if(!searchData){const r=await fetch('/data/search.json');searchData=await r.json()}const hit=searchData.find(g=>slugify(g[1])===slug);if(!hit)return home();ci=hit[2];id=hit[0]}
  ci=+ci;const m=META[ci];if(!m)return home();
  let g=m.top.find(x=>x[0]===id);
  if(!g){const d=await loadCat(m.slug);g=d.find(x=>x[0]===id)}
@@ -308,7 +310,7 @@ function route(){
  const parts=h.replace(/^\//,'').split('/');
  if(parts[0]==='cat'&&parts[1])catPage(parts[1]);
  else if(parts[0]==='cats')cats();
- else if(parts[0]==='game'&&parts[2])gamePage(parts[1],parts[2]);
+ else if(parts[0]==='game'&&parts[2])gamePage(parts[1],parts[2]);else if(parts[0]==='game'&&parts[1])gamePage(parts[1]);
  else home();
 }
 addEventListener('hashchange',route);addEventListener('popstate',route);document.addEventListener('click',e=>{const a=e.target.closest('a[href^="/"]');if(a&&!a.href.includes('.html')){e.preventDefault();history.pushState({},'',a.getAttribute('href'));route();scrollTo(0,0)}});addEventListener('keydown',e=>{if(e.key==='Escape')closeSearch()});route();
