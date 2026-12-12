@@ -319,7 +319,7 @@ let LANG=localStorage.getItem('lang')||'ar';
 function applyLang(){document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';const b=document.getElementById('langbtn');if(b)b.textContent=LANG==='ar'?'EN':'عربي';
  if(LANG==='en'){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const nodes=[];while(w.nextNode())nodes.push(w.currentNode);nodes.forEach(n=>{let t=n.nodeValue;for(const k of Object.keys(I18N).sort((a,b)=>b.length-a.length))if(t.includes(k))t=t.replaceAll(k,I18N[k]);n.nodeValue=t})}}
 function toggleLang(){LANG=LANG==='ar'?'en':'ar';localStorage.setItem('lang',LANG);location.reload()}
-addEventListener('hashchange',route);addEventListener('popstate',route);document.addEventListener('click',e=>{const a=e.target.closest('a[href^="/"]');if(a&&!a.href.includes('.html')){e.preventDefault();history.pushState({},'',a.getAttribute('href'));route();scrollTo(0,0)}});addEventListener('keydown',e=>{if(e.key==='Escape')closeSearch()});route();applyLang();
+addEventListener('hashchange',route);addEventListener('popstate',()=>{route();applyLang()});document.addEventListener('click',e=>{const a=e.target.closest('a[href^="/"]');if(a&&!a.href.includes('.html')){e.preventDefault();history.pushState({},'',a.getAttribute('href'));route();setTimeout(applyLang,50);setTimeout(applyLang,600);scrollTo(0,0)}});addEventListener('keydown',e=>{if(e.key==='Escape')closeSearch()});route();applyLang();if(LANG==='en'){let _t;new MutationObserver(()=>{clearTimeout(_t);_t=setTimeout(applyLang,80)}).observe(document.getElementById('app'),{childList:true,subtree:true})}
 </script>
 </body>
 </html>
