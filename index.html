@@ -304,7 +304,7 @@ function doSearch(q){
 }
 document.getElementById('results').addEventListener('click',e=>{if(e.target.closest('.tile'))closeSearch()});
 document.getElementById('footlinks').innerHTML=META.map(m=>`<a href="/cat/${m.slug}">ألعاب ${m.ar}</a>`).join('');
-function route(){
+function route(){if(window.gtag)gtag('event','page_view',{page_path:location.pathname,page_title:document.title});
  document.title='GameHub | العب ألعاب مجانية أونلاين بدون تحميل';
  const h=(location.hash&&location.hash.startsWith('#/'))?location.hash.slice(1):location.pathname;
  const parts=h.replace(/^\//,'').split('/');
