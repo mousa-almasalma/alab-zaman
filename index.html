@@ -177,6 +177,7 @@ header{background:rgba(255,255,255,.9)!important;box-shadow:0 8px 28px rgba(17,2
 .herosearch{width:100%!important;max-width:640px;margin-inline:auto;box-sizing:border-box}
 .herosearch{padding:20px 26px!important;font-size:18px}
 .tile{background:linear-gradient(110deg,#eef1f5 40%,#f8fafc 50%,#eef1f5 60%)}
+.tile{text-decoration:none;color:inherit;display:block}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-H1NKEBYYYZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-H1NKEBYYYZ");</script><link rel="icon" href="/favicon.svg"></head>
 <body>
@@ -207,7 +208,7 @@ const cache={};
 let searchData=null;
 const favs=()=>JSON.parse(localStorage.getItem('fav')||'[]');
 const recent=()=>JSON.parse(localStorage.getItem('recent')||'[]');
-function tile(g,ci,big){const[id,t,o]=g;return `<div class="tile${big?' big':''}" onclick="location.hash='#/game/${ci}/${id}'"><img loading="lazy" src="${thumb(id)}" alt="${t.replace(/"/g,'')}" onerror="this.parentNode.classList.add('skel')"><div class="play"><span>▶</span></div><div class="nm">${t}</div></div>`}
+function tile(g,ci,big){const[id,t,o]=g;return `<a class="tile${big?' big':''}" href="#/game/${ci}/${id}"><img loading="lazy" src="${thumb(id)}" alt="${t.replace(/"/g,'')}" onerror="this.parentNode.classList.add('skel')"><div class="play"><span>▶</span></div><div class="nm">${t}</div></a>`}
 function sec(ci,band){const m=META[ci];return `<section class="sec"><div class="secband" style="background:${band}"><div class="sechead"><h2>ألعاب ${m.ar}</h2><span class="cnt">${m.n.toLocaleString('ar-EG')} لعبة</span><a href="#/cat/${m.slug}">عرض الكل ‹</a></div><div class="grid">${m.top.slice(0,band?12:14).map((g,i)=>tile(g,ci,false)).join('')}</div></div></section>`}
 function home(){
  const total=META.reduce((s,m)=>s+m.n,0);
