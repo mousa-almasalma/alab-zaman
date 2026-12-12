@@ -142,15 +142,13 @@ footer p{color:#a9c8e2;font-size:14px;line-height:1.95}
 .herosearch b{background:linear-gradient(135deg,#00b4ff,#0077ff 60%,#7b2fff);color:#fff;border-radius:999px;padding:11px 24px;font-size:14px;box-shadow:0 6px 16px rgba(0,119,255,.4)}
 .stats{margin-top:22px}
 .gmark{font-size:30px;font-weight:900;color:#002b50;line-height:1}.gmark i{color:#ff8a00;font-style:normal}.wm2{font-size:17px;font-weight:800;letter-spacing:3px;color:#002b50}
+header{justify-content:space-between}.searchbtn2{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(0,43,80,.14);background:rgba(255,255,255,.65);cursor:pointer;transition:.2s}.searchbtn2:hover{background:#fff;border-color:#ff8a00}
 </style>
 </head>
 <body>
 <header>
-<a class="logo" href="#/"><span class="gmark">G<svg viewBox="0 0 24 24" width="17" height="17" style="vertical-align:-1px;margin-inline-start:2px"><path d="M6 4.5v15l13-7.5Z" fill="#ff8a00"/></svg></span><span class="wm2">GAMEHUB</span></a>
-<nav>
-<a href="#/cat/puzzle">ألغاز</a><a href="#/cat/racing">سباق</a><a href="#/cats">التصنيفات</a>
-<button class="searchbtn" onclick="openSearch()"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span>ابحث عن لعبة</span></button>
-</nav>
+<a class="logo" href="#/" dir="ltr"><span class="gmark"><svg viewBox="0 0 24 24" width="17" height="17" style="vertical-align:-1px;margin-right:2px"><path d="M6 4.5v15l13-7.5Z" fill="#ff8a00"/></svg>G</span><span class="wm2">GAMEHUB</span></a>
+<nav><button class="searchbtn2" onclick="openSearch()" aria-label="بحث"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#002b50" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8" stroke="#ff8a00"/></svg></button></nav>
 </header>
 <main id="app"></main>
 <footer><div class="footin">
