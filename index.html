@@ -98,13 +98,13 @@ footer p{color:#a9c8e2;font-size:14px;line-height:1.95}
 .sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
 .hint{color:var(--mut);font-weight:700;text-align:center;padding:28px 0}
 .gamewrap{max-width:980px;margin:14px auto 0}
-.framebox{background:#001a30;border-radius:26px;overflow:hidden;box-shadow:0 24px 60px rgba(0,43,80,.42),0 0 0 1px rgba(255,255,255,.6);margin:0 auto}
+.framebox{position:relative;background:#001a30;border-radius:26px;overflow:hidden;box-shadow:0 24px 60px rgba(0,43,80,.42),0 0 0 1px rgba(255,255,255,.6);margin:0 auto}
 .framebox.land{aspect-ratio:16/10;width:100%}
 .framebox.port{aspect-ratio:9/16;max-height:85dvh;width:min(100%,calc(85dvh*9/16))}
 .framebox iframe{width:100%;height:100%;border:0;display:block}
 .framebox:fullscreen{border-radius:0;width:100%;height:100%;max-height:none;aspect-ratio:auto}
 .framebox.pfs{position:fixed;inset:0;z-index:200;width:100%;height:100dvh;max-height:none;aspect-ratio:auto;border-radius:0;background:#000}
-.preview{position:relative;width:100%;height:100%;cursor:pointer}
+.preview{position:absolute;inset:0;z-index:2;width:100%;height:100%;cursor:pointer}
 .preview img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.15)}
 .preview .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,20,40,.10),rgba(0,20,40,.72))}
 .startbtn{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:linear-gradient(135deg,#00c2ff,#0077ff 60%,#7b2fff);color:#fff;border:2.5px solid rgba(255,255,255,.9);font:inherit;font-weight:900;font-size:21px;padding:17px 42px;border-radius:999px;cursor:pointer;box-shadow:0 16px 42px rgba(0,119,255,.6);animation:pulse 1.6s infinite}
@@ -179,7 +179,7 @@ header{background:rgba(255,255,255,.9)!important;box-shadow:0 8px 28px rgba(17,2
 .tile{background:linear-gradient(110deg,#eef1f5 40%,#f8fafc 50%,#eef1f5 60%)}
 .tile{text-decoration:none;color:inherit;display:block}
 </style>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-H1NKEBYYYZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-H1NKEBYYYZ");</script><link rel="icon" href="/favicon.svg"></head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H1NKEBYYYZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-H1NKEBYYYZ");</script><link rel="icon" href="/favicon.svg"><link rel="preconnect" href="https://html5.gamemonetize.co"><link rel="preconnect" href="https://img.gamemonetize.com"><link rel="dns-prefetch" href="https://html5.gamemonetize.co"></head>
 <body>
 <header>
 <a class="logo" href="#/" dir="ltr"><span class="wm2">GAMEHUB</span><span class="gmark">G<svg viewBox="0 0 24 24" width="17" height="17" style="vertical-align:-1px;margin-left:2px"><path d="M6 4.5v15l13-7.5Z" fill="#00a86b"/></svg></span></a>
@@ -257,7 +257,7 @@ async function gamePage(ci,id){
  const isFav=favs().some(r=>r[0]===id);
  document.title=unesc(t)+' | GameHub';
  app.innerHTML=`<div class="gamewrap"><a class="back" href="#/cat/${m.slug}">‹ ألعاب ${m.ar}</a>
- <div class="framebox ${o==='p'?'port':'land'}" id="fb"><div class="preview" onclick="startGame('${id}')"><img src="${thumb(id)}"><div class="shade"></div><button class="startbtn">▶ ابدأ اللعب</button><div class="pvtitle" dir="ltr">${t}</div></div></div>
+ <div class="framebox ${o==='p'?'port':'land'}" id="fb"><iframe id="gameframe" src="${embed(id)}" allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope" allowfullscreen webkitallowfullscreen scrolling="no" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe><div class="preview" id="pv" onclick="startGame('${id}')"><img src="${thumb(id)}"><div class="shade"></div><button class="startbtn">▶ ابدأ اللعب</button><div class="pvtitle" dir="ltr">${t}</div></div></div>
  <div class="bar"><img src="${thumb(id)}"><div style="min-width:0"><h1>${t}</h1><div class="cat">ألعاب ${m.ar} · مجانية</div></div>
  <div class="barbtns"><button id="favb" class="${isFav?'on':''}" onclick="toggleFav('${id}',${ci})" title="المفضلة">${isFav?'❤️':'🤍'}</button>
  <button onclick="restart('${id}')" title="إعادة">↻</button>
@@ -270,7 +270,7 @@ async function gamePage(ci,id){
  const rel=d.slice(Math.max(0,idx+1),idx+15).filter(x=>x[0]!==id);
  const relEl=document.getElementById('rel');if(relEl&&rel.length)relEl.innerHTML=rel.map(x=>tile(x,ci,false)).join('');
 }
-function startGame(id){const fb=document.getElementById('fb');fb.innerHTML=`<iframe src="${embed(id)}" allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope" allowfullscreen webkitallowfullscreen scrolling="no"></iframe>`}
+function startGame(id){const pv=document.getElementById('pv');if(pv)pv.remove();else{const fb=document.getElementById('fb');fb.innerHTML=`<iframe src="${embed(id)}" allow="autoplay; fullscreen; gamepad" allowfullscreen scrolling="no"></iframe>`}}
 function restart(id){startGame(id)}
 function full(){const fb=document.getElementById('fb');const f=fb.querySelector('iframe');
  if(document.fullscreenElement){document.exitFullscreen();return}
