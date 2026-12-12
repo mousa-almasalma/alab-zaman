@@ -1,8 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://mousa-almasalma.github.io/alab-zaman/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://gamehub.qd.je/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://gamehub.qd.je/#/cat/puzzle</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gamehub.qd.je/#/cat/arcade</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gamehub.qd.je/#/cat/skill</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gamehub.qd.je/#/cat/girls</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gamehub.qd.je/#/cat/racing</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gamehub.qd.je/#/cat/adventure</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gamehub.qd.je/#/cat/shooting</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gamehub.qd.je/#/cat/action</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gamehub.qd.je/#/cat/sports</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gamehub.qd.je/#/cat/clicker</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gamehub.qd.je/#/cat/boys</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gamehub.qd.je/#/cat/multi</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gamehub.qd.je/#/cat/stickman</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gamehub.qd.je/#/cat/3d</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gamehub.qd.je/#/cat/cooking</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gamehub.qd.je/#/cat/soccer</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gamehub.qd.je/#/cat/kids</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gamehub.qd.je/#/cat/2p</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gamehub.qd.je/#/cat/io</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gamehub.qd.je/#/cat/ai</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>
