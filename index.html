@@ -182,8 +182,8 @@ header{background:rgba(255,255,255,.9)!important;box-shadow:0 8px 28px rgba(17,2
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-H1NKEBYYYZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-H1NKEBYYYZ");</script><link rel="icon" href="/favicon.svg"><link rel="preconnect" href="https://html5.gamemonetize.co"><link rel="preconnect" href="https://img.gamemonetize.com"><link rel="dns-prefetch" href="https://html5.gamemonetize.co"></head>
 <body>
 <header>
-<a class="logo" href="#/" dir="ltr"><span class="wm2">GAMEHUB</span><span class="gmark">G<svg viewBox="0 0 24 24" width="17" height="17" style="vertical-align:-1px;margin-left:2px"><path d="M6 4.5v15l13-7.5Z" fill="#00a86b"/></svg></span></a>
-<nav><a href="#/cats">التصنيفات</a><a href="#/" onclick="setTimeout(()=>document.querySelector('.chips')?.scrollIntoView({behavior:'smooth'}),50)">الألعاب</a><button class="searchbtn2" onclick="openSearch()" aria-label="بحث"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#002b50" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8" stroke="#00a86b"/></svg></button></nav>
+<a class="logo" href="/" dir="ltr"><span class="wm2">GAMEHUB</span><span class="gmark">G<svg viewBox="0 0 24 24" width="17" height="17" style="vertical-align:-1px;margin-left:2px"><path d="M6 4.5v15l13-7.5Z" fill="#00a86b"/></svg></span></a>
+<nav><a href="/cats">التصنيفات</a><a href="/" onclick="setTimeout(()=>document.querySelector('.chips')?.scrollIntoView({behavior:'smooth'}),50)">الألعاب</a><button class="searchbtn2" onclick="openSearch()" aria-label="بحث"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#002b50" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8" stroke="#00a86b"/></svg></button></nav>
 </header>
 <main id="app"></main>
 <footer><div class="footin">
@@ -208,14 +208,14 @@ const cache={};
 let searchData=null;
 const favs=()=>JSON.parse(localStorage.getItem('fav')||'[]');
 const recent=()=>JSON.parse(localStorage.getItem('recent')||'[]');
-function tile(g,ci,big){const[id,t,o]=g;return `<a class="tile${big?' big':''}" href="#/game/${ci}/${id}"><img loading="lazy" src="${thumb(id)}" alt="${t.replace(/"/g,'')}" onerror="this.parentNode.classList.add('skel')"><div class="play"><span>▶</span></div><div class="nm">${t}</div></a>`}
-function sec(ci,band){const m=META[ci];return `<section class="sec"><div class="secband" style="background:${band}"><div class="sechead"><h2>ألعاب ${m.ar}</h2><span class="cnt">${m.n.toLocaleString('ar-EG')} لعبة</span><a href="#/cat/${m.slug}">عرض الكل ‹</a></div><div class="grid">${m.top.slice(0,band?12:14).map((g,i)=>tile(g,ci,false)).join('')}</div></div></section>`}
+function tile(g,ci,big){const[id,t,o]=g;return `<a class="tile${big?' big':''}" href="/game/${ci}/${id}"><img loading="lazy" src="${thumb(id)}" alt="${t.replace(/"/g,'')}" onerror="this.parentNode.classList.add('skel')"><div class="play"><span>▶</span></div><div class="nm">${t}</div></a>`}
+function sec(ci,band){const m=META[ci];return `<section class="sec"><div class="secband" style="background:${band}"><div class="sechead"><h2>ألعاب ${m.ar}</h2><span class="cnt">${m.n.toLocaleString('ar-EG')} لعبة</span><a href="/cat/${m.slug}">عرض الكل ‹</a></div><div class="grid">${m.top.slice(0,band?12:14).map((g,i)=>tile(g,ci,false)).join('')}</div></div></section>`}
 function home(){
  const total=META.reduce((s,m)=>s+m.n,0);
  let h=`<div class="hero"><span class="badge"><i></i> أكثر من 38 ألف لعبة جاهزة للعب الآن</span><h1>كل ألعابك المفضلة<br>بمكان واحد</h1><p>العب فوراً من متصفحك على الموبايل أو الكمبيوتر — بدون تحميل، وبدون تسجيل، ومجاناً بالكامل.</p>
  <div class="herosearch" onclick="openSearch()"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span>ابحث عن لعبتك المفضلة…</span></div>
  <div class="stats"><span class="stat"><b>${total.toLocaleString('ar-EG')}</b> لعبة</span><span class="stat"><b>${META.length}</b> تصنيف</span><span class="stat">مجاني 100%</span></div></div>
- <div class="chips">${META.map((m,i)=>`<a class="chip" href="#/cat/${m.slug}">${m.ar} <small>${m.n.toLocaleString('ar-EG')}</small></a>`).join('')}</div>`;
+ <div class="chips">${META.map((m,i)=>`<a class="chip" href="/cat/${m.slug}">${m.ar} <small>${m.n.toLocaleString('ar-EG')}</small></a>`).join('')}</div>`;
  const rec=recent().filter(r=>r[0]&&r[0].length>=20);
  if(rec.length)h+=`<section class="sec"><div class="sechead"><h2>تابعت اللعب</h2></div><div class="grid">${rec.slice(0,7).map(r=>tile([r[0],r[1],r[2]],r[3],false)).join('')}</div></section>`;
  const fv=favs().filter(r=>r[0]&&r[0].length>=20);
@@ -227,15 +227,15 @@ function home(){
 }
 function cats(){
  document.title='كل التصنيفات | GameHub';
- app.innerHTML=`<div class="pagehead"><h1>كل التصنيفات</h1><p>اختر تصنيف وابدأ اللعب</p></div><div class="catgrid">${META.map((m,i)=>`<div class="catcard" style="background:${PASTEL[i%PASTEL.length]}" onclick="location.hash='#/cat/${m.slug}'"><h3>ألعاب ${m.ar}</h3><p>${m.n.toLocaleString('ar-EG')} لعبة مجانية</p></div>`).join('')}</div>`;
+ app.innerHTML=`<div class="pagehead"><h1>كل التصنيفات</h1><p>اختر تصنيف وابدأ اللعب</p></div><div class="catgrid">${META.map((m,i)=>`<div class="catcard" style="background:${PASTEL[i%PASTEL.length]}" onclick="location.href='/cat/${m.slug}'"><h3>ألعاب ${m.ar}</h3><p>${m.n.toLocaleString('ar-EG')} لعبة مجانية</p></div>`).join('')}</div>`;
  window.scrollTo(0,0);
 }
-async function loadCat(slug){if(cache[slug])return cache[slug];const r=await fetch('data/cat-'+slug+'.json');cache[slug]=await r.json();return cache[slug]}
+async function loadCat(slug){if(cache[slug])return cache[slug];const r=await fetch('/data/cat-'+slug+'.json');cache[slug]=await r.json();return cache[slug]}
 let catState=null;
 async function catPage(slug){
  const ci=META.findIndex(m=>m.slug===slug);if(ci<0)return home();
  const m=META[ci];document.title='ألعاب '+m.ar+' | GameHub';
- app.innerHTML=`<div class="pagehead"><a class="back" href="#/">‹ الرئيسية</a><h1>ألعاب ${m.ar}</h1><p>${m.n.toLocaleString('ar-EG')} لعبة مجانية — اضغط والعب فوراً</p></div><div class="grid" id="cg">${m.top.map(g=>tile(g,ci,false)).join('')}</div><button class="more" id="morebtn" onclick="moreCat()">عرض المزيد</button>`;
+ app.innerHTML=`<div class="pagehead"><a class="back" href="/">‹ الرئيسية</a><h1>ألعاب ${m.ar}</h1><p>${m.n.toLocaleString('ar-EG')} لعبة مجانية — اضغط والعب فوراً</p></div><div class="grid" id="cg">${m.top.map(g=>tile(g,ci,false)).join('')}</div><button class="more" id="morebtn" onclick="moreCat()">عرض المزيد</button>`;
  window.scrollTo(0,0);
  catState={slug,ci,shown:m.top.length,data:null};
  catState.data=await loadCat(slug);
@@ -256,7 +256,7 @@ async function gamePage(ci,id){
  let rec=recent().filter(r=>r[0]!==id);rec.unshift([id,t,o,ci]);localStorage.setItem('recent',JSON.stringify(rec.slice(0,14)));
  const isFav=favs().some(r=>r[0]===id);
  document.title=unesc(t)+' | GameHub';
- app.innerHTML=`<div class="gamewrap"><a class="back" href="#/cat/${m.slug}">‹ ألعاب ${m.ar}</a>
+ app.innerHTML=`<div class="gamewrap"><a class="back" href="/cat/${m.slug}">‹ ألعاب ${m.ar}</a>
  <div class="framebox ${o==='p'?'port':'land'}" id="fb"><iframe id="gameframe" src="${embed(id)}" allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope" allowfullscreen webkitallowfullscreen scrolling="no" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe><div class="preview" id="pv" onclick="startGame('${id}')"><img src="${thumb(id)}"><div class="shade"></div><button class="startbtn">▶ ابدأ اللعب</button><div class="pvtitle" dir="ltr">${t}</div></div></div>
  <div class="bar"><img src="${thumb(id)}"><div style="min-width:0"><h1>${t}</h1><div class="cat">ألعاب ${m.ar} · مجانية</div></div>
  <div class="barbtns"><button id="favb" class="${isFav?'on':''}" onclick="toggleFav('${id}',${ci})" title="المفضلة">${isFav?'❤️':'🤍'}</button>
@@ -264,7 +264,7 @@ async function gamePage(ci,id){
  <button onclick="shareGame('${t.replace(/'/g,'')}')" title="مشاركة">↗</button>
  <button onclick="full()" title="ملء الشاشة">⛶</button></div></div>
  <div class="desc"><h3>عن اللعبة</h3><p>العب <b dir="ltr">${t}</b> مجاناً أونلاين بدون تحميل. اللعبة بتشتغل مباشرة بالمتصفح على الموبايل والكمبيوتر، وبتدعم اللمس. إذا عجبتك، ضيفها للمفضلة بالقلب فوق عشان تلاقيها بسرعة.</p></div>
- <section class="sec"><div class="sechead"><h2>ألعاب مشابهة</h2><a href="#/cat/${m.slug}">عرض الكل ‹</a></div><div class="grid" id="rel">${m.top.filter(x=>x[0]!==id).slice(0,14).map(x=>tile(x,ci,false)).join('')}</div></section></div>`;
+ <section class="sec"><div class="sechead"><h2>ألعاب مشابهة</h2><a href="/cat/${m.slug}">عرض الكل ‹</a></div><div class="grid" id="rel">${m.top.filter(x=>x[0]!==id).slice(0,14).map(x=>tile(x,ci,false)).join('')}</div></section></div>`;
  window.scrollTo(0,0);
  const d=await loadCat(m.slug);const idx=d.findIndex(x=>x[0]===id);
  const rel=d.slice(Math.max(0,idx+1),idx+15).filter(x=>x[0]!==id);
@@ -289,7 +289,7 @@ async function toggleFav(id,ci){
 }
 function toast(msg){let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.style.cssText='position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:#002b50;color:#fff;padding:12px 24px;border-radius:999px;font-weight:800;z-index:400;box-shadow:0 10px 30px rgba(0,0,0,.3)';document.body.appendChild(t)}t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
 function openSearch(){document.getElementById('drawer').classList.add('open');document.body.style.overflow='hidden';setTimeout(()=>document.getElementById('q').focus(),50);
- if(!searchData)fetch('data/search.json').then(r=>r.json()).then(d=>{searchData=d;const q=document.getElementById('q').value;if(q)doSearch(q)})}
+ if(!searchData)fetch('/data/search.json').then(r=>r.json()).then(d=>{searchData=d;const q=document.getElementById('q').value;if(q)doSearch(q)})}
 function closeSearch(){document.getElementById('drawer').classList.remove('open');document.body.style.overflow=''}
 function doSearch(q){
  const box=document.getElementById('results');q=q.trim().toLowerCase();
@@ -301,17 +301,17 @@ function doSearch(q){
  box.innerHTML=res.length?`<div class="hint">${res.length} نتيجة</div><div class="sgrid">${res.map(g=>tile([g[0],g[1],g[3]],g[2],false)).join('')}</div>`:'<div class="hint">ما لقينا لعبة بهالاسم، جرّب كلمة ثانية</div>';
 }
 document.getElementById('results').addEventListener('click',e=>{if(e.target.closest('.tile'))closeSearch()});
-document.getElementById('footlinks').innerHTML=META.map(m=>`<a href="#/cat/${m.slug}">ألعاب ${m.ar}</a>`).join('');
+document.getElementById('footlinks').innerHTML=META.map(m=>`<a href="/cat/${m.slug}">ألعاب ${m.ar}</a>`).join('');
 function route(){
  document.title='GameHub | العب ألعاب مجانية أونلاين بدون تحميل';
- const h=location.hash||'#/';
- const parts=h.replace('#/','').split('/');
+ const h=(location.hash&&location.hash.startsWith('#/'))?location.hash.slice(1):location.pathname;
+ const parts=h.replace(/^\//,'').split('/');
  if(parts[0]==='cat'&&parts[1])catPage(parts[1]);
  else if(parts[0]==='cats')cats();
  else if(parts[0]==='game'&&parts[2])gamePage(parts[1],parts[2]);
  else home();
 }
-addEventListener('hashchange',route);addEventListener('keydown',e=>{if(e.key==='Escape')closeSearch()});route();
+addEventListener('hashchange',route);addEventListener('popstate',route);document.addEventListener('click',e=>{const a=e.target.closest('a[href^="/"]');if(a&&!a.href.includes('.html')){e.preventDefault();history.pushState({},'',a.getAttribute('href'));route();scrollTo(0,0)}});addEventListener('keydown',e=>{if(e.key==='Escape')closeSearch()});route();
 </script>
 </body>
 </html>
